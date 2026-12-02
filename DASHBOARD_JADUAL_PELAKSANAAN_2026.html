@@ -719,10 +719,10 @@
     const THEME_KEY = "dofs_jadual_theme_v1";
 
     const SPIRIT_QUOTES = [
-      ""Perancangan yang jelas dan tersusun menjadikan setiap sasaran lebih mudah dicapai."",
-      ""Satu langkah terancang hari ini membawa impak besar kepada prestasi bahagian esok."",
-      ""Kerjasama berpasukan dan pemantauan berterusan adalah kunci kejayaan pelaksanaan 2026."",
-      ""Setiap tugasan yang diselesaikan tepat pada jadual membina kecemerlangan jabatan.""
+      "Perancangan yang jelas dan tersusun menjadikan setiap sasaran lebih mudah dicapai.",
+      "Satu langkah terancang hari ini membawa impak besar kepada prestasi bahagian esok.",
+      "Kerjasama berpasukan dan pemantauan berterusan adalah kunci kejayaan pelaksanaan 2026.",
+      "Setiap tugasan yang diselesaikan tepat pada jadual membina kecemerlangan jabatan."
     ];
     let quoteIdx = 0;
 
@@ -1063,15 +1063,11 @@
     };
 
     function parseProgramDateValue(item) {
-      if (item.tarikhSasaran) {
-        const d = new Date(item.tarikhSasaran + "T00:00:00");
-        if (!isNaN(d.getTime())) return d.getTime();
-      }
       const combined = `${item.tarikhPenuh || ""} ${item.hari || ""} ${item.bulan || ""}`.toLowerCase().trim();
       const yearMatch = combined.match(/\b(20\d{2})\b/);
       const year = yearMatch ? parseInt(yearMatch[1], 10) : 2026;
 
-      let month = 12;
+      let month = 0;
       const tokens = combined.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
       for (const tok of tokens) {
         if (MONTH_MAP[tok] !== undefined) {
@@ -1080,7 +1076,7 @@
         }
       }
 
-      let day = 28;
+      let day = 0;
       const dayMatch = (item.tarikhPenuh || "").match(/\b([1-9]|[12]\d|3[01])\b/) ||
                        (item.hari || "").match(/\b([1-9]|[12]\d|3[01])\b/);
       if (dayMatch) {
@@ -1093,8 +1089,22 @@
         day = 28;
       }
 
-      const constructed = new Date(year, month - 1, day);
-      return isNaN(constructed.getTime()) ? Number.MAX_SAFE_INTEGER : constructed.getTime();
+      if (month > 0 && day > 0) {
+        const constructed = new Date(year, month - 1, day);
+        if (!isNaN(constructed.getTime())) return constructed.getTime();
+      }
+
+      if (month > 0) {
+        const monthStart = new Date(year, month - 1, 15);
+        if (!isNaN(monthStart.getTime())) return monthStart.getTime();
+      }
+
+      if (item.tarikhSasaran) {
+        const d = new Date(item.tarikhSasaran + "T00:00:00");
+        if (!isNaN(d.getTime())) return d.getTime();
+      }
+
+      return Number.MAX_SAFE_INTEGER;
     }
 
     function getFilteredSortedItems(ignoreStatusFilter = false) {
@@ -1576,7 +1586,7 @@
     }
 
     function escapeJs(str) {
-      return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     renderSchedule();
