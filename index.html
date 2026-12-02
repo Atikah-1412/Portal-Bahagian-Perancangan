@@ -8,9 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    /* =====================================================================
-       TEMA PORTAL EKSEKUTIF (GAYA INDEX_3.HTML)
-       ===================================================================== */
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
     body { background: #030712; color: #f8fafc; min-height: 100vh; overflow-x: hidden; position: relative; }
 
@@ -129,7 +126,7 @@
     }
     .hero-header p { color: #94a3b8; font-size: 0.96rem; max-width: 740px; margin: 0 auto; line-height: 1.6; }
 
-    /* 5 Kad Modul Utama (Bersih Tanpa Label Laluan) */
+    /* 5 Kad Modul Utama */
     .card-container {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px;
       width: 100%; max-width: 1420px; perspective: 1000px;
@@ -199,79 +196,12 @@
     .arkib-info h4 { font-size: 0.82rem; font-weight: 700; color: #f8fafc; margin-bottom: 2px; }
     .arkib-meta { font-size: 0.7rem; color: #94a3b8; display: flex; justify-content: space-between; gap: 8px; }
 
-    /* =====================================================================
-       RUANG DASHBOARD JADUAL PELAKSANAAN 2026
-       ===================================================================== */
-    .dashboard-stage {
-      display: none; position: relative; z-index: 10; min-height: 100vh;
-      padding: 88px 18px 48px; width: 100%;
-    }
-
-    .sched-shell {
-      --bg-grad: linear-gradient(135deg, #e8f1ff 0%, #f3f0ff 45%, #e9fbf2 100%);
-      --bg-solid: #eef4ff;
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-soft: #f8fafc;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --border-hair: rgba(15, 23, 42, 0.1);
-
-      max-width: 1380px; margin: 0 auto; border-radius: 28px;
-      background: var(--bg-grad); background-color: var(--bg-solid);
-      color: var(--text-main); padding: 24px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      transition: background 0.3s ease, color 0.3s ease;
-    }
-
-    .sched-shell.theme-dark {
-      --bg-grad: radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.18), transparent 42%),
-                 radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.14), transparent 42%),
-                 linear-gradient(155deg, #071124 0%, #0b1933 55%, #091326 100%);
-      --bg-solid: #071124;
-      --surface: rgba(15, 23, 42, 0.88);
-      --surface-soft: rgba(30, 41, 59, 0.78);
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --border-hair: rgba(148, 163, 184, 0.2);
-      border-color: rgba(148, 163, 184, 0.22);
-    }
-
-    .s-card {
-      background: var(--surface); border: 1px solid var(--border-hair);
-      border-radius: 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      color: var(--text-main);
-    }
-    .s-soft {
-      background: var(--surface-soft); border: 1px solid var(--border-hair);
-      color: var(--text-main);
-    }
-    .s-muted { color: var(--text-sub); }
-
-    .s-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 14px; border-radius: 12px; font-size: 0.78rem; font-weight: 700;
-      cursor: pointer; border: 1px solid var(--border-hair); background: var(--surface);
-      color: var(--text-main); transition: all 0.2s ease;
-    }
-    .s-btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
-    .s-btn-primary {
-      background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; border: none;
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
-    }
-    .s-btn-spirit {
-      background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; border: none;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
-    }
-    .s-btn-export {
-      background: linear-gradient(135deg, #059669, #0d9488); color: #fff; border: none;
-    }
-
+    /* Iframe Viewer untuk semua modul termasuk Jadual */
     .iframe-stage {
-      display: none; width: 100vw; height: calc(100vh - 76px); margin-top: 76px;
+      display: none; width: 100vw; height: calc(100vh - 72px); margin-top: 72px;
       position: relative; z-index: 10;
     }
-    .iframe-stage iframe { width: 100%; height: 100%; border: none; background: #090d16; }
+    .iframe-stage iframe { width: 100%; height: 100%; border: none; background: #eef4ff; }
 
     .footer-info {
       margin-top: 30px; color: #64748b; font-size: 0.78rem; font-weight: 600;
@@ -280,7 +210,6 @@
 
     @media (max-width: 900px) {
       .hero-header h1 { font-size: 1.85rem; }
-      .sched-shell { padding: 16px; border-radius: 20px; }
     }
   </style>
 </head>
@@ -361,9 +290,8 @@
       <p>Akses pantas kepada analisa pencapaian KPI, slaid pembentangan mesyuarat pembangunan, repositori dokumen dasar & pekeliling DOFS, galeri laporan bergambar, serta Dashboard Jadual Pelaksanaan Bahagian Perancangan 2026.</p>
     </div>
 
-    <!-- 5 KAD UTAMA (BERSIH TANPA LABEL LALUAN) -->
+    <!-- 5 KAD UTAMA -->
     <div class="card-container">
-      <!-- Kad 1: KPI -->
       <div class="dash-card card-kpi" id="cardKpi">
         <div class="card-glow"></div>
         <div>
@@ -376,7 +304,6 @@
         </button>
       </div>
 
-      <!-- Kad 2: Mesyuarat -->
       <div class="dash-card card-mesyuarat" id="cardMesyuarat">
         <div class="card-glow"></div>
         <div>
@@ -389,7 +316,6 @@
         </button>
       </div>
 
-      <!-- Kad 3: Repositori DOFS -->
       <div class="dash-card card-dokumen" id="cardDokumen">
         <div class="card-glow"></div>
         <div>
@@ -402,7 +328,6 @@
         </button>
       </div>
 
-      <!-- Kad 4: Laporan Bergambar -->
       <div class="dash-card card-galeri" id="cardGaleri">
         <div class="card-glow"></div>
         <div>
@@ -415,7 +340,6 @@
         </button>
       </div>
 
-      <!-- Kad 5: Dashboard Jadual Pelaksanaan Bahagian Perancangan 2026 -->
       <div class="dash-card card-jadual" id="cardJadual">
         <div class="card-glow"></div>
         <div>
@@ -445,271 +369,15 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       RUANG DASHBOARD JADUAL PELAKSANAAN BAHAGIAN PERANCANGAN 2026
-       ===================================================================== -->
-  <section class="dashboard-stage" id="scheduleStage">
-    <div class="sched-shell" id="schedShell">
-      <!-- Header Utama Dashboard Jadual -->
-      <div class="s-card p-5 mb-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-lg shrink-0">
-            <i class="fa-solid fa-calendar-check"></i>
-          </div>
-          <div>
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">
-              JABATAN PERIKANAN SABAH • BAHAGIAN PERANCANGAN
-            </div>
-            <h2 class="text-xl sm:text-2xl font-black tracking-tight mt-0.5">
-              Dashboard Jadual Pelaksanaan 2026
-            </h2>
-            <p id="schedSpiritQuote" class="text-xs sm:text-sm font-semibold s-muted mt-1">
-              "Perancangan yang jelas dan tersusun menjadikan setiap sasaran lebih mudah dicapai."
-            </p>
-            <p id="schedNextActivityBanner" class="text-xs font-semibold text-sky-600 mt-1"></p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="openAddScheduleModal()" class="s-btn s-btn-primary">
-            <i class="fa-solid fa-plus"></i> Tambah Aktiviti
-          </button>
-          <button type="button" onclick="cycleScheduleQuote()" class="s-btn s-btn-spirit">
-            <i class="fa-solid fa-bolt"></i> Suntikan Semangat
-          </button>
-          <button type="button" onclick="toggleScheduleTheme()" class="s-btn">
-            <i class="fa-solid" id="schedThemeIcon"></i> <span id="schedThemeLabel">Tema Gelap</span>
-          </button>
-          <button type="button" onclick="exportScheduleJson()" class="s-btn s-btn-export">
-            <i class="fa-solid fa-file-export"></i> Eksport JSON
-          </button>
-          <label class="s-btn cursor-pointer">
-            <i class="fa-solid fa-file-import"></i> Import JSON
-            <input type="file" id="importJsonFileInput" accept=".json,application/json" onchange="importScheduleJson(event)" class="hidden">
-          </label>
-          <button type="button" onclick="resetScheduleData()" class="s-btn">
-            <i class="fa-solid fa-rotate-left"></i> Set Semula
-          </button>
-        </div>
-      </div>
-
-      <!-- 6 Kad Ringkasan Metrik -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mb-5">
-        <button type="button" onclick="setScheduleStatusFilter('SEMUA')" class="s-card p-4 text-left cursor-pointer hover:-translate-y-0.5 transition">
-          <div class="text-[10px] font-extrabold uppercase s-muted">Jumlah Aktiviti</div>
-          <div id="statTotalAct" class="text-2xl font-black mt-1">0</div>
-          <div class="text-[11px] s-muted mt-0.5">Jadual 2026</div>
-        </button>
-
-        <button type="button" onclick="setScheduleStatusFilter('SELESAI')" class="s-card p-4 text-left cursor-pointer hover:-translate-y-0.5 transition">
-          <div class="text-[10px] font-extrabold uppercase s-muted">Telah Dilaksanakan</div>
-          <div id="statDoneAct" class="text-2xl font-black text-emerald-600 mt-1">0</div>
-          <div class="text-[11px] s-muted mt-0.5">Klik tapis selesai</div>
-        </button>
-
-        <button type="button" onclick="setScheduleStatusFilter('AKAN_DATANG')" class="s-card p-4 text-left cursor-pointer hover:-translate-y-0.5 transition">
-          <div class="text-[10px] font-extrabold uppercase s-muted">Akan Datang</div>
-          <div id="statUpcomingAct" class="text-2xl font-black text-amber-600 mt-1">0</div>
-          <div class="text-[11px] s-muted mt-0.5">Klik tapis akan datang</div>
-        </button>
-
-        <div class="s-card p-4">
-          <div class="text-[10px] font-extrabold uppercase s-muted">Purata Kemajuan</div>
-          <div id="statAvgProgress" class="text-2xl font-black text-sky-600 mt-1">0%</div>
-          <div class="text-[11px] s-muted mt-0.5">Skala 0% – 100%</div>
-        </div>
-
-        <button type="button" onclick="toggleHighPriorityFilter()" id="btnStatHigh" class="s-card p-4 text-left cursor-pointer hover:-translate-y-0.5 transition">
-          <div class="text-[10px] font-extrabold uppercase s-muted">Keutamaan Tinggi</div>
-          <div id="statHighAct" class="text-2xl font-black text-rose-600 mt-1">0</div>
-          <div id="subStatHigh" class="text-[11px] s-muted mt-0.5">Klik tapis tinggi</div>
-        </button>
-
-        <button type="button" onclick="toggleAlertFilter()" id="btnStatAlert" class="s-card p-4 text-left cursor-pointer hover:-translate-y-0.5 transition">
-          <div class="text-[10px] font-extrabold uppercase s-muted">Amaran Tarikh</div>
-          <div id="statAlertAct" class="text-2xl font-black text-orange-600 mt-1">0</div>
-          <div id="subStatAlert" class="text-[11px] s-muted mt-0.5">Tarikh sasaran dekat/lewat</div>
-        </button>
-      </div>
-
-      <!-- Kemajuan Suku Tahun S1 - S4 -->
-      <div id="quarterGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-5"></div>
-
-      <!-- Bar Kemajuan Keseluruhan -->
-      <div class="s-card p-4 mb-5">
-        <div class="flex items-center justify-between text-xs font-extrabold mb-2">
-          <span>Purata Kemajuan Keseluruhan Aktiviti 2026</span>
-          <span id="overallProgressLabel">0% (0 / 0 Selesai)</span>
-        </div>
-        <div class="h-2.5 w-full rounded-full bg-indigo-500/15 overflow-hidden">
-          <div id="overallProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-600 transition-all duration-300" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <!-- Toolbar Penapis, Carian, Susunan & Mod Paparan -->
-      <div class="s-card p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-500/15">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="setScheduleStatusFilter('SEMUA')" id="pillStatus-SEMUA" class="s-btn s-btn-primary">Semua</button>
-            <button type="button" onclick="setScheduleStatusFilter('SELESAI')" id="pillStatus-SELESAI" class="s-btn">Telah Dilaksanakan</button>
-            <button type="button" onclick="setScheduleStatusFilter('AKAN_DATANG')" id="pillStatus-AKAN_DATANG" class="s-btn">Akan Datang</button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="scheduleCategorySelect" onchange="setScheduleCategory(this.value)" class="s-soft rounded-xl px-3 py-2 text-xs font-bold outline-none">
-              <option value="SEMUA_KATEGORI">Semua Kategori</option>
-            </select>
-
-            <select id="scheduleSortSelect" onchange="setScheduleSort(this.value)" class="s-soft rounded-xl px-3 py-2 text-xs font-bold outline-none">
-              <option value="DEFAULT">Susunan: Lalai</option>
-              <option value="PRIORITY">Susunan: Keutamaan Tinggi</option>
-              <option value="PROGRESS_DESC">Susunan: Kemajuan Tertinggi</option>
-              <option value="PROGRESS_ASC">Susunan: Kemajuan Terendah</option>
-              <option value="TITLE">Susunan: Abjad (A-Z)</option>
-            </select>
-
-            <button type="button" onclick="setScheduleViewMode('LIST')" id="btnViewList" class="s-btn s-btn-primary">
-              <i class="fa-solid fa-list"></i> Senarai
-            </button>
-            <button type="button" onclick="setScheduleViewMode('KANBAN')" id="btnViewKanban" class="s-btn">
-              <i class="fa-solid fa-table-columns"></i> Kanban
-            </button>
-
-            <input
-              type="text"
-              id="scheduleSearchInput"
-              oninput="setScheduleSearch(this.value)"
-              placeholder="Cari aktiviti, lokasi, pegawai..."
-              class="s-soft rounded-xl px-3 py-2 text-xs font-medium outline-none w-48 sm:w-60"
-            >
-          </div>
-        </div>
-
-        <!-- Pil Kategori -->
-        <div id="scheduleCategoryPills" class="flex flex-wrap gap-1.5 mb-4"></div>
-
-        <!-- Kandungan Senarai atau Papan Kanban -->
-        <div id="scheduleListContainer"></div>
-        <div id="scheduleKanbanContainer" class="hidden grid-cols-1 lg:grid-cols-2 gap-4"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- IFRAME VIEWER UNTUK MODUL LAIN -->
+  <!-- IFRAME VIEWER UNTUK SEMUA MODUL -->
   <div class="iframe-stage" id="iframeStage">
     <iframe id="moduleIframe" src=""></iframe>
-  </div>
-
-  <!-- MODAL TAMBAH / SUNTING AKTIVITI -->
-  <div id="scheduleModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
-    <div class="w-full max-w-xl rounded-3xl bg-slate-900 border border-white/15 p-6 text-white shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-        <h3 id="scheduleModalTitle" class="text-base font-extrabold">Tambah Aktiviti Pelaksanaan 2026</h3>
-        <button type="button" onclick="closeScheduleModal()" class="text-slate-400 hover:text-white cursor-pointer">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-
-      <form id="scheduleForm" onsubmit="saveScheduleActivity(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
-        <input type="hidden" id="actEditId">
-
-        <div class="sm:col-span-2">
-          <label class="block font-bold text-slate-300 mb-1" for="actTajuk">Tajuk Aktiviti / Program *</label>
-          <input id="actTajuk" type="text" required placeholder="Contoh: Bengkel Semakan Pelan Strategik 2026" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actHari">Hari / Label Ringkas *</label>
-          <input id="actHari" type="text" required placeholder="Contoh: 15 atau DIS" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actBulan">Bulan / Tahun Ringkas *</label>
-          <input id="actBulan" type="text" required placeholder="Contoh: DIS 2026" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actTarikhPenuh">Tarikh Penuh *</label>
-          <input id="actTarikhPenuh" type="text" required placeholder="Contoh: 15 Dis 2026" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actTarikhSasaran">Tarikh Sasaran / Peringatan</label>
-          <input id="actTarikhSasaran" type="date" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actSuku">Suku Tahun *</label>
-          <select id="actSuku" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-            <option value="S1">Suku 1 (Jan - Mac)</option>
-            <option value="S2">Suku 2 (Apr - Jun)</option>
-            <option value="S3">Suku 3 (Jul - Sep)</option>
-            <option value="S4" selected>Suku 4 (Okt - Dis)</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actStatus">Status Pelaksanaan *</label>
-          <select id="actStatus" onchange="onModalStatusChange()" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-            <option value="AKAN_DATANG">AKAN DATANG</option>
-            <option value="SELESAI">TELAH DILAKSANAKAN</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actKeutamaan">Tahap Keutamaan *</label>
-          <select id="actKeutamaan" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-            <option value="TINGGI">TINGGI</option>
-            <option value="SEDERHANA" selected>SEDERHANA</option>
-            <option value="RENDAH">RENDAH</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actLokasi">Lokasi *</label>
-          <input id="actLokasi" type="text" required placeholder="Contoh: Kota Kinabalu" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-        </div>
-
-        <div class="sm:col-span-2">
-          <label class="block font-bold text-slate-300 mb-1" for="actKemajuan">Peratus Kemajuan Aktiviti (%)</label>
-          <div class="flex items-center gap-3">
-            <input id="actKemajuan" type="range" min="0" max="100" step="5" value="0" oninput="onModalProgressChange()" class="flex-1 accent-amber-500 cursor-pointer">
-            <span id="actKemajuanVal" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-extrabold min-w-[52px] text-center">0%</span>
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actPegawai">Pegawai / Unit Bertanggungjawab</label>
-          <input id="actPegawai" type="text" placeholder="Contoh: Unit Perancangan & Dasar" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-300 mb-1" for="actKategori">Kategori *</label>
-          <input id="actKategori" type="text" required placeholder="Contoh: BENGKEL & MESYUARAT" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-        </div>
-
-        <div class="sm:col-span-2">
-          <label class="block font-bold text-slate-300 mb-1" for="actCatatan">Catatan / Peringatan / Hasil</label>
-          <input id="actCatatan" type="text" placeholder="Contoh: Semakan akhir sebelum mesyuarat" class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-2.5 text-white outline-none focus:border-amber-400">
-        </div>
-
-        <div class="sm:col-span-2 flex justify-end gap-2 pt-3 border-t border-white/10">
-          <button type="button" onclick="closeScheduleModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold cursor-pointer">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-extrabold cursor-pointer">
-            <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan
-          </button>
-        </div>
-      </form>
-    </div>
   </div>
 
   <!-- NOTIFIKASI TOAST -->
   <div id="portalToast" class="fixed bottom-5 right-5 z-50 opacity-0 pointer-events-none transition-all duration-300 translate-y-2 px-4 py-3 rounded-2xl bg-slate-900 border border-amber-400/40 text-xs font-extrabold text-white shadow-2xl"></div>
 
   <script>
-    // =========================================================================
-    // 1. JAM, CUACA, PASANG SURUT & ARKIB DOKUMENTASI
-    // =========================================================================
     function updateClock() {
       const now = new Date();
       let hours = now.getHours();
@@ -777,7 +445,7 @@
     renderArkib();
 
     // =========================================================================
-    // 2. NAVIGASI ANTARA PORTAL UTAMA DAN DASHBOARD MODUL
+    // NAVIGASI KE DASHBOARD TERKINI (TERMASUK DASHBOARD_JADUAL_PELAKSANAAN_2026.html)
     // =========================================================================
     const MODULE_META = {
       kpi: {
@@ -803,7 +471,7 @@
       jadual: {
         title: "📅 DASHBOARD JADUAL PELAKSANAAN BAHAGIAN PERANCANGAN 2026",
         subtitle: "Pemantauan Aktiviti & Kemajuan S1–S4 • Tahun 2026",
-        src: ""
+        src: "DASHBOARD_JADUAL_PELAKSANAAN_2026.html"
       }
     };
 
@@ -829,655 +497,19 @@
         else activeBtn.className = "btn-nav active";
       }
 
-      if (key === "jadual") {
-        document.getElementById("iframeStage").style.display = "none";
-        document.getElementById("moduleIframe").src = "";
-        document.getElementById("scheduleStage").style.display = "block";
-        renderScheduleDashboard();
-      } else {
-        document.getElementById("scheduleStage").style.display = "none";
-        document.getElementById("iframeStage").style.display = "block";
-        document.getElementById("moduleIframe").src = meta.src;
-      }
+      const iframe = document.getElementById("moduleIframe");
+      document.getElementById("iframeStage").style.display = "block";
+      const sep = meta.src.includes("?") ? "&" : "?";
+      iframe.src = `${meta.src}${sep}v=${Date.now()}`;
     }
 
     function goHome() {
       document.getElementById("landingPage").style.display = "flex";
       document.getElementById("topNav").style.display = "none";
-      document.getElementById("scheduleStage").style.display = "none";
       document.getElementById("iframeStage").style.display = "none";
       document.getElementById("moduleIframe").src = "";
     }
 
-    // =========================================================================
-    // 3. LOGIK PENUH DASHBOARD JADUAL PELAKSANAAN 2026
-    // =========================================================================
-    const SCHED_DATA_KEY = "dofs_jadual_pelaksanaan_2026_v2";
-    const SCHED_THEME_KEY = "dofs_jadual_theme_v2";
-
-    const SPIRIT_QUOTES = [
-      "\"Perancangan yang jelas dan tersusun menjadikan setiap sasaran lebih mudah dicapai.\"",
-      "\"Satu langkah terancang hari ini membawa impak besar kepada prestasi bahagian esok.\"",
-      "\"Kerjasama berpasukan dan pemantauan berterusan adalah kunci kejayaan pelaksanaan 2026.\"",
-      "\"Setiap tugasan yang diselesaikan tepat pada jadual membina kecemerlangan jabatan.\""
-    ];
-
-    const DEFAULT_SCHEDULE_ACTIVITIES = [
-      {
-        id: "sch-1",
-        hari: "12",
-        bulan: "SEP 2026",
-        tarikhPenuh: "12 Sept 2026",
-        tarikhSasaran: "2026-09-12",
-        suku: "S3",
-        keutamaan: "TINGGI",
-        kemajuan: 100,
-        pegawai: "Unit Perancangan & Hala Tuju",
-        tajuk: "Taklimat Hala Tuju Perancangan 2026",
-        lokasi: "Kota Kinabalu",
-        kategori: "TAKLIMAT & HALA TUJU",
-        catatan: "Penyelarasan fokus dan sasaran perancangan bahagian bagi tahun 2026.",
-        status: "SELESAI"
-      },
-      {
-        id: "sch-2",
-        hari: "20",
-        bulan: "OKT 2026",
-        tarikhPenuh: "20 Okt 2026",
-        tarikhSasaran: "2026-10-20",
-        suku: "S4",
-        keutamaan: "TINGGI",
-        kemajuan: 100,
-        pegawai: "Unit Pembangunan Projek",
-        tajuk: "Mesyuarat Pembangunan Bil. 2/2026",
-        lokasi: "Bilik Mesyuarat Bahagian Perancangan",
-        kategori: "MESYUARAT PEMBANGUNAN",
-        catatan: "Semakan status fizikal & kewangan projek pembangunan serta unjuran sebutharga.",
-        status: "SELESAI"
-      },
-      {
-        id: "sch-3",
-        hari: "04",
-        bulan: "DIS 2026",
-        tarikhPenuh: "04 Dis 2026",
-        tarikhSasaran: "2026-12-04",
-        suku: "S4",
-        keutamaan: "TINGGI",
-        kemajuan: 75,
-        pegawai: "Unit Dasar & Strategi",
-        tajuk: "Semakan Akhir Draf Pelan Tindakan Daerah",
-        lokasi: "Bahagian Perancangan DOFS",
-        kategori: "PELAN TINDAKAN",
-        catatan: "Menunggu maklum balas akhir daripada pejabat daerah terpilih.",
-        status: "AKAN_DATANG"
-      },
-      {
-        id: "sch-4",
-        hari: "DIS",
-        bulan: "2026",
-        tarikhPenuh: "Disember 2026",
-        tarikhSasaran: "2026-12-22",
-        suku: "S4",
-        keutamaan: "SEDERHANA",
-        kemajuan: 45,
-        pegawai: "Unit KPI & Pelaporan",
-        tajuk: "Kompilasi Pencapaian KPI & Laporan Tahunan 2026",
-        lokasi: "Bahagian Perancangan DOFS",
-        kategori: "KPI & PELAPORAN",
-        catatan: "Penyediaan draf akhir pelaporan tahunan dan semakan sasaran KPI.",
-        status: "AKAN_DATANG"
-      }
-    ];
-
-    let scheduleList = loadScheduleList();
-    let schedStatusFilter = "SEMUA";
-    let schedQuarterFilter = "SEMUA_SUKU";
-    let schedCategoryFilter = "SEMUA_KATEGORI";
-    let schedSortMode = "DEFAULT";
-    let schedSearchQuery = "";
-    let schedViewMode = "LIST";
-    let schedOnlyHigh = false;
-    let schedOnlyAlert = false;
-    let schedQuoteIndex = 0;
-    let schedDarkTheme = localStorage.getItem(SCHED_THEME_KEY) === "dark";
-    let draggedActivityId = null;
-
-    function loadScheduleList() {
-      try {
-        const raw = localStorage.getItem(SCHED_DATA_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_ACTIVITIES));
-    }
-
-    function saveScheduleList() {
-      localStorage.setItem(SCHED_DATA_KEY, JSON.stringify(scheduleList));
-    }
-
-    function getTargetDateAlert(item) {
-      if (item.status === "SELESAI" || !item.tarikhSasaran) return null;
-      const todayIso = new Date().toISOString().slice(0, 10);
-      const target = new Date(item.tarikhSasaran + "T00:00:00");
-      const today = new Date(todayIso + "T00:00:00");
-      if (isNaN(target.getTime())) return null;
-      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      if (diffDays < 0) {
-        return { type: "OVERDUE", label: `LEWAT ${Math.abs(diffDays)} HARI`, badgeClass: "bg-rose-500/15 text-rose-600 border-rose-500/35" };
-      }
-      if (diffDays <= 7) {
-        return { type: "DUE_SOON", label: diffDays === 0 ? "TARIKH SASARAN HARI INI" : `DALAM ${diffDays} HARI`, badgeClass: "bg-amber-500/15 text-amber-600 border-amber-500/35" };
-      }
-      return null;
-    }
-
-    function getPriorityRank(p) {
-      const u = (p || "").toUpperCase();
-      if (u === "TINGGI") return 1;
-      if (u === "SEDERHANA") return 2;
-      return 3;
-    }
-
-    function getPriorityBadge(p) {
-      const u = (p || "SEDERHANA").toUpperCase();
-      if (u === "TINGGI") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-600 border border-rose-500/35">KEUTAMAAN TINGGI</span>`;
-      if (u === "RENDAH") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/15 s-muted border border-slate-400/30">KEUTAMAAN RENDAH</span>`;
-      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-500/15 text-sky-600 border border-sky-500/35">KEUTAMAAN SEDERHANA</span>`;
-    }
-
-    function getFilteredSchedule(ignoreStatus = false) {
-      const q = schedSearchQuery.trim().toLowerCase();
-      const filtered = scheduleList.filter(item => {
-        const okStatus = ignoreStatus || schedStatusFilter === "SEMUA" || item.status === schedStatusFilter;
-        const okQuarter = schedQuarterFilter === "SEMUA_SUKU" || (item.suku || "S4") === schedQuarterFilter;
-        const okCat = schedCategoryFilter === "SEMUA_KATEGORI" || (item.kategori || "").trim() === schedCategoryFilter;
-        const okHigh = !schedOnlyHigh || (item.keutamaan || "").toUpperCase() === "TINGGI";
-        const okAlert = !schedOnlyAlert || !!getTargetDateAlert(item);
-        const okSearch = !q ||
-          (item.tajuk || "").toLowerCase().includes(q) ||
-          (item.lokasi || "").toLowerCase().includes(q) ||
-          (item.pegawai || "").toLowerCase().includes(q) ||
-          (item.kategori || "").toLowerCase().includes(q) ||
-          (item.catatan || "").toLowerCase().includes(q);
-        return okStatus && okQuarter && okCat && okHigh && okAlert && okSearch;
-      });
-
-      if (schedSortMode === "PRIORITY") {
-        filtered.sort((a, b) => getPriorityRank(a.keutamaan) - getPriorityRank(b.keutamaan));
-      } else if (schedSortMode === "PROGRESS_DESC") {
-        filtered.sort((a, b) => (b.kemajuan ?? 0) - (a.kemajuan ?? 0));
-      } else if (schedSortMode === "PROGRESS_ASC") {
-        filtered.sort((a, b) => (a.kemajuan ?? 0) - (b.kemajuan ?? 0));
-      } else if (schedSortMode === "TITLE") {
-        filtered.sort((a, b) => (a.tajuk || "").localeCompare(b.tajuk || "", "ms"));
-      }
-      return filtered;
-    }
-
-    function renderScheduleDashboard() {
-      const shell = document.getElementById("schedShell");
-      if (schedDarkTheme) shell.classList.add("theme-dark");
-      else shell.classList.remove("theme-dark");
-
-      document.getElementById("schedThemeIcon").className = schedDarkTheme ? "fa-solid fa-sun text-amber-400" : "fa-solid fa-moon text-indigo-600";
-      document.getElementById("schedThemeLabel").innerText = schedDarkTheme ? "Tema Cerah" : "Tema Gelap";
-      document.getElementById("schedSpiritQuote").innerText = SPIRIT_QUOTES[schedQuoteIndex];
-
-      const total = scheduleList.length;
-      const done = scheduleList.filter(i => i.status === "SELESAI").length;
-      const upcoming = scheduleList.filter(i => i.status !== "SELESAI").length;
-      const highCount = scheduleList.filter(i => (i.keutamaan || "").toUpperCase() === "TINGGI").length;
-      const alertCount = scheduleList.filter(i => !!getTargetDateAlert(i)).length;
-      const avgProgress = total > 0
-        ? Math.round(scheduleList.reduce((acc, i) => acc + (i.kemajuan ?? (i.status === "SELESAI" ? 100 : 0)), 0) / total)
-        : 0;
-
-      document.getElementById("statTotalAct").innerText = total;
-      document.getElementById("statDoneAct").innerText = done;
-      document.getElementById("statUpcomingAct").innerText = upcoming;
-      document.getElementById("statAvgProgress").innerText = `${avgProgress}%`;
-      document.getElementById("statHighAct").innerText = highCount;
-      document.getElementById("statAlertAct").innerText = alertCount;
-
-      document.getElementById("subStatHigh").innerText = schedOnlyHigh ? "Penapis aktif" : "Klik tapis tinggi";
-      document.getElementById("subStatAlert").innerText = schedOnlyAlert ? "Penapis aktif" : "Tarikh sasaran dekat/lewat";
-
-      document.getElementById("overallProgressLabel").innerText = `${avgProgress}% (${done} / ${total} Selesai)`;
-      document.getElementById("overallProgressBar").style.width = `${avgProgress}%`;
-
-      const nextAct = scheduleList.find(i => i.status !== "SELESAI");
-      document.getElementById("schedNextActivityBanner").innerHTML = nextAct
-        ? `<i class="fa-solid fa-bell mr-1"></i> Aktiviti Akan Datang: <strong>${escapeHtml(nextAct.tajuk)}</strong> (${nextAct.kemajuan ?? 0}% kemajuan) • ${escapeHtml(nextAct.tarikhPenuh)}`
-        : `<i class="fa-solid fa-circle-check mr-1"></i> Semua aktiviti dalam jadual 2026 telah selesai dilaksanakan.`;
-
-      const quarters = [
-        { code: "S1", label: "Suku 1 (Jan–Mac)" },
-        { code: "S2", label: "Suku 2 (Apr–Jun)" },
-        { code: "S3", label: "Suku 3 (Jul–Sep)" },
-        { code: "S4", label: "Suku 4 (Okt–Dis)" }
-      ];
-      document.getElementById("quarterGrid").innerHTML = quarters.map(q => {
-        const items = scheduleList.filter(i => i.suku === q.code);
-        const pct = items.length > 0
-          ? Math.round(items.reduce((s, i) => s + (i.kemajuan ?? (i.status === "SELESAI" ? 100 : 0)), 0) / items.length)
-          : 0;
-        const qDone = items.filter(i => i.status === "SELESAI").length;
-        const active = schedQuarterFilter === q.code ? "ring-2 ring-indigo-500" : "";
-        return `
-          <button type="button" onclick="setScheduleQuarter('${q.code}')" class="s-card p-3.5 text-left cursor-pointer hover:-translate-y-0.5 transition ${active}">
-            <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
-              <span>${q.label}</span>
-              <span class="text-indigo-600">${pct}% • ${qDone}/${items.length}</span>
-            </div>
-            <div class="h-1.5 w-full rounded-full bg-indigo-500/15 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-600" style="width:${pct}%"></div>
-            </div>
-          </button>
-        `;
-      }).join("");
-
-      const categories = [...new Set(scheduleList.map(i => (i.kategori || "UMUM").trim()).filter(Boolean))];
-      const catSelect = document.getElementById("scheduleCategorySelect");
-      catSelect.innerHTML = `<option value="SEMUA_KATEGORI">Semua Kategori</option>` +
-        categories.map(c => `<option value="${escapeAttr(c)}" ${schedCategoryFilter === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
-
-      document.getElementById("scheduleCategoryPills").innerHTML = [
-        `<button type="button" onclick="setScheduleCategory('SEMUA_KATEGORI')" class="px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${schedCategoryFilter === 'SEMUA_KATEGORI' ? 'bg-sky-600 text-white' : 's-soft s-muted'}">Semua (${total})</button>`,
-        ...categories.map(cat => {
-          const cnt = scheduleList.filter(i => (i.kategori || "").trim() === cat).length;
-          const active = schedCategoryFilter === cat;
-          return `<button type="button" onclick="setScheduleCategory('${escapeJs(cat)}')" class="px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${active ? 'bg-sky-600 text-white' : 's-soft s-muted'}">${escapeHtml(cat)} (${cnt})</button>`;
-        })
-      ].join("");
-
-      ["SEMUA", "SELESAI", "AKAN_DATANG"].forEach(st => {
-        const pill = document.getElementById(`pillStatus-${st}`);
-        if (pill) pill.className = schedStatusFilter === st ? "s-btn s-btn-primary" : "s-btn";
-      });
-
-      document.getElementById("btnViewList").className = schedViewMode === "LIST" ? "s-btn s-btn-primary" : "s-btn";
-      document.getElementById("btnViewKanban").className = schedViewMode === "KANBAN" ? "s-btn s-btn-primary" : "s-btn";
-
-      const listEl = document.getElementById("scheduleListContainer");
-      const kanbanEl = document.getElementById("scheduleKanbanContainer");
-
-      if (schedViewMode === "KANBAN") {
-        listEl.classList.add("hidden");
-        kanbanEl.classList.remove("hidden");
-        kanbanEl.classList.add("grid");
-        renderScheduleKanban(kanbanEl);
-      } else {
-        kanbanEl.classList.add("hidden");
-        kanbanEl.classList.remove("grid");
-        listEl.classList.remove("hidden");
-        renderScheduleList(listEl);
-      }
-    }
-
-    function renderScheduleList(container) {
-      const rows = getFilteredSchedule(false);
-      if (rows.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 text-sm s-muted">Tiada aktiviti sepadan dengan tapisan atau carian semasa.</div>`;
-        return;
-      }
-
-      container.innerHTML = `<div class="space-y-3">` + rows.map(item => {
-        const isDone = item.status === "SELESAI";
-        const pct = item.kemajuan ?? (isDone ? 100 : 0);
-        const alertObj = getTargetDateAlert(item);
-        const alertBadge = alertObj
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${alertObj.badgeClass}"><i class="fa-solid fa-bell mr-1"></i>${escapeHtml(alertObj.label)}</span>`
-          : "";
-
-        return `
-          <div class="s-soft rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition hover:-translate-y-0.5 ${alertObj && alertObj.type === 'OVERDUE' ? 'border-rose-500/50' : ''}">
-            <div class="flex items-start gap-3.5 min-w-0 flex-1">
-              <div class="w-16 shrink-0 rounded-xl bg-indigo-500/15 border border-indigo-500/30 py-2 px-1 text-center">
-                <div class="text-sm font-black text-indigo-600 leading-none">${escapeHtml(item.hari)}</div>
-                <div class="text-[10px] font-extrabold s-muted uppercase mt-1">${escapeHtml(item.bulan)}</div>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2 flex-wrap mb-1">
-                  <span class="text-sm font-extrabold">${escapeHtml(item.tajuk)}</span>
-                  ${getPriorityBadge(item.keutamaan)}
-                  ${alertBadge}
-                </div>
-
-                <div class="flex items-center gap-2.5 my-2 max-w-md">
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="5"
-                    value="${pct}"
-                    onchange="updateInlineProgress('${escapeJs(item.id)}', this.value)"
-                    class="flex-1 accent-indigo-600 cursor-pointer"
-                    title="Ubah peratus kemajuan (${pct}%)"
-                  >
-                  <span class="text-[11px] font-extrabold text-indigo-600 shrink-0 min-w-[78px] text-right">${pct}% Kemajuan</span>
-                </div>
-
-                ${item.catatan ? `<p class="text-xs s-muted mb-1.5 leading-relaxed">${escapeHtml(item.catatan)}</p>` : ""}
-
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] s-muted">
-                  <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(item.tarikhPenuh)} (${escapeHtml(item.suku || "S4")})</span>
-                  ${item.tarikhSasaran ? `<span><i class="fa-solid fa-flag mr-1"></i>Sasaran: ${escapeHtml(item.tarikhSasaran)}</span>` : ""}
-                  <span><i class="fa-solid fa-location-dot mr-1"></i>${escapeHtml(item.lokasi)}</span>
-                  ${item.pegawai ? `<span><i class="fa-solid fa-user-tie mr-1"></i>${escapeHtml(item.pegawai)}</span>` : ""}
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 flex-wrap shrink-0">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sky-500/15 text-sky-600 border border-sky-500/30">
-                ${escapeHtml(item.kategori)}
-              </span>
-              <button type="button" onclick="toggleScheduleStatus('${escapeJs(item.id)}')" class="px-3 py-1.5 rounded-full text-[10px] font-extrabold border cursor-pointer transition ${isDone ? 'bg-emerald-500/15 text-emerald-600 border-emerald-500/35' : 'bg-amber-500/15 text-amber-600 border-amber-500/35'}">
-                ${isDone ? "TELAH DILAKSANAKAN" : "AKAN DATANG"}
-              </button>
-              <button type="button" onclick="openEditScheduleModal('${escapeJs(item.id)}')" class="s-btn p-2" title="Sunting">
-                <i class="fa-solid fa-pen text-xs"></i>
-              </button>
-              <button type="button" onclick="duplicateScheduleActivity('${escapeJs(item.id)}')" class="s-btn p-2" title="Duplikasi">
-                <i class="fa-regular fa-copy text-xs"></i>
-              </button>
-              <button type="button" onclick="deleteScheduleActivity('${escapeJs(item.id)}')" class="s-btn p-2 text-rose-600" title="Buang">
-                <i class="fa-solid fa-trash text-xs"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("") + `</div>`;
-    }
-
-    function renderScheduleKanban(container) {
-      const items = getFilteredSchedule(true);
-      const upcoming = items.filter(i => i.status !== "SELESAI");
-      const done = items.filter(i => i.status === "SELESAI");
-
-      const buildCol = (title, list, accentCls, targetStatus) => `
-        <div ondragover="onKanbanDragOver(event)" ondragleave="onKanbanDragLeave(event)" ondrop="onKanbanDrop(event, '${targetStatus}')" class="s-soft rounded-2xl p-4 min-h-[240px]">
-          <div class="flex items-center justify-between text-xs font-extrabold pb-2.5 mb-3 border-b border-slate-500/15 ${accentCls}">
-            <span>${title} (${list.length})</span>
-            <span class="s-muted text-[11px]">Seret & lepas kad</span>
-          </div>
-          <div class="space-y-2.5">
-            ${list.length ? list.map(item => {
-              const pct = item.kemajuan ?? (item.status === "SELESAI" ? 100 : 0);
-              const alertObj = getTargetDateAlert(item);
-              return `
-                <div draggable="true" ondragstart="onKanbanDragStart(event, '${escapeJs(item.id)}')" ondragend="onKanbanDragEnd(event)" class="s-card rounded-xl p-3 cursor-grab space-y-2">
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <span class="text-xs font-extrabold">${escapeHtml(item.tajuk)}</span>
-                    ${getPriorityBadge(item.keutamaan)}
-                  </div>
-                  ${alertObj ? `<div><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${alertObj.badgeClass}">${escapeHtml(alertObj.label)}</span></div>` : ""}
-                  <div class="flex items-center gap-2">
-                    <div class="flex-1 h-1.5 rounded-full bg-indigo-500/15 overflow-hidden">
-                      <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500" style="width:${pct}%"></div>
-                    </div>
-                    <span class="text-[10px] font-extrabold text-indigo-600">${pct}%</span>
-                  </div>
-                  <div class="flex items-center justify-between text-[11px] s-muted">
-                    <span>${escapeHtml(item.tarikhPenuh)}</span>
-                    <div class="flex gap-1">
-                      <button type="button" onclick="openEditScheduleModal('${escapeJs(item.id)}')" class="s-btn p-1.5"><i class="fa-solid fa-pen text-[10px]"></i></button>
-                      <button type="button" onclick="deleteScheduleActivity('${escapeJs(item.id)}')" class="s-btn p-1.5 text-rose-600"><i class="fa-solid fa-trash text-[10px]"></i></button>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join("") : `<div class="text-center py-8 text-xs s-muted">Tiada aktiviti dalam kolum ini.</div>`}
-          </div>
-        </div>
-      `;
-
-      container.innerHTML =
-        buildCol(`<i class="fa-regular fa-clock mr-1"></i> AKAN DATANG`, upcoming, "text-amber-600", "AKAN_DATANG") +
-        buildCol(`<i class="fa-solid fa-circle-check mr-1"></i> TELAH DILAKSANAKAN`, done, "text-emerald-600", "SELESAI");
-    }
-
-    function setScheduleStatusFilter(f) { schedStatusFilter = f; renderScheduleDashboard(); }
-    function setScheduleQuarter(q) { schedQuarterFilter = schedQuarterFilter === q ? "SEMUA_SUKU" : q; renderScheduleDashboard(); }
-    function setScheduleCategory(c) { schedCategoryFilter = c; renderScheduleDashboard(); }
-    function setScheduleSort(s) { schedSortMode = s; renderScheduleDashboard(); }
-    function setScheduleSearch(v) { schedSearchQuery = v; renderScheduleDashboard(); }
-    function setScheduleViewMode(m) { schedViewMode = m; renderScheduleDashboard(); }
-    function toggleHighPriorityFilter() { schedOnlyHigh = !schedOnlyHigh; renderScheduleDashboard(); }
-    function toggleAlertFilter() { schedOnlyAlert = !schedOnlyAlert; renderScheduleDashboard(); }
-    function cycleScheduleQuote() { schedQuoteIndex = (schedQuoteIndex + 1) % SPIRIT_QUOTES.length; renderScheduleDashboard(); showToast("Suntikan semangat baharu diaktifkan!"); }
-    function toggleScheduleTheme() {
-      schedDarkTheme = !schedDarkTheme;
-      localStorage.setItem(SCHED_THEME_KEY, schedDarkTheme ? "dark" : "light");
-      renderScheduleDashboard();
-    }
-
-    function updateInlineProgress(id, val) {
-      const item = scheduleList.find(i => i.id === id);
-      if (!item) return;
-      const pct = Math.max(0, Math.min(100, parseInt(val || "0", 10)));
-      item.kemajuan = pct;
-      if (pct === 100) item.status = "SELESAI";
-      else if (item.status === "SELESAI" && pct < 100) item.status = "AKAN_DATANG";
-      saveScheduleList();
-      renderScheduleDashboard();
-      showToast(`Kemajuan "${item.tajuk}" dikemas kini ke ${pct}%.`);
-    }
-
-    function toggleScheduleStatus(id) {
-      const item = scheduleList.find(i => i.id === id);
-      if (!item) return;
-      if (item.status === "SELESAI") {
-        item.status = "AKAN_DATANG";
-        if (item.kemajuan === 100) item.kemajuan = 50;
-      } else {
-        item.status = "SELESAI";
-        item.kemajuan = 100;
-      }
-      saveScheduleList();
-      renderScheduleDashboard();
-      showToast(item.status === "SELESAI" ? "Ditanda: Telah Dilaksanakan (100%)" : "Ditanda: Akan Datang");
-    }
-
-    function duplicateScheduleActivity(id) {
-      const orig = scheduleList.find(i => i.id === id);
-      if (!orig) return;
-      scheduleList.push({ ...orig, id: "sch-" + Date.now(), tajuk: `${orig.tajuk} (Salinan)` });
-      saveScheduleList();
-      renderScheduleDashboard();
-      showToast("Aktiviti berjaya diduplikasi.");
-    }
-
-    function deleteScheduleActivity(id) {
-      scheduleList = scheduleList.filter(i => i.id !== id);
-      saveScheduleList();
-      renderScheduleDashboard();
-      showToast("Aktiviti telah dibuang.");
-    }
-
-    function resetScheduleData() {
-      scheduleList = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_ACTIVITIES));
-      schedStatusFilter = "SEMUA";
-      schedQuarterFilter = "SEMUA_SUKU";
-      schedCategoryFilter = "SEMUA_KATEGORI";
-      schedOnlyHigh = false;
-      schedOnlyAlert = false;
-      saveScheduleList();
-      renderScheduleDashboard();
-      showToast("Jadual Pelaksanaan 2026 dipulihkan ke senarai asal.");
-    }
-
-    function exportScheduleJson() {
-      const blob = new Blob([JSON.stringify(scheduleList, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "jadual_pelaksanaan_bahagian_perancangan_2026.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Fail JSON jadual berjaya dieksport.");
-    }
-
-    function importScheduleJson(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed)) {
-            showToast("Format JSON tidak sah: mestilah senarai aktiviti.");
-            return;
-          }
-          scheduleList = parsed.map((row, idx) => ({
-            id: row.id || `imp-${Date.now()}-${idx}`,
-            hari: row.hari || "01",
-            bulan: row.bulan || "2026",
-            tarikhPenuh: row.tarikhPenuh || "2026",
-            tarikhSasaran: row.tarikhSasaran || "",
-            suku: row.suku || "S4",
-            keutamaan: row.keutamaan || "SEDERHANA",
-            kemajuan: typeof row.kemajuan === "number" ? row.kemajuan : (row.status === "SELESAI" ? 100 : 0),
-            pegawai: row.pegawai || "",
-            tajuk: row.tajuk || "Aktiviti Diimport",
-            lokasi: row.lokasi || "Kota Kinabalu",
-            kategori: row.kategori || "UMUM",
-            catatan: row.catatan || "",
-            status: row.status === "SELESAI" ? "SELESAI" : "AKAN_DATANG"
-          }));
-          saveScheduleList();
-          renderScheduleDashboard();
-          showToast(`Berjaya mengimport ${scheduleList.length} aktiviti daripada JSON.`);
-        } catch (err) {
-          showToast("Gagal membaca fail JSON.");
-        }
-        event.target.value = "";
-      };
-      reader.readAsText(file);
-    }
-
-    function onKanbanDragStart(e, id) { draggedActivityId = id; e.currentTarget.style.opacity = "0.5"; }
-    function onKanbanDragEnd(e) { e.currentTarget.style.opacity = "1"; }
-    function onKanbanDragOver(e) { e.preventDefault(); e.currentTarget.classList.add("ring-2", "ring-sky-500"); }
-    function onKanbanDragLeave(e) { e.currentTarget.classList.remove("ring-2", "ring-sky-500"); }
-    function onKanbanDrop(e, targetStatus) {
-      e.preventDefault();
-      e.currentTarget.classList.remove("ring-2", "ring-sky-500");
-      if (!draggedActivityId) return;
-      const item = scheduleList.find(i => i.id === draggedActivityId);
-      draggedActivityId = null;
-      if (!item || item.status === targetStatus) return;
-      item.status = targetStatus;
-      if (targetStatus === "SELESAI") item.kemajuan = 100;
-      else if (item.kemajuan === 100) item.kemajuan = 50;
-      saveScheduleList();
-      renderScheduleDashboard();
-      showToast(targetStatus === "SELESAI" ? "Dipindahkan ke: Telah Dilaksanakan" : "Dipindahkan ke: Akan Datang");
-    }
-
-    function openAddScheduleModal() {
-      document.getElementById("scheduleModalTitle").innerText = "Tambah Aktiviti Pelaksanaan 2026";
-      document.getElementById("actEditId").value = "";
-      document.getElementById("scheduleForm").reset();
-      document.getElementById("actBulan").value = "DIS 2026";
-      document.getElementById("actSuku").value = "S4";
-      document.getElementById("actKeutamaan").value = "SEDERHANA";
-      document.getElementById("actStatus").value = "AKAN_DATANG";
-      document.getElementById("actKemajuan").value = 0;
-      document.getElementById("actKemajuanVal").innerText = "0%";
-      document.getElementById("scheduleModal").classList.remove("hidden");
-    }
-
-    function openEditScheduleModal(id) {
-      const item = scheduleList.find(i => i.id === id);
-      if (!item) return;
-      const pct = item.kemajuan ?? (item.status === "SELESAI" ? 100 : 0);
-      document.getElementById("scheduleModalTitle").innerText = "Sunting Aktiviti Pelaksanaan 2026";
-      document.getElementById("actEditId").value = item.id;
-      document.getElementById("actTajuk").value = item.tajuk || "";
-      document.getElementById("actHari").value = item.hari || "";
-      document.getElementById("actBulan").value = item.bulan || "";
-      document.getElementById("actTarikhPenuh").value = item.tarikhPenuh || "";
-      document.getElementById("actTarikhSasaran").value = item.tarikhSasaran || "";
-      document.getElementById("actSuku").value = item.suku || "S4";
-      document.getElementById("actKeutamaan").value = item.keutamaan || "SEDERHANA";
-      document.getElementById("actLokasi").value = item.lokasi || "";
-      document.getElementById("actPegawai").value = item.pegawai || "";
-      document.getElementById("actKategori").value = item.kategori || "";
-      document.getElementById("actCatatan").value = item.catatan || "";
-      document.getElementById("actStatus").value = item.status || "AKAN_DATANG";
-      document.getElementById("actKemajuan").value = pct;
-      document.getElementById("actKemajuanVal").innerText = `${pct}%`;
-      document.getElementById("scheduleModal").classList.remove("hidden");
-    }
-
-    function closeScheduleModal() {
-      document.getElementById("scheduleModal").classList.add("hidden");
-    }
-
-    function onModalProgressChange() {
-      const pct = parseInt(document.getElementById("actKemajuan").value || "0", 10);
-      document.getElementById("actKemajuanVal").innerText = `${pct}%`;
-      if (pct === 100) document.getElementById("actStatus").value = "SELESAI";
-      else if (document.getElementById("actStatus").value === "SELESAI" && pct < 100) {
-        document.getElementById("actStatus").value = "AKAN_DATANG";
-      }
-    }
-
-    function onModalStatusChange() {
-      const st = document.getElementById("actStatus").value;
-      const slider = document.getElementById("actKemajuan");
-      if (st === "SELESAI") {
-        slider.value = 100;
-        document.getElementById("actKemajuanVal").innerText = "100%";
-      } else if (parseInt(slider.value || "0", 10) === 100) {
-        slider.value = 50;
-        document.getElementById("actKemajuanVal").innerText = "50%";
-      }
-    }
-
-    function saveScheduleActivity(e) {
-      e.preventDefault();
-      const idVal = document.getElementById("actEditId").value;
-      const statusVal = document.getElementById("actStatus").value;
-      const pctVal = parseInt(document.getElementById("actKemajuan").value || "0", 10);
-
-      const record = {
-        id: idVal || ("sch-" + Date.now()),
-        tajuk: document.getElementById("actTajuk").value.trim(),
-        hari: document.getElementById("actHari").value.trim().toUpperCase(),
-        bulan: document.getElementById("actBulan").value.trim().toUpperCase(),
-        tarikhPenuh: document.getElementById("actTarikhPenuh").value.trim(),
-        tarikhSasaran: document.getElementById("actTarikhSasaran").value || "",
-        suku: document.getElementById("actSuku").value,
-        keutamaan: document.getElementById("actKeutamaan").value,
-        kemajuan: statusVal === "SELESAI" ? 100 : pctVal,
-        lokasi: document.getElementById("actLokasi").value.trim(),
-        pegawai: document.getElementById("actPegawai").value.trim(),
-        kategori: document.getElementById("actKategori").value.trim().toUpperCase(),
-        catatan: document.getElementById("actCatatan").value.trim(),
-        status: statusVal
-      };
-
-      if (idVal) {
-        const idx = scheduleList.findIndex(i => i.id === idVal);
-        if (idx !== -1) scheduleList[idx] = record;
-        showToast("Aktiviti berjaya dikemas kini.");
-      } else {
-        scheduleList.push(record);
-        showToast("Aktiviti baharu berjaya ditambah.");
-      }
-
-      saveScheduleList();
-      closeScheduleModal();
-      renderScheduleDashboard();
-    }
-
-    // =========================================================================
-    // 4. UTILITI, BUNYI, EFEK 3D & PARTIKEL
-    // =========================================================================
     function showToast(msg) {
       const el = document.getElementById("portalToast");
       el.innerText = msg;
@@ -1517,10 +549,6 @@
 
     function escapeAttr(str) {
       return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-
-    function escapeJs(str) {
-      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     document.querySelectorAll(".dash-card").forEach(card => {
