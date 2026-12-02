@@ -588,6 +588,8 @@
             <option value="SEMUA_KATEGORI">Semua Kategori</option>
           </select>
           <select class="filter-select" id="sortSelect" onchange="renderSchedule()">
+            <option value="DATE_ASC" selected>Susunan: Tarikh Program (Awal Tahun hingga Terkini)</option>
+            <option value="DATE_DESC">Susunan: Tarikh Program (Lewat ke Awal)</option>
             <option value="DEFAULT">Susunan: Lalai</option>
             <option value="PRIORITY">Susunan: Keutamaan Tinggi</option>
             <option value="PROGRESS_DESC">Susunan: Kemajuan Tertinggi</option>
@@ -717,10 +719,10 @@
     const THEME_KEY = "dofs_jadual_theme_v1";
 
     const SPIRIT_QUOTES = [
-      "\"Perancangan yang jelas dan tersusun menjadikan setiap sasaran lebih mudah dicapai.\"",
-      "\"Satu langkah terancang hari ini membawa impak besar kepada prestasi bahagian esok.\"",
-      "\"Kerjasama berpasukan dan pemantauan berterusan adalah kunci kejayaan pelaksanaan 2026.\"",
-      "\"Setiap tugasan yang diselesaikan tepat pada jadual membina kecemerlangan jabatan.\""
+      ""Perancangan yang jelas dan tersusun menjadikan setiap sasaran lebih mudah dicapai."",
+      ""Satu langkah terancang hari ini membawa impak besar kepada prestasi bahagian esok."",
+      ""Kerjasama berpasukan dan pemantauan berterusan adalah kunci kejayaan pelaksanaan 2026."",
+      ""Setiap tugasan yang diselesaikan tepat pada jadual membina kecemerlangan jabatan.""
     ];
     let quoteIdx = 0;
 
@@ -852,7 +854,7 @@
           }
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_JADUAL));
+      return JSON.parse(JSON.stringify(DEFAULT_JADUAL)).sort((a, b) => parseProgramDateValue(a) - parseProgramDateValue(b));
     }
 
     function inferQuarter(bulan = "", penuh = "") {
@@ -1045,10 +1047,60 @@
       return `<span class="alert-badge ${info.badgeClass}"><i class="fa-solid fa-bell"></i> ${escapeHtml(info.label)}</span>`;
     }
 
+    const MONTH_MAP = {
+      jan: 1, januari: 1,
+      feb: 2, februari: 2,
+      mac: 3, mar: 3, march: 3,
+      apr: 4, april: 4,
+      mei: 5, may: 5,
+      jun: 6, june: 6,
+      jul: 7, julai: 7, july: 7,
+      ogo: 8, ogoa: 8, ogos: 8, aug: 8, august: 8,
+      sep: 9, sept: 9, september: 9,
+      okt: 10, oktober: 10, oct: 10, october: 10,
+      nov: 11, november: 11,
+      dis: 12, disember: 12, dec: 12, december: 12
+    };
+
+    function parseProgramDateValue(item) {
+      if (item.tarikhSasaran) {
+        const d = new Date(item.tarikhSasaran + "T00:00:00");
+        if (!isNaN(d.getTime())) return d.getTime();
+      }
+      const combined = `${item.tarikhPenuh || ""} ${item.hari || ""} ${item.bulan || ""}`.toLowerCase().trim();
+      const yearMatch = combined.match(/\b(20\d{2})\b/);
+      const year = yearMatch ? parseInt(yearMatch[1], 10) : 2026;
+
+      let month = 12;
+      const tokens = combined.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+      for (const tok of tokens) {
+        if (MONTH_MAP[tok] !== undefined) {
+          month = MONTH_MAP[tok];
+          break;
+        }
+      }
+
+      let day = 28;
+      const dayMatch = (item.tarikhPenuh || "").match(/\b([1-9]|[12]\d|3[01])\b/) ||
+                       (item.hari || "").match(/\b([1-9]|[12]\d|3[01])\b/);
+      if (dayMatch) {
+        day = parseInt(dayMatch[1], 10);
+      } else if ((item.hari || "").toLowerCase().includes("awal")) {
+        day = 1;
+      } else if ((item.hari || "").toLowerCase().includes("pertengahan")) {
+        day = 15;
+      } else if ((item.hari || "").toLowerCase().includes("akhir") || (item.hari || "").toLowerCase().includes("dis")) {
+        day = 28;
+      }
+
+      const constructed = new Date(year, month - 1, day);
+      return isNaN(constructed.getTime()) ? Number.MAX_SAFE_INTEGER : constructed.getTime();
+    }
+
     function getFilteredSortedItems(ignoreStatusFilter = false) {
       const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const selectedCat = document.getElementById('categoryFilter').value;
-      const sortBy = document.getElementById('sortSelect').value;
+      const sortBy = document.getElementById('sortSelect').value || 'DATE_ASC';
 
       const list = jadualData.filter(item => {
         const matchStatus = ignoreStatusFilter || currentFilter === 'SEMUA' || item.status === currentFilter;
@@ -1066,7 +1118,11 @@
         return matchStatus && matchCat && matchQuarter && matchPrio && matchAlert && matchQuery;
       });
 
-      if (sortBy === 'PRIORITY') {
+      if (sortBy === 'DATE_ASC') {
+        list.sort((a, b) => parseProgramDateValue(a) - parseProgramDateValue(b));
+      } else if (sortBy === 'DATE_DESC') {
+        list.sort((a, b) => parseProgramDateValue(b) - parseProgramDateValue(a));
+      } else if (sortBy === 'PRIORITY') {
         list.sort((a, b) => getPriorityRank(a.keutamaan) - getPriorityRank(b.keutamaan));
       } else if (sortBy === 'PROGRESS_DESC') {
         list.sort((a, b) => (b.kemajuan ?? 0) - (a.kemajuan ?? 0));
@@ -1520,7 +1576,7 @@
     }
 
     function escapeJs(str) {
-      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
     }
 
     renderSchedule();
