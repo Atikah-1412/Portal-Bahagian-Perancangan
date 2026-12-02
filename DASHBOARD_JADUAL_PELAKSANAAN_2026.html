@@ -440,13 +440,39 @@
     window.isEditMode = false;
     window.ADMIN_PASSWORD = "Atikah101209";
 
+    window.applyEditModeState = function(enabled) {
+      window.isEditMode = Boolean(enabled);
+      const btn = document.getElementById('btnEditLock');
+      const icon = document.getElementById('editLockIcon');
+      const label = document.getElementById('editLockText');
+      if (btn && icon && label) {
+        if (window.isEditMode) {
+          btn.classList.add('unlocked');
+          icon.className = 'fa-solid fa-lock-open';
+          label.textContent = 'Mod Edit (Aktif)';
+        } else {
+          btn.classList.remove('unlocked');
+          icon.className = 'fa-solid fa-lock';
+          label.textContent = 'Mod Read-Only';
+        }
+      }
+      document.querySelectorAll('.admin-only').forEach(el => {
+        if (window.isEditMode) el.classList.remove('edit-hidden');
+        else el.classList.add('edit-hidden');
+      });
+    };
+
+    window.updateEditUI = function() {
+      window.applyEditModeState(window.isEditMode);
+    };
+
     window.requireEditAccess = function(actionLabel) {
       if (window.isEditMode) return true;
       var label = actionLabel ? " (" + actionLabel + ")" : "";
       var inputPass = prompt("Mod Read-Only aktif. Masukkan Kata Laluan Pentadbir (Admin) untuk menyunting jadual" + label + ":");
       if (inputPass === window.ADMIN_PASSWORD) {
-        window.isEditMode = true;
-        if (window.updateEditUI) window.updateEditUI();
+        window.applyEditModeState(true);
+        if (typeof renderSchedule === "function") renderSchedule();
         if (window.showToast) window.showToast("Akses edit dibenarkan.");
         return true;
       } else if (inputPass !== null && inputPass !== "") {
@@ -459,15 +485,15 @@
       if (!window.isEditMode) {
         var inputPass = prompt("Masukkan Kata Laluan Pentadbir (Admin) untuk membolehkan suntingan:");
         if (inputPass === window.ADMIN_PASSWORD) {
-          window.isEditMode = true;
-          if (window.updateEditUI) window.updateEditUI();
+          window.applyEditModeState(true);
+          if (typeof renderSchedule === "function") renderSchedule();
           if (window.showToast) window.showToast("Mod Edit diaktifkan.");
         } else if (inputPass !== null && inputPass !== "") {
           alert("Kata laluan salah!");
         }
       } else {
-        window.isEditMode = false;
-        if (window.updateEditUI) window.updateEditUI();
+        window.applyEditModeState(false);
+        if (typeof renderSchedule === "function") renderSchedule();
         if (window.showToast) window.showToast("Mod Edit dimatikan (Read-Only).");
       }
     };
@@ -1144,27 +1170,6 @@
       return list;
     }
 
-    window.updateEditUI = function() {
-      const btn = document.getElementById('btnEditLock');
-      const icon = document.getElementById('editLockIcon');
-      const label = document.getElementById('editLockText');
-      if (btn && icon && label) {
-        if (window.isEditMode) {
-          btn.classList.add('unlocked');
-          icon.className = 'fa-solid fa-lock-open';
-          label.innerText = 'Mod Edit (Aktif)';
-        } else {
-          btn.classList.remove('unlocked');
-          icon.className = 'fa-solid fa-lock';
-          label.innerText = 'Mod Read-Only';
-        }
-      }
-      document.querySelectorAll('.admin-only').forEach(el => {
-        if (window.isEditMode) el.classList.remove('edit-hidden');
-        else el.classList.add('edit-hidden');
-      });
-    };
-
     function renderSchedule() {
       syncCategoryControls();
       renderQuarterStrip();
@@ -1517,6 +1522,17 @@
       document.getElementById('importJsonInput').click();
     }
 
+    function normalizeProgressValue(val, status) {
+      if (typeof val === "number" && !isNaN(val)) {
+        return Math.max(0, Math.min(100, Math.round(val)));
+      }
+      if (typeof val === "string") {
+        const cleaned = parseFloat(val.replace("%", "").trim());
+        if (!isNaN(cleaned)) return Math.max(0, Math.min(100, Math.round(cleaned)));
+      }
+      return status === "SELESAI" ? 100 : 25;
+    }
+
     function importScheduleJson(event) {
       if (!window.requireEditAccess("Import JSON")) {
         event.target.value = "";
@@ -1527,16 +1543,23 @@
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed)) {
-            showToast("Format JSON tidak sah (perlu senarai aktiviti).");
+          const rawText = String(e.target.result || "").replace(/^\uFEFF/, "").trim();
+          const parsed = JSON.parse(rawText);
+          const arr = Array.isArray(parsed)
+            ? parsed
+            : (parsed && Array.isArray(parsed.jadual) ? parsed.jadual
+              : (parsed && Array.isArray(parsed.data) ? parsed.data
+                : (parsed && Array.isArray(parsed.items) ? parsed.items : null)));
+
+          if (!Array.isArray(arr)) {
+            showToast("Format JSON tidak sah: perlu senarai [...] atau objek { jadual: [...] }.");
             return;
           }
-          jadualData = parsed.map((item, idx) => {
-            const status = item.status === "SELESAI" ? "SELESAI" : "AKAN_DATANG";
-            const kemajuan = typeof item.kemajuan === "number"
-              ? Math.max(0, Math.min(100, item.kemajuan))
-              : (status === "SELESAI" ? 100 : 25);
+
+          jadualData = arr.map((item, idx) => {
+            const rawStatus = String(item.status || "").toUpperCase();
+            const status = (rawStatus === "SELESAI" || rawStatus === "TELAH DILAKSANAKAN") ? "SELESAI" : "AKAN_DATANG";
+            const kemajuan = normalizeProgressValue(item.kemajuan, status);
             return {
               id: item.id || ("imp-" + Date.now() + "-" + idx),
               hari: item.hari || "",
@@ -1558,10 +1581,14 @@
           renderSchedule();
           showToast(`Berjaya mengimport ${jadualData.length} aktiviti.`);
         } catch (err) {
-          showToast("Gagal membaca fail JSON.");
+          console.error("Import JSON error:", err);
+          showToast(`Gagal membaca fail JSON: ${err && err.message ? err.message : "Sintaks tidak sah"}`);
         }
       };
-      reader.readAsText(file);
+      reader.onerror = function() {
+        showToast("Gagal membaca fail dari peranti.");
+      };
+      reader.readAsText(file, "UTF-8");
       event.target.value = "";
     }
 
