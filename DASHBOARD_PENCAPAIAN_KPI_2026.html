@@ -431,28 +431,1393 @@
     };
 
     const initialKPIData = [
-      { id: 1, teras: 1, bahagian: "Bahagian Perancangan", strategi: "1. Menetapkan halatuju strategik Jabatan", inisiatif: "Mengemaskini Pelan Strategik Jabatan", sasaran: "2 kali", p1: 50, p2: 0, ulasan: "Pautan Google Sheets bagi pengisian Pencapaian Penggal 1 telah diedar pada 17 Ogos 2026." },
-      { id: 2, teras: 1, bahagian: "Bahagian Perancangan", strategi: "2. Mengurus perbelanjaan secara berhemah", inisiatif: "Menyelaras prestasi belanjawan Jabatan (Negeri RM 13,902,000.00)", sasaran: "100%", p1: 9, p2: 0, ulasan: "Perbelanjaan sebenar: RM 1,222,899.25 (9%). Baki peruntukan: RM 12,679,100.75 (91%)." },
-      { id: 3, teras: 1, bahagian: "Bahagian Perancangan", strategi: "2. Mengurus perbelanjaan secara berhemah", inisiatif: "Menyelaras prestasi belanjawan Jabatan (Persekutuan RM 14,000,000.00)", sasaran: "100%", p1: 41, p2: 0, ulasan: "Perbelanjaan sebenar + Tanggungan: RM 10,936,917.30 (66.30%)." },
-      { id: 4, teras: 1, bahagian: "Bahagian Perancangan", strategi: "3. Memantau semula pelaksanaan projek-projek pembangunan Jabatan", inisiatif: "Memantau Projek Pembangunan Jabatan", sasaran: "5 kali", p1: 80, p2: 0, ulasan: "Penggal 1: 4/5 pemantauan dilaksanakan (PPIMS Tg Badak, SPAM Tuaran, Ranau, Keningau, Tenom, Tagal)." },
-      { id: 5, teras: 1, bahagian: "Bahagian Pembangunan Akuakultur Air Tawar", strategi: "4. Memantau halatuju Jabatan selari dengan Dasar kerajaan Negeri", inisiatif: "Mengemaskini Dasar Jabatan (Pelan Hala Tuju Sabah Maju Jaya 2.0)", sasaran: "4 kali", p1: 50, p2: 0, ulasan: "Perbincangan status SMJ 2.0 bersama MAFFI. Kemaskini pencapaian - 2 kali." },
-      { id: 6, teras: 1, bahagian: "Bahagian Pembangunan Akuakultur Air Tawar", strategi: "5. Memastikan infrastruktur dan ladang dalam keadaan yang baik", inisiatif: "Melaksanakan penyelenggaraan infrastruktur dan ladang stesen-stesen akuakultur air tawar", sasaran: "6 kerja fizikal", p1: 83, p2: 0, ulasan: "5/6 stesen selesai (Bingkor, Kebayau, Marakau, Gum Gum, Liwagu). Kerja 2 stesen di bawah JPS." },
-      { id: 7, teras: 1, bahagian: "Bahagian Pembangunan Modal Insan", strategi: "6. Memperkasa Pembangunan Modal Insan dan Tadbir Urus Terbaik", inisiatif: "Pelaksanaan Program-program Peningkatan Kompetensi di kalangan anggota", sasaran: "20% anggota", p1: 100, p2: 0, ulasan: "111 orang anggota hadir kursus/peperiksaan/bengkel setakat 12 Jun 2026 (Sasaran: 70 orang)." },
-      { id: 8, teras: 1, bahagian: "Bahagian Pembangunan Modal Insan", strategi: "6. Memperkasa Pembangunan Modal Insan dan Tadbir Urus Terbaik", inisiatif: "Pelaksanaan Latihan Bersepadu dan aktiviti Jabatan di Pusat Kinarut", sasaran: "8 siri kursus", p1: 100, p2: 0, ulasan: "Setakat 28 Ogos 2026, sebanyak 8 siri kursus/aktiviti telah dilaksanakan." },
-      { id: 9, teras: 1, bahagian: "Bahagian Pembangunan Marin dan Pelesenan", strategi: "7. Memantapkan sistem pengurusan penyelenggaraan vesel Jabatan", inisiatif: "Penyelenggaraan Vesel Jabatan", sasaran: "5 buah vesel", p1: 100, p2: 0, ulasan: "5 buah bot Jabatan siap diselenggara." },
-      { id: 10, teras: 1, bahagian: "Bahagian Pembangunan Marin dan Pelesenan", strategi: "8. Memantapkan sistem pengurusan penyelenggaraan jeti Jabatan", inisiatif: "Penyelenggaraan Jeti Jabatan", sasaran: "3 buah jeti", p1: 30, p2: 0, ulasan: "Jeti Kuala Penyu dan Kota Belud dalam pelaksanaan penyelenggaraan." },
-      { id: 11, teras: 2, bahagian: "Bahagian Pengurusan Industri Perikanan", strategi: "1. Mempertingkatkan pengeluaran ikan untuk memenuhi permintaan", inisiatif: "Memberikan bantuan kepada penanam rumpai laut di Sabah", sasaran: "100 orang", p1: 100, p2: 0, ulasan: "70 penerima bantuan Projek Nukleus & 50 penerima Program Agromakanan." },
-      { id: 12, teras: 2, bahagian: "Bahagian Pengurusan Industri Perikanan", strategi: "1. Mempertingkatkan pengeluaran ikan untuk memenuhi permintaan", inisiatif: "Menyelenggara pelantar-pelantar pengeringan/penjemuran rumpai laut", sasaran: "2 pelantar", p1: 100, p2: 0, ulasan: "1 pelantar di Kunak dan 1 pelantar terapung di Lahad Datu." },
-      { id: 13, teras: 2, bahagian: "Bahagian Pembangunan Akuakultur Marin", strategi: "2. Mempertingkatkan pengeluaran ikan untuk memenuhi permintaan", inisiatif: "Program Keterjaminan Makanan Melalui Peningkatan Penghasilan Akuakultur Marin", sasaran: "50 Pengusaha", p1: 100, p2: 0, ulasan: "125/50 pengusaha diluluskan. Dalam proses bekalan bantuan ke PPD." },
-      { id: 14, teras: 2, bahagian: "Bahagian Pembangunan Akuakultur Marin", strategi: "3. Pembangunan penternak/pengusaha contoh yang aktif", inisiatif: "Program Pengukuhan Keupayaan Akuakultur di bawah RMK-13", sasaran: "32 pengusaha", p1: 100, p2: 0, ulasan: "45/32 pengusaha diluluskan. Dalam proses bekalan bantuan ke PPD." },
-      { id: 15, teras: 3, bahagian: "Bahagian Penguatkuasaan Kawalselia & Siasatan", strategi: "8. Memperkasakan pengurusan sumber dan ekosistem perikanan", inisiatif: "Mengawalselia & menguatkuasakan Enakmen Perikanan Darat & Akuakultur 2003", sasaran: "60 kali tinjauan", p1: 23, p2: 0, ulasan: "14/60 tinjauan dilaksanakan (Kudat, Kuala Penyu, Sandakan, KK, Ranau)." },
-      { id: 16, teras: 3, bahagian: "Bahagian Penguatkuasaan Kawalselia & Siasatan", strategi: "8. Memperkasakan pengurusan sumber dan ekosistem perikanan", inisiatif: "Pemeriksaan pasar-pasar ikan, jeti pendaratan & kawasan persatuan", sasaran: "80 kali setahun", p1: 50, p2: 0, ulasan: "40/80 pemeriksaan dilaksanakan oleh 5 Pangkalan Utama Penguatkuasaan." },
-      { id: 17, teras: 3, bahagian: "Bahagian Biosekuriti", strategi: "18. Mengurus dan melaksana Program Kawalan Rasmi Biosekuriti", inisiatif: "Mengawal penyakit ikan (IPTE & Post Import Inspection)", sasaran: "100% pemeriksaan", p1: 100, p2: 0, ulasan: "Semua permohonan pemeriksaan telah dilaksanakan." },
-      { id: 18, teras: 4, bahagian: "Bahagian Pembangunan Modal Insan", strategi: "3. Memperkasa pembangunan modal insan dan tadbir urus terbaik", inisiatif: "Program peningkatan pengetahuan & kepakaran kumpulan sasar", sasaran: "8 siri kursus", p1: 100, p2: 0, ulasan: "Sebanyak 8 siri kursus telah dilaksanakan setakat 28 Ogos 2026." },
-      { id: 19, teras: 4, bahagian: "Bahagian Pembangunan Marin dan Pelesenan", strategi: "4. Meningkatkan pengeluaran subsektor perikanan tangkap", inisiatif: "Bantuan nelayan pesisir pantai & sosioekonomi nelayan miskin", sasaran: "40 orang nelayan", p1: 100, p2: 0, ulasan: "Pakej bantuan telah diserahkan sepenuhnya." },
-      { id: 20, teras: 5, bahagian: "Bahagian Pengurusan Industri Perikanan", strategi: "1. Mempromosikan industri ikan hiasan melalui kolaborasi", inisiatif: "Kolaborasi dalam pertandingan/pemeran ikan hiasan & tumbuhan akuatik", sasaran: "3 kolaborasi", p1: 100, p2: 0, ulasan: "Sokongan kepada 2 pertandingan & persediaan Ekspo HobbCan 2026." },
-      { id: 21, teras: 5, bahagian: "Bahagian Pembangunan Modal Insan", strategi: "3. Memperkasa kerjasama dengan rakan kolaboratif", inisiatif: "Pelaksanaan latihan industri dengan IPTA", sasaran: "50 orang", p1: 100, p2: 0, ulasan: "115 permohonan latihan industri telah diproses dan dikeluarkan surat penempatan." }
-    ];
+            {
+                  "id": 1,
+                  "teras": 1,
+                  "bahagian": "Bahagian Perancangan",
+                  "strategi": "1. Menetapkan halatuju strategik Jabatan",
+                  "inisiatif": "Mengemaskini Pelan Strategik Jabatan",
+                  "sasaran": "2 kali",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "Pautan Google Sheets bagi pengisian Pencapaian Penggal 1 telah diedar pada 17 Ogos 2026."
+            },
+            {
+                  "id": 2,
+                  "teras": 1,
+                  "bahagian": "Bahagian Perancangan",
+                  "strategi": "2. Mengurus perbelanjaan secara berhemah",
+                  "inisiatif": "Menyelaras prestasi belanjawan Jabatan (Negeri RM 13,902,000.00)",
+                  "sasaran": "100%",
+                  "p1": 9,
+                  "p2": 0,
+                  "ulasan": "Perbelanjaan sebenar: RM 1,222,899.25 (9%). Baki peruntukan: RM 12,679,100.75 (91%)."
+            },
+            {
+                  "id": 3,
+                  "teras": 1,
+                  "bahagian": "Bahagian Perancangan",
+                  "strategi": "2. Mengurus perbelanjaan secara berhemah",
+                  "inisiatif": "Menyelaras prestasi belanjawan Jabatan (Persekutuan RM 14,000,000.00)",
+                  "sasaran": "100%",
+                  "p1": 41,
+                  "p2": 0,
+                  "ulasan": "Persekutuan: Perbelanjaan sebenar + Tanggungan: RM 10,936,917.30 (66.30%). Baki peruntukan: RM 4,718,231.30 (33.70%)\n\nDOFM: + Tanggungan: RM 78,973.00 (15.75%). Baki peruntukan: RM 422,487.00 (84.25%)"
+            },
+            {
+                  "id": 4,
+                  "teras": 1,
+                  "bahagian": "Bahagian Perancangan",
+                  "strategi": "3. Menilai semula pelaksanaan projek-projek pembangunan Jabatan",
+                  "inisiatif": "Memantau Projek Pembangunan Jabatan",
+                  "sasaran": "5 kali",
+                  "p1": 80,
+                  "p2": 0,
+                  "ulasan": "Penggal 1: 4/5 pemantauan dilaksanakan (PPIMS Tg Badak, SPAM Tuaran, Ranau, Keningau, Tenom, Tagal)."
+            },
+            {
+                  "id": 5,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Air Tawar",
+                  "strategi": "5. Memastikan infrastruktur dan ladang dalam keadaan yang baik",
+                  "inisiatif": "Melaksanakan penyelenggaraan infrastruktur dan ladang stesen-stesen akuakultur air tawar (nilai penyelenggaraan adalah lebih RM 10,000.00)",
+                  "sasaran": "6 kerja fizikal",
+                  "p1": 83,
+                  "p2": 0,
+                  "ulasan": " • 5/6 stesen \n (Stesen Bingkor, Kebayau, Marakau, Gum Gum dan Liwagu).  \n• Kerja-kerja di 2 stesen (Babagon dan Tasik Buyut) sedang dilaksanakan oleh JPS"
+            },
+            {
+                  "id": 7,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Modal Insan",
+                  "strategi": "6. Memperkasa Pembangunan Modal Insan dan Tadbir Urus Terbaik untuk Perkhidmatan yang Progresif, Efisien, dan Berdaya Saing",
+                  "inisiatif": "Pelaksanaan Program-program Peningkatan Kompetensi di kalangan anggota Jabatan",
+                  "sasaran": "20% anggota jabatan ",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "111 orang anggota hadir kursus/peperiksaan/bengkel setakat 12 Jun 2026 (Sasaran: 70 orang)."
+            },
+            {
+                  "id": 8,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Modal Insan",
+                  "strategi": "6. Memperkasa Pembangunan Modal Insan dan Tadbir Urus Terbaik untuk Perkhidmatan yang Progresif, Efisien, dan Berdaya Saing",
+                  "inisiatif": "Pelaksanaan Latihan Bersepadu dan aktiviti Jabatan di Pusat Latihan dan Kemahiran Perikanan Sabah, Kinarut",
+                  "sasaran": "8 siri kursus/aktiviti Jabatan",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Setakat 28 Ogos 2026, sebanyak 8 siri kursus/aktiviti telah dilaksanakan."
+            },
+            {
+                  "id": 9,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "7. Memantapkan sistem pengurusan penyelenggaraan vesel Jabatan",
+                  "inisiatif": "Penyelenggaraan Vesel Jabatan",
+                  "sasaran": "5 buah vesel",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "5 buah bot Jabatan siap diselenggara."
+            },
+            {
+                  "id": 10,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "8. Memantapkan sistem pengurusan penyelenggaraan jeti Jabatan",
+                  "inisiatif": "Penyelenggaraan Jeti Jabatan",
+                  "sasaran": "3 buah jeti",
+                  "p1": 30,
+                  "p2": 0,
+                  "ulasan": "Jeti Kuala Penyu dan Kota Belud dalam pelaksanaan penyelenggaraan."
+            },
+            {
+                  "id": 11,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pengurusan Industri Perikanan dan Pelaburan",
+                  "strategi": "1. Mempertingkatkan pengeluaran ikan untuk memenuhi permintaan ikan negara dan eksport",
+                  "inisiatif": "Meningkatkan pengeluaran rumpai laut kering nasional sebanyak 5% tahunan berdasarkan pengeluaran tahun 2024",
+                  "sasaran": "24,227 MT",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "Pengeluaran tahun 2024 dijadikan asas pengiraan:\n• 2024 - 220,245 TM\n• 2025 - 212,003 TM"
+            },
+            {
+                  "id": 12,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pengurusan Industri Perikanan dan Pelaburan",
+                  "strategi": "1. Mempertingkatkan pengeluaran ikan untuk memenuhi permintaan ikan negara dan eksport",
+                  "inisiatif": "Memberikan bantuan kepada penanam rumpai laut yang terdapat di Sabah",
+                  "sasaran": "100 orang",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• 70 penerima bantuan Projek Nuklues - dalam proses pembayaran\n• 50 penerima bantuan Program Agromakanan - dalam proses sebutharga"
+            },
+            {
+                  "id": 20,
+                  "teras": 5,
+                  "bahagian": "Bahagian Pengurusan Industri Perikanan dan Pelaburan",
+                  "strategi": "1. Mempromosikan industri ikan hiasan dan tumbuhan akuatik melalui kolaborasi",
+                  "inisiatif": "Kolaborasi dalam pertandingan atau pameran ikan hiasan dan tumbuhan akuatik",
+                  "sasaran": "3 kolaborasi",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Sokongan kepada 2 pertandingan ikan hiasan  \n(i)   Anjuran Genetik Betta pada 30-31 Mei 2026\n(ii)  Anjuran Manzilla Aqua & Betta Farm pada 8-9 Mei 2026\n(iii) Upcoming commitment : Sokongan kepada taklimat dan pameran ikan hiasan sempena Ekspo HobbCon 2026"
+            },
+            {
+                  "id": 22,
+                  "teras": 1,
+                  "bahagian": "Bahagian Perancangan",
+                  "strategi": "4. Memantap hala tuju Jabatan selari dengan Dasar kerajaan Negeri",
+                  "inisiatif": "Mengemaskini Dasar Jabatan (Pelan Hala Tuju Sabah Maju Jaya 2.0)",
+                  "sasaran": "4 kali",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• Perbincangan status SMJ 2.0 bersama dengan MAFFI\n• Kemaskini pencapaian - 2 kali"
+            },
+            {
+                  "id": 23,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Modal Insan",
+                  "strategi": "6. Memperkasa Pembangunan Modal Insan dan Tadbir Urus Terbaik untuk Perkhidmatan yang Progresif, Efisien, dan Berdaya Saing",
+                  "inisiatif": "Pelaksanaan persediaan atau preliminari untuk mewujudkan Akademi Latihan Perikanan di Pusat Pengembangan dan Teknologi Perikanan Marin, Kinarut",
+                  "sasaran": "Sekurang-kurangnya 10 orang tenaga pengajar dikalangan anggota jabatan mendapat Pengiktirafan Pencapaian Terdahulu (PPT) daripada Jabatan Pembangunan Kemahiran",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "Masih dalam proses Penilaian Kendiri dalam sistem MySpike"
+            },
+            {
+                  "id": 24,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "9. Memantapkan keberkesanan Sistem Penyampaian melalui Program Kualiti dan Standard",
+                  "inisiatif": "Program transformasi kepada e-Fishing",
+                  "sasaran": "Pembangunan e-Fishing 100% daripada pihak JPKN",
+                  "p1": 25,
+                  "p2": 0,
+                  "ulasan": "Penamaan semula nama sistem eLesen Perikanan ke sistem e-Fishing.\nDana pembangunan sistem adalah dibawah JPKN. Masih dalam proses pembangunan sistem oleh JPKN."
+            },
+            {
+                  "id": 25,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "9. Memantapkan keberkesanan Sistem Penyampaian melalui Program Kualiti dan Standard",
+                  "inisiatif": "Penyediaan / penambahbaikan buku dasar dan manual:\n\n• Penambahbaikan:\ni. Buku dasar dan prosedur pelesenan perikanan Negeri Sabah (perikanan tangkap marin)\nii. Manual prosedur permohonan permit import dan eksport\n\n• Penyediaan:\ni. Buku dasar pelesenan perikanan laut dalam\nii. Manual / SOP:\nTatacara pengendalian spesies marin terancam",
+                  "sasaran": "• Penambahbaikan:  i & ii - 50%       • Penyediaan: i & ii - 50%",
+                  "p1": 87.5,
+                  "p2": 0,
+                  "ulasan": "• Penambahbaikan: \ni. Syarat pelesenan masih dalam proses penambahbaikan sejajar dengan perubahan zon perikanan.\n\nii. Manual prosedur permohonan permit import dan eksport telah dideraf dan dalam proses akhir pemuktamadan\n\n• Penyediaan:\ni.\n\nii. Deraf Manual/SOP: Tatacara Pengendalian Spesies Marin Terancam telah dideraf dan telah dibawa ke Mesyuarat Pengurusan untuk dibentang bagi mendapatkan endorsement Datin PPS untuk bahagian-bahagian yang terlibat dalam penyediaan SOP ini"
+            },
+            {
+                  "id": 26,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "9. Memantapkan keberkesanan Sistem Penyampaian melalui Program Kualiti dan Standard",
+                  "inisiatif": "Menyediakan saliran pembayaran secara online bagi e-permit ikan",
+                  "sasaran": "1 Aplikasi pembayaran secara atas talian",
+                  "p1": 80,
+                  "p2": 0,
+                  "ulasan": "Sistem ePermitIkan kini telah mengintegrasikan modul pembayaran dalam talian melalui BayuPay dibawah seliaan Jabatan Teknologi Digital dan Inovasi Negeri Sabah, yang mana pelaksanaannya kini berada dalam fasa percubaan 2.0 (Trial 2.0)"
+            },
+            {
+                  "id": 27,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "9. Memantapkan keberkesanan Sistem Penyampaian melalui Program Kualiti dan Standard",
+                  "inisiatif": "Pembangunan Sistem eLesen Akua\ni. Pembangunan rangka modul Sijil Pendaftaran\nii. Pembangunan rangka modul lesen dan profail pengusaha",
+                  "sasaran": "1 modul pengeluaran permit dan sijil dapat dibangunkan",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "Rangka modul (1 modul Pemeriksaan/Kelulusan Permit telah siap dibuat dan 1 modul Pengeluaran Sijil akan dibuat)"
+            },
+            {
+                  "id": 28,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "10. Memantapkan Pusat Menyelamat (Rescue Centre) spesies akuatik terancam",
+                  "inisiatif": "Menaiktaraf Pusat Menyelamat (Rescue Centre)",
+                  "sasaran": "Satu (1) Pusat Menyelamat dinaiktaraf di Stesen Pengembangan Akuakultur Marin Trayong, Tuaran ",
+                  "p1": 80,
+                  "p2": 0,
+                  "ulasan": "Program ditambah untuk tujuan penyelamatan dan simpanan sementara hasil rampasan spesies akuatik (exhibit kes-kes perikanan). Ianya merupakan tanggungjawab Jabatan selaku Convention on International Trade in Endangered Species of Wild Fauna and Flora (CITES) Management Authority atau CITES MA."
+            },
+            {
+                  "id": 29,
+                  "teras": 1,
+                  "bahagian": "Bahagian Penguatkuasaan, Kawalselia dan Siasatan",
+                  "strategi": "11. Memperkasa penyelidikan modal insan dan tadbir urus terbaik untuk perkhidmatan yang progresif, efisien, dan berdaya saing",
+                  "inisiatif": "Menaik taraf atau baik pulih Pusat dan Pejabat Penguatkuasaan",
+                  "sasaran": "2 Projek",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "Projek dilaksanakan oleh JPS dan masih dalam proses penyediaan sebut harga"
+            },
+            {
+                  "id": 30,
+                  "teras": 1,
+                  "bahagian": "Bahagian Penguatkuasaan, Kawalselia dan Siasatan",
+                  "strategi": "11. Memperkasa penyelidikan modal insan dan tadbir urus terbaik untuk perkhidmatan yang progresif, efisien, dan berdaya saing",
+                  "inisiatif": "Menaik taraf / baik pulih Stor Ekshibit",
+                  "sasaran": "1 Projek",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Telah dilaksanakan sepenuhnya."
+            },
+            {
+                  "id": 31,
+                  "teras": 1,
+                  "bahagian": "Bahagian Penguatkuasaan, Kawalselia dan Siasatan",
+                  "strategi": "11. Memperkasa penyelidikan modal insan dan tadbir urus terbaik untuk perkhidmatan yang progresif, efisien, dan berdaya saing",
+                  "inisiatif": "Menaik taraf Pejabat",
+                  "sasaran": "1 Projek",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "Dalam proses mendapatkan kelulusan daripada jabatan berkaitan"
+            },
+            {
+                  "id": 32,
+                  "teras": 1,
+                  "bahagian": "Bahagian Perangkaan dan Komunikasi Korporat",
+                  "strategi": "12. Melaksana hal-hal berkaitan perhubungan awam dan pengurusan media",
+                  "inisiatif": "Mengurus dan menyelaras Pameran dan Program Rasmi Jabatan",
+                  "sasaran": "• 30 liputan program rasmi • 10 buah penyertaan pameran",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Jumlah penyertaan liputan dan pameran setakat Jun 2026:\n\nPenggal 1 :\n19 liputan program rasmi (63.33%)\n22 buah penyertaan pameran (220%)"
+            },
+            {
+                  "id": 33,
+                  "teras": 1,
+                  "bahagian": "Bahagian Perangkaan dan Komunikasi Korporat",
+                  "strategi": "13. Menyedia maklumat sektor perikanan berkaitan Jabatan yang telah dikemaskini",
+                  "inisiatif": "Penyediaan Bahan Promosi dalam bentuk Cetakan dan Hebahan",
+                  "sasaran": "• 40 cetakan • 20 hebahan digital",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Penggal 1\n\nJumlah Cetakan : 56 (140%)\nJumlah Hebahan Digital : 17 (85%)"
+            },
+            {
+                  "id": 34,
+                  "teras": 1,
+                  "bahagian": "Bahagian Perangkaan dan Komunikasi Korporat",
+                  "strategi": "14. Menilai keberkesanan promosi dan hebahan yang dilaksanakan",
+                  "inisiatif": "Peningkatan bilangan pengunjung dan followers di media sosial Jabatan (Portal Rasmi, Instagram, Facebook)",
+                  "sasaran": "30% peningkatan (Portal Rasmi, Facebook, dan Instagram)",
+                  "p1": 57.4,
+                  "p2": 0,
+                  "ulasan": "Jumlah pengunjung dan followers setakat Jun 2026:\n\nPenggal 1 \n• Portal Rasmi: 172,687 pengunjung (24.56%) - penambahan \n  34,048 pengunjung\n• Facebook: 2119 followers (32.40%) - penambahan 519 followers\n• Instagram: 245 followers (0.41%) - penambahan 1 follower"
+            },
+            {
+                  "id": 35,
+                  "teras": 1,
+                  "bahagian": "Bahagian Perangkaan dan Komunikasi Korporat",
+                  "strategi": "14. Menilai keberkesanan promosi dan hebahan yang dilaksanakan",
+                  "inisiatif": "Kajian Kepuasan Pelanggan (dalam bentuk Borang yang dicetak / digital)",
+                  "sasaran": "10 kali Kajian Kepuasan Pelanggan: Minimum 80% pencapaian bagi setiap kajian termasuk keseluruhan kajian",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Semua kajian menunjukkan 80% pencapaian kepuasan pelanggan, namun untuk pengiraan bagi 80% keseluruhan kajian hanya dapat dilaksanakan pada akhir Penggal 2"
+            },
+            {
+                  "id": 36,
+                  "teras": 1,
+                  "bahagian": "Bahagian Penggunaan Tanah dan Alam Sekitar",
+                  "strategi": "15. Memperkasa pengurusan sumber dan ekosistem perikanan secara sistematik dan mampan untuk kelestarian sumber",
+                  "inisiatif": "Memperkukuh tadbir urus tanah berkaitan perikanan dan akuakultur melalui pendigitalan info dan data yang mudah dicapai oleh anggota",
+                  "sasaran": "Melaksanakan perbincangan bersama pembangun sistem atau KSIT untuk penambahbaikan sistem e-Tanah (sasaran 2 kali setahun)",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Modul e-Tanah akan ditambahbaik oleh Unit KSIT MAFFI bagi penambahbaikan sistem yang sedia ada\n\nPerbincangan bersama KSIT dan pembangun sistem telah dilaksanakan sebanyak 2 kali iaitu pada :\n• 6/4/2026\n• 17/8/2026"
+            },
+            {
+                  "id": 37,
+                  "teras": 1,
+                  "bahagian": "Bahagian Penggunaan Tanah dan Alam Sekitar",
+                  "strategi": "15. Memperkasa pengurusan sumber dan ekosistem perikanan secara sistematik dan mampan untuk kelestarian sumber",
+                  "inisiatif": "1. Mengumpul, merekod dan memproses dokumen warta tanah ke dalam bentuk salinan digital (softcopy) (sasaran: semua 100% tanah warta Jabatan)\n\n2. Penyimpanan data ke dalam cloud service seperti Google Drive dan sebagainya (Pautan dapat diakses kepada anggota terpilih, sasaran 60 orang)",
+                  "sasaran": "Mengemaskini dokumen-dokumen tanah warta Jabatan Perikanan Sabah ke dalam bentuk salinan digital sekurang-kurangnya 2 kali setahun",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "Telah dikemaskini. Dokumen tanah warta yang baharu diterima iaitu Kg. Salimbangun, Semporna. Telah dibuat salinan digital"
+            },
+            {
+                  "id": 38,
+                  "teras": 1,
+                  "bahagian": "Bahagian Penggunaan Tanah dan Alam Sekitar",
+                  "strategi": "15. Memperkasa pengurusan sumber dan ekosistem perikanan secara sistematik dan mampan untuk kelestarian sumber",
+                  "inisiatif": "Mengemaskini data dan maklumat ke dalam sistem rekod e-Tanah",
+                  "sasaran": "6 wilayah setahun",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "System testing dan User Acceptance Testing di peringkat wilayah \n\nAkan dilaksanakan pada suku ke-3 atau 4"
+            },
+            {
+                  "id": 39,
+                  "teras": 1,
+                  "bahagian": "Bahagian Penggunaan Tanah dan Alam Sekitar",
+                  "strategi": "15. Memperkasa pengurusan sumber dan ekosistem perikanan secara sistematik dan mampan untuk kelestarian sumber",
+                  "inisiatif": "Taklimat penggunaan sistem rekod e-Tanah kepada Pejabat Perikanan Daerah",
+                  "sasaran": "1 kali setahun",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "Taklimat penggunaan e-Tanah kepada semua anggota berkaitan\n\nAkan dilaksanakan pada suku ke-3 atau 4"
+            },
+            {
+                  "id": 40,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "16. Meningkatkan pematuhan terhadap pekeliling kerajaan",
+                  "inisiatif": "Memantau kehadiran anggota jabatan:\ni. Mengeluarkan memo pekeliling\n",
+                  "sasaran": "Kehadiran anggota direkodkan dalam Sistem Pemantauan Kehadiran (AMS) ",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Telah dilaksanakan:  Memo rujukan:JPIN: 100-7/5/2 Jld.5(27) bertarikh 05/12/2026 Mewajibkan pengunaan Faceprint berkuat kuasa 02 Januari 2026"
+            },
+            {
+                  "id": 41,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "16. Meningkatkan pematuhan terhadap pekeliling kerajaan",
+                  "inisiatif": "Memastikan rekod aset dan stor dikemaskini mematuhi pekeliling:\n\nMengemaskini dan mendaftar maklumat aset jabatan dalam Sistem Aset Alih Sabah (S2A)",
+                  "sasaran": "Pelaksanaan: Mengadakan dua (2) Siri Bengkel Pengemaskinian Sistem Aset Alih Sabah (S2A)",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "Pelaksanaan:                                                                                                                                                                              Bengkel Pengemaskinian Sistem Aset Alih Sabah (S2A) Siri 1 - 31/03/2026-02/04/2026                                                                        Bengkel Pengemaskinian Sistem Aset Alih Sabah Siri 2 - Bulan Mei 2026"
+            },
+            {
+                  "id": 42,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "16. Meningkatkan pematuhan terhadap pekeliling kerajaan",
+                  "inisiatif": "Pemantapan pengurusan kewangan jabatan:\ni. Memberi latihan\nii. Melaksanakan pemeriksaan di daerah-daerah",
+                  "sasaran": "i. Refresh Session berkaitan kewangan (AP.308 - Pemeriksaan Dalaman), Kursus Sistem E-Resit beserta sesi latihan sistem e-Resit dan Sesi Libat Urus (sekurang-kurangnya sekali setahun)                                                                                     ii. Pemantauan Perakaunan Audit Hasil (AP.309 - Pemeriksaan Mengejut) (sekurang-kurangnya 6 bulan setahun)",
+                  "p1": 87.5,
+                  "p2": 0,
+                  "ulasan": "i. Refresh Session berkaitan kewangan \n   (AP.308 - Pemeriksaan Dalaman) dan \n   Kursus Sistem E-Resit beserta sesi \n   latihan sistem e-Resit telah selesai \n   dilaksanakan, manakala Sesi Libat \n   Urus akan dilaksanakan pada bulan \n   September 2026 (75%)                                                 \nii.Pemantauan Perakaunan Audit \n   Hasil (AP.309 - Pemeriksaan \n   Mengejut) (tidak kurang 6 bulan \n   setahun) telah selesai dilaksanakan \n   sepenuhnya seperti tarikh-tarikh yang \n   telah dibincangkan awal (100%)"
+            },
+            {
+                  "id": 43,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "17. Memperkukuhkan pengurusan fail dan pengemaskinian buku perkhidmatan",
+                  "inisiatif": "Melaksanakan Tadbir Urus Fail",
+                  "sasaran": "Ibu Pejabat dan 3 Wilayah",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Telah dilaksanakan: \n• Ibu Pejabat dan Wilayah Kota Kinabalu - 5/05/2026 hingga 06/5/2026\n• Wilayah Beaufort dan Wilayah Keningau - 13/04/2026-14/04/2026 \n• Wilayah Kudat pada 26/08/2026-26/08/2026\n                                                \nPengemaskini SM2 dilaksanakan mulai 01/07/2026-31/07/2026"
+            },
+            {
+                  "id": 44,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "18. Memantapkan Integriti anggota dalam perkhidmatan awam",
+                  "inisiatif": "Pemantauan integriti di ibu pejabat dan pejabat perikanan daerah",
+                  "sasaran": "Melaksanakan Pemantauan di Ibu Pejabat dan 6 Wilayah",
+                  "p1": 66,
+                  "p2": 0,
+                  "ulasan": "Pelaksanaan pemantauan Integriti Wilayah:\n• Kudat pada 24/02/2026 hingga 27/02/2026\n• Kota Kinabalu (Pejabat Perikanan Kota Belud, Stesen Perikanan \n  Kuala Abai, Pejabat Perikanan Tuaran, Stesen Perikanan Trayong, \n  Stesen Perikanan Tg. Badak, Bahagian Pembangunan Akuakultur \n  Marin, Pejabat Perikanan Penampang dan Stesen Perikanan \n  Babagon) pada 27-29/04/2026\n• Sandakan (Telupid, Beluran, Kinabatangan, Sandakan dan Stesen \n  Perikanan Gum-Gum Sandakan) pada 22-26/06/2026\n• Keningau (Keningau, Tenom, Nabawan, Tambunan & Ranau) pada \n  10-13/08/202"
+            },
+            {
+                  "id": 45,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "19. Melaksanakan pengemaskinian iPortfolio Jabatan",
+                  "inisiatif": "Pengemaskinian iPortfolio Jabatan",
+                  "sasaran": "Dikemaskini 100% - sekali setahun",
+                  "p1": 70,
+                  "p2": 0,
+                  "ulasan": "Pelaksanaan Pengemaskinian dilaksanakan pada 01/07/2026 hingga 31/07/2026"
+            },
+            {
+                  "id": 46,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "20. Memantapkan Keberkesanan Sistem Penyampaian melalui Program Kualiti dan Standard",
+                  "inisiatif": "Pembudayaan persekitaran kerja yang kondusif:\ni. Pensijilan EKSA (baharu dan diperbaharu)",
+                  "sasaran": "Ibu Pejabat",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "Pelaksanaan pensijilan EKSA serta DIY EKSA belum dapat dilaksanakan berikutan kekurangan kompetensi pegawai berkaitan dan ketiadaan mekanisme penyelarasan yang jelas di peringkat kerajaan negeri. "
+            },
+            {
+                  "id": 47,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "20. Memantapkan Keberkesanan Sistem Penyampaian melalui Program Kualiti dan Standard",
+                  "inisiatif": "Pengekalan sijil MS ISO",
+                  "sasaran": "Zero NCR",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Pensijilan Semula MS ISO 9001:2015 Jabatan Perikanan Sabah oleh SIRIM QAS International Sdn. Bhd."
+            },
+            {
+                  "id": 48,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "20. Memantapkan Keberkesanan Sistem Penyampaian melalui Program Kualiti dan Standard",
+                  "inisiatif": "Pemantapan Anugerah Inovasi Sektor Awam Sabah:\ni. Mengetengahkan projek-projek inovasi jabatan / pejabat / individu / kumpulan sasaran",
+                  "sasaran": "Satu (1) penyertaan setiap tahun peringkat Negeri / Kebangsaan",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "3 projek telah dikenalpasti dan dihantar penyertaan untuk menyertai Pertandingan Anugerah Inovasi Perikanan anjuran Jabatan Perikanan Malaysia"
+            },
+            {
+                  "id": 49,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "20. Memantapkan Keberkesanan Sistem Penyampaian melalui Program Kualiti dan Standard",
+                  "inisiatif": "Pemerkasaan pematuhan terhadap Akta Keselamatan dan Kesihatan Pekerja 1994",
+                  "sasaran": "Penubuhan jawatankuasa dan pelaksanaan program kesedaran",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "Pelaksanaan Bengkel Akta Keselamatan dan Kesihatan Pekerja telah dilaksanakan pada 7-9 April 2026"
+            },
+            {
+                  "id": 50,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "21. Memantapkan pengurusan Jabatan",
+                  "inisiatif": "Keurusetiaan:\ni. Jawatankuasa Pengurusan Kewangan dan Akuan (JPKA), Jawatankuasa Pengurusan Aset Alih Kerajaan (JKPAK), Jawatankuasa Pelaksanaan Perakaunan Akruan (JPPA)\nii. Jawatankuasa Antirasuah (JAR)\niii. Majlis Bersama Jabatan (MBJ)",
+                  "sasaran": "i) Melaksanakan mesyuarat JPKA,JKPAK Dan JPPA 4 kali setahun ii)  Melaksanakan mesyuarat JAR 3 kali setahun  iii) Melaksanakan mesyuarat MBJ 3 kali setahun ",
+                  "p1": 70.8,
+                  "p2": 0,
+                  "ulasan": "i)   Mesyuarat JKPAK telah dilaksanakan \n     sebanyak 2 kali iaitu bulan April dan \n     Julai 2026 - 75%\nii)  Mesyuarat JAR telah dilaksanakan \n     sebanyak 2 kali iaitu bulan April dan \n     Julai 2026 - 66.67%\niii) Mesyuarat MBJ telah dilaksanakan \n     sebanyak 2 kali iaitu bulan April dan \n     Ogos 2026 - 66.67%                                                                                                                                     \niv) Mesyuarat JPKA dan JPPA telah \n     dilaksanakan sebanyak 3 kali iaitu \n     bulan Mac (Mesyuarat pada tarikh \n     4 Mac 2026 bagi Suku Tahun Keempat \n     Tahun 2025), bulan April (Mesyuarat \n     pada tarikh 21 April 2026 bagi Suku \n     Tahun Pertama Tahun 2026) dan bulan \n     Julai (Mesyuarat pada tarikh 30 Julai \n     2026 bagi Suku Tahun Kedua Tahun \n     2026), manakala mesyuarat terakhir \n     pada tahun ini dijadualkan pada bulan \n     Oktober 2026 (75%)"
+            },
+            {
+                  "id": 51,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "22. Pemantapan pengurusan, pembudayaan, dan tadbir urus ICT dalam pekerjaan.                                                                                                                        ",
+                  "inisiatif": "Menggalakkan penggunaan teknologi ICT dalam penyampaian perkhidmatan kepada pengguna",
+                  "sasaran": "Melaksanakan Laporan Kajian Keperluan (10 kali setahun)",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Sebanyak 11 Laporan Kajian Keperluan telah dilaksanakan.\n\nLaporan Kajian Keperluan diperlukan untuk semua perolehan peralatan ICT semasa memohon kelulusan Kementerian Kewangan selaras pekeliling KSTI:100-4/1(28) bertarikh 27 Oktober 2025"
+            },
+            {
+                  "id": 52,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "22. Pemantapan pengurusan, pembudayaan, dan tadbir urus ICT dalam pekerjaan.                                                                                                                        ",
+                  "inisiatif": "Melaksanakan dan memantau pematuhan dasar keselamatan ICT mengikut standard dan garis panduan yang ditetapkan",
+                  "sasaran": "Memantau Peralatan ICT (4 kali setahun)",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "i)   22 - 24 Julai 2026 (Ranau)\nii)  27 - 30 April 2026 (Penampang, \n     Kinarut, Papar, Tuaran & Menggatal)\niii) 2 - 6 Februari 2026 (Wilayah Tawau)\niv) 26 - 30 Januari 2026 (Wilayah \n     Sandakan)\nv)  11 - 16 Januari 2026 (Wilayah Kota \n     Marudu)"
+            },
+            {
+                  "id": 53,
+                  "teras": 1,
+                  "bahagian": "Bahagian Khidmat Pengurusan",
+                  "strategi": "22. Pemantapan pengurusan, pembudayaan, dan tadbir urus ICT dalam pekerjaan.                                                                                                                        ",
+                  "inisiatif": "Meningkatkan usaha-usaha ke arah pembudayaan ICT dalam kalangan anggota (Flyer, Aplikasi Baru)",
+                  "sasaran": "Menghebahkan kesedaran yang mengandungi maklumat-maklumat ICT (4 kali setahun)",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Sebanyak 5 hebahan telah diemel kepada semua kakitangan Jabatan Perikanan Sabah.\n\n"
+            },
+            {
+                  "id": 54,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pembangunan dan Pengurusan Wilayah",
+                  "strategi": "23. Memastikan persekitaran kerja yang kondusif, berkualiti, dan selamat",
+                  "inisiatif": "Penyelenggaraan kecil bangunan (pejabat, pagar, stor, pondok)",
+                  "sasaran": "20 projek penyelenggaraan",
+                  "p1": 90,
+                  "p2": 0,
+                  "ulasan": "18 projek penyelenggaraan.\nSenarai penyelenggaraan yang telah dilaksanakan:\n1.   Pemotongan rumput Pejabat Perikanan Daerah Sandakan\n2.   Penyelenggaraan garaj Stesen Akuakultur Gum-Gum Sandakan\n3.   Pemotongan rumput Pejabat Perikanan Daerah Tawau\n4.   Penyelenggaraan elektrik Pejabat Perikanan Daerah Tawau\n5.   Pemotongan rumput Pejabat Perikanan Daerah Lahad Datu\n6.   Penyelenggaraan penghawa dingin Pejabat Perikanan Daerah  \n      Lahad Datu\n7.   Pemotongan rumput Pejabat Perikanan Daerah Nabawan\n8.   Penyelenggaraan elektrik Pejabat Perikanan Daerah Nabawan\n9.   Pemotongan rumput Pejabat Perikanan Daerah Kunak\n10. Penyelenggaraan garaj Pejabat Perikanan Daerah Kunak\n11. Penyelenggaraan Konkrit Stesen Akuakultur Marakau\n12. Penyelenggaraan Tandas Stesen Akuakultur Marakau\n13. Pembaikan lantai Pejabat Perikanan Daerah Telupid\n14. Penggantian wayar armorcable Pejabat Perikanan Daerah Telupid\n15. Penyelenggaraan tangki Pejabat Perikanan Daerah Beluran \n16. Penyelenggaraan penghawa dingin Pejabat Perikanan Daerah \n      Semporna\n17. Penyelenggaraan asas konkrit, pemasangan pembatas parkir serta \n      pengecatan Pejabat Perikanan Daerah Kota Kinabalu\n18. Pembaikan kecil syiling dan pintu pejabat Pejabat Perikanan \n      Daerah Beluran"
+            },
+            {
+                  "id": 55,
+                  "teras": 1,
+                  "bahagian": "Bahagian Pengurusan Sumber dan Konservasi",
+                  "strategi": "24. Memperkasa Pelan Pengurusan Sumber Perikanan Sabah bagi menjamin kemampanan sumber",
+                  "inisiatif": "Menyediakan dokumen dan Melaksanakan konsultasi Pelan Pengurusan Perikanan (Fisheries Management Plan) mengikut spesies tempatan:\n\ni. Merangka, memuktamad, melancar, dan mencetak Pelan Pengurusan Perikanan Sabah (FMP Sabah)\n\nii. Konsultasi, bengkel, dan latihan bagi membina sokongan pihak-pihak berkepentingan",
+                  "sasaran": "• Pemantauan Status Pelaksanaan Pelan Tindakan di bawah Pelan Pengurusan Perikanan Sabah (FMP Sabah)  •Menghasilkan, Mencetak dan Mengedarkan Infografik 'Pengezonan Semula Kawasan Operasi Menangkap Ikan di Perairan Sabah'",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• Borang Soal Selidik dalam Proses Pemuktamadan sebelum edaran ke bahagian-bahagian berkenaan untuk pengisian (25%)\n\n\n• Infografik dalam Proses Pemuktamadan sebelum cetakan dan edaran ke daerah-daerah Marin Sabah (25%)\n\n\n• Bengkel FMP tidak dijalankan, namun pemantauan status pelaksanaan pelan tindakan yang digariskan di bawah FMP dijalankan melalui agihan borang soal selidik kepada bahagian-bahagian yang berkenaan"
+            },
+            {
+                  "id": 56,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pengurusan Industri Perikanan dan Pelaburan",
+                  "strategi": "1. Mempertingkatkan pengeluaran ikan untuk memenuhi permintaan ikan negara dan eksport",
+                  "inisiatif": "Menyelenggara pelantar-pelantar pengeringan / penjemuran rumpai laut",
+                  "sasaran": "2 pelantar",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• 1 pelantar di Kunak\n• 1 pelantar terapung di Lahad Datu"
+            },
+            {
+                  "id": 57,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pengurusan Industri Perikanan dan Pelaburan",
+                  "strategi": "1. Mempertingkatkan pengeluaran ikan untuk memenuhi permintaan ikan negara dan eksport",
+                  "inisiatif": "Memantau projek-projek penanaman rumpai laut yang dilaksanakan",
+                  "sasaran": "8 kali",
+                  "p1": 75,
+                  "p2": 0,
+                  "ulasan": "1. Pemantaun ke Pelantar Semporna, Kilang Tee Joy dan Kilang WAF \n    (Jan 2026)\n2. Pemantauan ke komuniti rumpai laut Burst Point, Tawau (Jan 2026)\n3. Pemantauan penerima bantuan Projek Nuklues Fasa 5 \n    (24-28 Feb 2026)\n4. Pemantaun ke pengusaha Latok, Kudat - April 2026\n5. Pemantauan ke tapak projek South East Semporna Treasure - May \n    2026\n6. Pemantauan ke pelantar Kunak dan Semporna - Ogos 2026"
+            },
+            {
+                  "id": 58,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Marin",
+                  "strategi": "2. Mempertingkatkan pengeluaran ikan untuk memenuhi permintaan negara dan eksport",
+                  "inisiatif": "Program Keterjaminan Makanan Melalui Peningkatan Penghasilan Akuakultur Marin di bawah RMK-13",
+                  "sasaran": "50 Pengusaha",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "125 pengusaha. Dalam proses bekalan bantuan ke Pejabat Perikanan Daerah"
+            },
+            {
+                  "id": 59,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Marin",
+                  "strategi": "3. Pembangunan penternak / pengusaha contoh yang aktif (merujuk kepada Rancangan RP4)",
+                  "inisiatif": "Program Pengukuhan Keupayaan Akuakultur di bawah RMK-13",
+                  "sasaran": "32 pengusaha",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "45 pengusaha. Dalam proses bekalan bantuan ke Pejabat Perikanan Daerah"
+            },
+            {
+                  "id": 60,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Marin",
+                  "strategi": "4. Membangunkan penternak akuakultur melalui promosi",
+                  "inisiatif": "Mempromosi program akuakultur marin ",
+                  "sasaran": "3 promosi",
+                  "p1": 33.3,
+                  "p2": 0,
+                  "ulasan": "1 siri. Program Pendedahan Teknikal di Lapangan ke Projek-Projek Akuakultur Daerah Sandakan"
+            },
+            {
+                  "id": 61,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Marin",
+                  "strategi": "5. Mengeluarkan benih melalui Pusat Pembenihan Ikan Marin Sabah",
+                  "inisiatif": "Program pelepasan benih ke perairan umum (berdasarkan bajet sedia ada)",
+                  "sasaran": "10,000 ekor benih marin",
+                  "p1": 20.6,
+                  "p2": 0,
+                  "ulasan": "1. Program pelepasan benih ke perairan umum\n2. Pemberian bantuan insentif kepada pengusaha hatcheri (tambahan)\n\n• Pengeluaran Unit Krustasia (Julai - Ogos): Sebanyak 2,063 ekor benih \n  ketam (crablets) telah berjaya dihasilkan\n• Dijangka program pelepasan benih ketam akan diadakan pada bulan \n  September"
+            },
+            {
+                  "id": 62,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Marin",
+                  "strategi": "6. Pemberian Pakej Bantuan Pembangunan Hatcheri Akuakultur Marin",
+                  "inisiatif": "Program Pemerkasaan Industri Pembenihan Akuakultur Marin",
+                  "sasaran": "15 hatcheri",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "•15 pengusaha hatcheri\n\n• Status terkini, bantuan dalam proses penghantaran ke pejabat \n  perikanan daerah.\n\n• Dijangka siap pada November 2026"
+            },
+            {
+                  "id": 63,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Marin",
+                  "strategi": "6. Pemberian Pakej Bantuan Pembangunan Hatcheri Akuakultur Marin",
+                  "inisiatif": "Program Pengukuhan Industri Pembenihan Akuakultur Marin",
+                  "sasaran": "5 hatcheri",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• 5 pengusaha hatcheri\n\n• Status terkini, bantuan dalam proses penghantaran ke pejabat \n  perikanan daerah.\n\n• Dijangka siap pada November 2026"
+            },
+            {
+                  "id": 64,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Marin",
+                  "strategi": "7. Pembangunan Hatcheri Akuakultur Marin Swasta",
+                  "inisiatif": "Mewujudkan pengusaha baru melalui sokongan (bantuan, modal insan, khidmat nasihat teknikal, dan pemantauan)",
+                  "sasaran": "2 hatcheri",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• 1 pengusaha hatcheri baru\n\n• Status terkini, bantuan dalam proses penghantaran ke pejabat \n  perikanan daerah.\n\n• Dijangka siap pada November 2026"
+            },
+            {
+                  "id": 65,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Marin",
+                  "strategi": "8. Meningkatkan prestasi pembenihan ikan siakap di Pusat Pembenihan Ikan Marin Sabah, Tanjung Badak, Tuaran",
+                  "inisiatif": "Pembangunan induk ikan siakap untuk program peneluran di Pusat Pembenihan Ikan Marin Sabah, Tanjung Badak, Tuaran",
+                  "sasaran": "100 induk ikan siakap",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "• Pengeluaran telur ikan siakap (Januari - Ogos 2026): \n  Tiada pengeluaran direkodkan berikutan kejadian red tide pada awal \n  tahun yang telah memusnahkan majoriti induk ikan siakap.\n• Perancangan Tindakan: 20 ekor induk ikan siakap telah diperolehi\n  dari Sandakan"
+            },
+            {
+                  "id": 66,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Modal Insan",
+                  "strategi": "9. Mempertingkatkan pengeluaran ikan untuk memenuhi permintaan ikan negara dan eksport",
+                  "inisiatif": "Pembangunan Modal Insan dalam bidang pembuatan makanan ikan",
+                  "sasaran": "1 siri kursus",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Dua buah kursus berkenaan pengeluaran ikan telah dilaksanakan, iaitu: \ni.  Kursus Asas Ternakan Ikan Air Tawar dalam Kolam pada \n    20 - 23 April 2026 di Stesen Pengembangan Akuakultur Air Tawar, \n    Tasik Buyut, Kota Marudu.\nii. Kursus Pembenihan Ikan Air Tawar Secara Aruhan pada \n    06 - 09 Julai 2026 di Stesen Pengembangan Akuakultur Air Tawar, \n    Tasik Buyut, Kota Marudu.\n"
+            },
+            {
+                  "id": 67,
+                  "teras": 2,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "10. Kempen galakan pembaharuan lesen perikanan",
+                  "inisiatif": "Aktiviti perlesenan bergerak",
+                  "sasaran": "1 kali setahun",
+                  "p1": 25,
+                  "p2": 0,
+                  "ulasan": "Perbincangan awal untuk program pelesenan bergerak telah dilaksanakan bersama anggota pelesenan daerah Tawau."
+            },
+            {
+                  "id": 68,
+                  "teras": 2,
+                  "bahagian": "Bahagian Penggunaan Tanah dan Alam Sekitar",
+                  "strategi": "11. Meningkatkan pengeluaran ikan untuk memenuhi permintaan ikan negara dan eksport",
+                  "inisiatif": "Mencadang Zon Industri Akuakultur (ZIA)\ni. Mengenalpasti lokasi sesuai\nii. Mengenalpasti komoditi sesuai\niii. Menghantar borang permohonan tanah kepada PPHT/JTU",
+                  "sasaran": "Menghantar 2 permohonan tanah ZIA ",
+                  "p1": 20,
+                  "p2": 0,
+                  "ulasan": "Antara kawasan yang berpotensi dan sedang diteliti ialah kawasan Bambangan, Sandakan. Belum isi borang permohonan tanah."
+            },
+            {
+                  "id": 69,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pengurusan Industri Perikanan dan Pelaburan",
+                  "strategi": "1. Menggalak pelabur-pelabur baru",
+                  "inisiatif": "Mempromosi peluang-peluang pelaburan / memberi khidmat nasihat berkenaan sektor perikanan",
+                  "sasaran": "2 promosi",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": ""
+            },
+            {
+                  "id": 70,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pengurusan Industri Perikanan dan Pelaburan",
+                  "strategi": "2. Pembangunan komoditi yang berpotensi untuk dikembangkan di Sabah",
+                  "inisiatif": "Membantu pengusaha dalam pembangunan komoditi yang berkaitan",
+                  "sasaran": "2 kilang",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "2 kilang telah dikenalpasti : Seadling Sdn Bhd dan Teejoy Marine (sedang dalam proses perincian item-item bantuan)"
+            },
+            {
+                  "id": 71,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "3. Meningkatkan sumber perikanan secara inovatif dan proaktif",
+                  "inisiatif": "Program Pembangunan tukun tiruan",
+                  "sasaran": "5 lokasi projek",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "4 projek persekutuan, 1 projek negeri"
+            },
+            {
+                  "id": 110,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "3. Meningkatkan sumber perikanan secara inovatif dan proaktif",
+                  "inisiatif": "Program peranti pengumpul ikan",
+                  "sasaran": "8 orang nelayan",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "FAD Payao 8 orang nelayan, FAD Unjam 25 orang nelayan mendapat bantuan peralatan"
+            },
+            {
+                  "id": 72,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "4. Meningkatkan pengeluaran sektor perikanan tangkap",
+                  "inisiatif": "Program penggalakan pembangunan industri tuna dan laut dalam",
+                  "sasaran": "5 program",
+                  "p1": 20,
+                  "p2": 0,
+                  "ulasan": "1. Penyerahan Bantuan Program Peralatan Perikanan Penentu Kedudukan Ikan (SATLINK) \nbagi Nelayan Tuna Sabah di WP Labuan (13.08.2026)"
+            },
+            {
+                  "id": 73,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "5.Meningkatkan keberkesanan pengurusan sumber yang mampan",
+                  "inisiatif": "Penubuhan Jawatankuasa Pengurusan Bagang Tetap peringkat daerah:\ni. Menubuhkan Jawatankuasa Pengurusan Bagang Tetap di peringkat daerah yang dipengerusikan oleh Pegawai Daerah",
+                  "sasaran": "2 daerah (Kuala Penyu dan Tawau)",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "Perbincangan awal berkenaan JK Pengurusan Bagang Daerah Tawau dijangka akan dilaksanakan pada pertengahan bulan September"
+            },
+            {
+                  "id": 74,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "5.Meningkatkan keberkesanan pengurusan sumber yang mampan",
+                  "inisiatif": "Pelaksanaan Program Libat Urus bersama Nelayan Darat Sabah",
+                  "sasaran": "1 program",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": ""
+            },
+            {
+                  "id": 75,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "5.Meningkatkan keberkesanan pengurusan sumber yang mampan",
+                  "inisiatif": "Pengurusan dan Konservasi Spesies Akuatik Terancam:\ni. Melaksanakan program/kempen dengan golongan sasar (kesedaran awam dan sosialisasi) mengenai konservasi spesies akuatik terancam",
+                  "sasaran": "3 Program/kempen",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• 6 Program/Kempen\n\n• Taklimat kepada golongan sasar lebih menjuruskan kepada spesies akuatik dilindungi/terancam di bawah Akta Perikanan 1985 (Akta 317) dan Akta Perdagangan Antarabangsa Mengenai Spesies Terancam (Akta 686)"
+            },
+            {
+                  "id": 76,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "6.Melaksanakan Sistem Jaminan Kualiti dan Pematuhan Kepada Piawaian Negara dan Antarabangsa berkaitan kualiti dan keselamatan awam",
+                  "inisiatif": "Pemantauan Pendaftaran Pengusaha Akuakultur",
+                  "sasaran": "24 Daerah",
+                  "p1": 38,
+                  "p2": 0,
+                  "ulasan": "9 daerah telah dibuat pemantauan pendaftaran pengusaha akuakultur"
+            },
+            {
+                  "id": 77,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "7. Pemantapan Pengurusan Spesies Yang Diperdagangkan bagi Komoditi Perikanan Hidup",
+                  "inisiatif": "Pelaksanaan program kepada anggota jabatan dalam mengenali spesies perikanan hidup",
+                  "sasaran": "2 Program",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "Program baharu bertujuan untuk memperkukuh pengetahuan anggota jabatan dalam mengenali spesies perikanan hidup serta meningkatkan pemahaman mengenai prosedur import dan eksport."
+            },
+            {
+                  "id": 78,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penguatkuasaan, Kawalselia dan Siasatan",
+                  "strategi": "8. Memperkasakan pengurusan sumber dan ekosistem perikanan secara mapan untuk kelestarian sumber",
+                  "inisiatif": "Mengawalselia dan menguatkuasakan Undang- undang, Peraturan dalam Enakmen Perikanan Darat & Akuakultur Sabah 2003",
+                  "sasaran": "60 kali tinjauan & pemeriksaan / semua pangkalan penguatkuasaan                          ",
+                  "p1": 23,
+                  "p2": 0,
+                  "ulasan": "• 14 kali (Kudat - 1, Kuala Penyu - 1, Sandakan - 2, Kota Kinabalu - 4, Ranau - 6)\n\n"
+            },
+            {
+                  "id": 79,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penguatkuasaan, Kawalselia dan Siasatan",
+                  "strategi": "8. Memperkasakan pengurusan sumber dan ekosistem perikanan secara mapan untuk kelestarian sumber",
+                  "inisiatif": "Mengadakan operasi;\ni. Bersama - semua wilayah perikanan\nii. Bersepadu - Bersama agensi Penguatkuasaan yang lain (Polis, APMM, Kastam dll.)\niii. Operasi Khas - (Cth. Samudera Gagah, PHILMAL, MALINDO, KIRAI, TYPHOON TIMUR dll)",
+                  "sasaran": "4 kali setahun / semua pangkalan/ semua wilayah",
+                  "p1": 75,
+                  "p2": 0,
+                  "ulasan": "• 3 kali\n• Operasi Bersepadu Agensi Penguatkuasaan Maritim Malaysia dan \n  Jabatan Perikanan Sabah (Mardofs) - 1 kali\n• Operasi Khas bersama Kementerian Kewangan (Maskargo) - 2 kali"
+            },
+            {
+                  "id": 80,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penguatkuasaan, Kawalselia dan Siasatan",
+                  "strategi": "8. Memperkasakan pengurusan sumber dan ekosistem perikanan secara mapan untuk kelestarian sumber",
+                  "inisiatif": "Mengadakan Pemeriksaan pasar-pasar ikan, jeti pendaratan & kawasan persatuan nelayan",
+                  "sasaran": "80 kali setahun / semua pangkalan                          ",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• 40 kali\n\n• Dilaksanakan oleh 5 Pangkalan Utama Penguatkuasaan"
+            },
+            {
+                  "id": 81,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penguatkuasaan, Kawalselia dan Siasatan",
+                  "strategi": "9. Menguatkuasa- kan Akta Perikanan 1985 (Akta 317) dan peraturan- peraturannya",
+                  "inisiatif": "Mengeluarkan kompaun bagi kes kesalahan kompaun",
+                  "sasaran": "50 kes",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "25 Kes Kompaun (Januari-Jun)"
+            },
+            {
+                  "id": 82,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penguatkuasaan, Kawalselia dan Siasatan",
+                  "strategi": "9. Menguatkuasa- kan Akta Perikanan 1985 (Akta 317) dan peraturan- peraturannya",
+                  "inisiatif": "Menjalankan siasatan bagi kes-kes yang diterima melalui perutusan tangkapan",
+                  "sasaran": "200 kes",
+                  "p1": 71,
+                  "p2": 0,
+                  "ulasan": "142 Kes Perikanan"
+            },
+            {
+                  "id": 83,
+                  "teras": 3,
+                  "bahagian": "Bahagian Perangkaan dan Komunikasi Korporat",
+                  "strategi": "10. Memantapkan data untuk kegunaan pengurusan sektor perikanan",
+                  "inisiatif": "Pemantapan data perikanan yang diterima dari daerah melalui pemeriksaan dalam EIS (sistem speedminer).",
+                  "sasaran": "12 kali",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• 6 kali"
+            },
+            {
+                  "id": 84,
+                  "teras": 3,
+                  "bahagian": "Bahagian Perangkaan dan Komunikasi Korporat",
+                  "strategi": "10. Memantapkan data untuk kegunaan pengurusan sektor perikanan",
+                  "inisiatif": "Pemantapan data perikanan yang diterima dari daerah melalui mesyuarat verifikasi",
+                  "sasaran": "4 kali",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• 2 kali"
+            },
+            {
+                  "id": 85,
+                  "teras": 3,
+                  "bahagian": "Bahagian Perangkaan dan Komunikasi Korporat",
+                  "strategi": "10. Memantapkan data untuk kegunaan pengurusan sektor perikanan",
+                  "inisiatif": "Memastikan ketepatan data yang telah diverifikasi berbanding data sebenar di lapangan",
+                  "sasaran": "4 kali lawatan",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• 4 kali lawatan\n\n• Pemeriksaan data di lapangan & mengajar kaedah yang betul tentang pengutipan data."
+            },
+            {
+                  "id": 86,
+                  "teras": 3,
+                  "bahagian": "Bahagian Perangkaan dan Komunikasi Korporat",
+                  "strategi": "10. Memantapkan data untuk kegunaan pengurusan sektor perikanan",
+                  "inisiatif": "Pemantapan data melalui penguatkuasaan penggunaan sistem e-SMPP Aqua",
+                  "sasaran": "24 Daerah",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• 12 daerah menggunakan sistem e-SMPP"
+            },
+            {
+                  "id": 87,
+                  "teras": 3,
+                  "bahagian": "Bahagian Perangkaan dan Komunikasi Korporat",
+                  "strategi": "11. Menyediakan maklumat perikanan yang lengkap sebagai rujukan rasmi jabatan",
+                  "inisiatif": "Pencetakan buku",
+                  "sasaran": "5 jenis buku",
+                  "p1": 40,
+                  "p2": 0,
+                  "ulasan": "• 2 buku telah lengkap\n\nJenis buku:\n1. Buku Perangkaan Jilid 2 (import dan eksport perikanan)\n2. Buku Poket - diagihkan secara digital \n3. Buku Maklumat Industri Perikanan 2025 - diagihkan secara digital \n4. Buku Perangkaan Tahun 2025 (Data perikanan tangkap marin dan pengeluaran akuakultur) \n5. Profil Perikanan"
+            },
+            {
+                  "id": 88,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penggunaan Tanah dan Alam Sekitar",
+                  "strategi": "12. Memperkasakan pengurusan sumber dan ekosistem perikanan secara mampan",
+                  "inisiatif": "Penghasilan Pelan pembangunan untuk tanah- tanah Simpanan Akuakultur untuk rujukan pelabur dan pengusaha akuakultur:\ni. Meninjau dan mengumpul data-data parameter kimia dan fizikal untuk tanah dan air\nii. Sesi libat urus proses GIS kawasan tanah simpanan dll\niii. Bentang pelan untuk kelulusan, cetak dan edar",
+                  "sasaran": "1 Pelan Pembangunan Akuakultur",
+                  "p1": 10,
+                  "p2": 0,
+                  "ulasan": "Perbincangan awal bagi lokasi kerja lapangan telah dilakukan. Lokasi cadangan ialah kawasan Bambangan, Sandakan"
+            },
+            {
+                  "id": 89,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "13. Pemantapan skop penyelidikan yang memberikan impak kepada kerajaan, industri, komuniti dan akademia",
+                  "inisiatif": "The study of blood cockle species in Sabah through DNA analysis.",
+                  "sasaran": "i. Tiga (3) Analisis Sampel ii. Tiga (2) Analisis Data iii. Penulisan Laporan Akhir  Q1-Q2 i.Analisis sampel (30%) DNA Extraction (15%) DNA Sequencing (10%) Analisis Morfometrik (5%)  ii Analisis data (40%) Analisis data morfologi (5%) Analisis Bioinfomatik (20%) Interpretasi data (15%)  iii. Penulisan Laporan (30%)",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "i. Analisis sampel (28%)\n• DNA Extraction (15%)\n• DNA Sequencing ( 8%)\n• Analisis Morfometrik (5%)\n\nii. Analisis data (10%)\n• Analisis data morfologi ( 3%)\n• Analisis Bioinfomatik ( 5%)\n• Interpretasi data ( 2%)\n\niii.Penulisan Laporan (12%)"
+            },
+            {
+                  "id": 90,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "13. Pemantapan skop penyelidikan yang memberikan impak kepada kerajaan, industri, komuniti dan akademia",
+                  "inisiatif": "The study of tor sp. identification in Sabah using molecular and morphometrics methods.",
+                  "sasaran": "i. Penulisan Laporan (100%)",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Telah diterbitkan.\n\nRujukan:\nChin, Grace Joy Wei Lie, Helena Biun, Kenneth Francis Rodrigues, Rafidah Othman, Leslie Gerard, Noel Hanzel Juvinol Joimil, Fui Fui Ching, Azhar Kassim, and Shuhadah Mustapha. \"The complete mitochondrial genome data of the native, undescribed Tor sp. (Actinopterygii: Cyprinidae) from Sabah, East Malaysia.\" Data in Brief (2026): 112975. https://doi.org/10.1016/j.dib.2026.112975"
+            },
+            {
+                  "id": 91,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "13. Pemantapan skop penyelidikan yang memberikan impak kepada kerajaan, industri, komuniti dan akademia",
+                  "inisiatif": "To determine the CPUE and msy of blood cockles in Beluran, Sabah.",
+                  "sasaran": "i. Satu (1) Analisis Data ii. Satu (1) Laporan Akhir  Q1 i. Analisis Data (50%) Analisis CPUE/MSY (25%) Interpretasi Keputusan (25%)  ii. Penulisan Laporan (50%)",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "i. Satu (1) Analisis Data (50%)\nii. Satu (1) Laporan Akhir (50%)"
+            },
+            {
+                  "id": 92,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "14. Peningkatan sokongan dan galakan kepada aktiviti penyelidikan.",
+                  "inisiatif": "Penyertaan di persidangan, seminar, konferensi, bengkel dan kursus di dalam dan luar negara.",
+                  "sasaran": "Dua (2) Penyertaan   100% penyertaan tercapai",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• Satu Penyertaan\n\n1. Transforming Fisheries Management with NGS: From Ecosystem \n     Monitoring to Genomics\n     • Penceramah: Apical \n\n      Topics covered:\n       i. Ecology Monitoring (Restoration and Invasive species)\n       ii. Genome & its applications in aquaculture ecology"
+            },
+            {
+                  "id": 93,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "15. Pembangunan Pusat Biodiversiti dan Penyelidikan Perikanan Air Tawar Mahua",
+                  "inisiatif": "Naiktaraf Pusat Biodiversiti dan Penyelidikan Perikanan Air Tawar, Mahua\n1. Kerja-kerja menyediakan kawasan tapak bagi Galeri Ikan Air Tawar Sabah \n\n2.Program Ekspedisi Air Tawar Sabah di perairan sabah \ni. Perolehan Peralatan Keperluan bagi Program Ekspedisi Ikan Air Tawar Sabah\nii. Dokumentasi (Fotografi, Videografi, database)\n\n3. hatcheri ikan air tawar tempatan termasuk perolehan pakej kelengkapan/perabot dan peralatan Fasa 1 \ni. Menaiktaraf hatceri dan tapak sedia ada \n\n4. Menaiktaraf Jalan Raya Ke Bangunan Pejabat \ni. membuat jalan raya konkrit ke bangunan pejabat ",
+                  "sasaran": "2 sebutharga akan dibuka bagi Kerja-kerja menyediakan kawasan tapak bagi Galeri Ikan Air Tawar Sabah",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• Pembinaan Galeri Ikan Air Tawar akan dilaksanakan pada tahun 2027.  Justeru itu, kerja-kerja penyediaan tapak akan dilaksanakan pada   tahun ini.\n\n• 1 Sebutharga telah dijalankan bertajuk:  \"KERJA PENYEDIAAN TAPAK PEMBINAAN DAN JALAN MENUJU    KE GALERI IKAN AIR TAWAR MAHUA DAN MENAIKTARAF HATCERI BERUKURAN (60’ X 20’) DI PUSAT BIODIVERSITI DAN  PENYELIDIKAN PERIKANAN AIR TAWAR MAHUA\"   yang menggabungkan tiga kerja yang telah dirancang, merangkumi  kerja penyediaan tapak dan menaiktaraf hatceri"
+            },
+            {
+                  "id": 94,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "15. Pembangunan Pusat Biodiversiti dan Penyelidikan Perikanan Air Tawar Mahua",
+                  "inisiatif": "Naiktaraf Pusat Biodiversiti dan Penyelidikan Perikanan Air Tawar, Mahua\n1. Kerja-kerja menyediakan kawasan tapak bagi Galeri Ikan Air Tawar Sabah \n\n2.Program Ekspedisi Air Tawar Sabah di perairan sabah \ni. Perolehan Peralatan Keperluan bagi Program Ekspedisi Ikan Air Tawar Sabah\nii. Dokumentasi (Fotografi, Videografi, database)\n\n3. hatcheri ikan air tawar tempatan termasuk perolehan pakej kelengkapan/perabot dan peralatan Fasa 1 \ni. Menaiktaraf hatceri dan tapak sedia ada \n\n4. Menaiktaraf Jalan Raya Ke Bangunan Pejabat \ni. membuat jalan raya konkrit ke bangunan pejabat ",
+                  "sasaran": "1 Program Ekspedisi Air Tawar Sabah di Perairan Sabah akan dilaksanakan pada tahun 2026 beserta 1 laporan pelaksanaan",
+                  "p1": 75,
+                  "p2": 0,
+                  "ulasan": "Satu (1) program Ekspedisi Ikan Air Tawar akan dilaksanakan sekali bagi setiap tahun dalam RMKe-13. Program ini termasuk persiapan, pelaksanaan, post - handling spesimen dan penjagaan spesimen Ekspedisi"
+            },
+            {
+                  "id": 95,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "15. Pembangunan Pusat Biodiversiti dan Penyelidikan Perikanan Air Tawar Mahua",
+                  "inisiatif": "Naiktaraf Pusat Biodiversiti dan Penyelidikan Perikanan Air Tawar, Mahua\n1. Kerja-kerja menyediakan kawasan tapak bagi Galeri Ikan Air Tawar Sabah \n\n2.Program Ekspedisi Air Tawar Sabah di perairan sabah \ni. Perolehan Peralatan Keperluan bagi Program Ekspedisi Ikan Air Tawar Sabah\nii. Dokumentasi (Fotografi, Videografi, database)\n\n3. hatcheri ikan air tawar tempatan termasuk perolehan pakej kelengkapan/perabot dan peralatan Fasa 1 \ni. Menaiktaraf hatceri dan tapak sedia ada \n\n4. Menaiktaraf Jalan Raya Ke Bangunan Pejabat \ni. membuat jalan raya konkrit ke bangunan pejabat ",
+                  "sasaran": "1 sebutharga dibuka bagi projek menaiktaraf hatcheri ikan air tawar tempatan termasuk perolehan pakej kelengkapan/perabot dan peralatan Fasa 1 ",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• Menaiktaraf ruang sedia ada bagi mewujudkan hatceri ikan air tawar  Sabah di Pusat\n• Sebutharga telah dijalankan melalui tajuk  \"KERJA PENYEDIAAN TAPAK PEMBINAAN DAN JALAN MENUJU  KE GALERI IKAN AIR TAWAR MAHUA DAN MENAIKTARAF HATCERI BERUKURAN (60’ X 20’) DI PUSAT BIODIVERSITI DAN PENYELIDIKAN PERIKANAN AIR TAWAR MAHUA\""
+            },
+            {
+                  "id": 96,
+                  "teras": 3,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "15. Pembangunan Pusat Biodiversiti dan Penyelidikan Perikanan Air Tawar Mahua",
+                  "inisiatif": "Naiktaraf Pusat Biodiversiti dan Penyelidikan Perikanan Air Tawar, Mahua\n1. Kerja-kerja menyediakan kawasan tapak bagi Galeri Ikan Air Tawar Sabah \n\n2.Program Ekspedisi Air Tawar Sabah di perairan sabah \ni. Perolehan Peralatan Keperluan bagi Program Ekspedisi Ikan Air Tawar Sabah\nii. Dokumentasi (Fotografi, Videografi, database)\n\n3. hatcheri ikan air tawar tempatan termasuk perolehan pakej kelengkapan/perabot dan peralatan Fasa 1 \ni. Menaiktaraf hatceri dan tapak sedia ada \n\n4. Menaiktaraf Jalan Raya Ke Bangunan Pejabat \ni. membuat jalan raya konkrit ke bangunan pejabat ",
+                  "sasaran": "1 sebutharga dibuka bagi Menaiktaraf Jalan Raya Ke Bangunan Pejabat melalui Jabatan Pengairan dan Saliran",
+                  "p1": 75,
+                  "p2": 0,
+                  "ulasan": "Menaiktaraf Jalan raya menuju ke Pejabat Utama Pusat Biodiversiti dan Penyelidikan Perikanan Air Tawar Mahua "
+            },
+            {
+                  "id": 97,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pengurusan Sumber dan Konservasi",
+                  "strategi": "16. Mewujudkan sanktuari marin bagi menyokong konservasi ekosistem",
+                  "inisiatif": "Mewujudkan taman/ model sanktuari jabatan melalui Pendekatan Ekosistem (EAFM)\ni. Pembinaan & pelabuhan tukun tiruan rekreasi (500kg /unit)\nii. Pembinaan & pelabuhan tukun tiruan khas – (Reefball)\niii. Program libat urus bersama komuniti - Kempen kesedaran ekosistem marin\niv. Program pembersihan pantai\nv. Membina kapasiti dalam EAFM\nvi. Pemantauan projek",
+                  "sasaran": "1. Melabuh 30 tukun tiruan rekreasi (500 kg / unit) di kawasan sanktuari baru yang dikenalpasti di  Kg. Inaruntung, Pitas 2. 1 Program libat urus bersama komuniti  3. 1 Program pembersihan pantai  4. 1 Penilaian kesesuaian tapak untuk tapak cadangan baharu (sudah dilaksana - Kg. Inaruntung, Pitas) 5. 1 Pemantauan projek sedang berjalan di sanktuari lain (Buah Pandai, Kota Belud) 6. Penyerahan bantuan bagi menyokong aktiviti pemantauan kawasan tukun oleh komuniti/ peralatan bagi menyokong aktiviti konservasi mahupun ekopelancongan yang dilaksanakan komuniti",
+                  "p1": 75,
+                  "p2": 0,
+                  "ulasan": "1. Program libat urus bersama wakil-wakil komuniti Kg. Inaruntung telah dilaksanakan pada 23 Julai 2026; \n2. 30 unit tukun tiruan konservasi dilabuhkan di perairan Kg. Inaruntung pada 4 Ogos 2026\n\n• Penyerahan bantuan bagi menyokong aktiviti konservasi/ \n    eko-pelancongan akan dilaksanakan dalam suku ke-4 tahun 2026"
+            },
+            {
+                  "id": 98,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pengurusan Sumber dan Konservasi",
+                  "strategi": "17. Pemuliharaan sungai yang mampan dan lestari",
+                  "inisiatif": "10 Jawatankuasa Tagal tradisi baharu",
+                  "sasaran": "3 Jawatankuasa Tagal Tradisi baru",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• 3 perasmian Tagal Tradisi\n\nUntuk RMKe-13 ini, fokus Tagal adalah untuk memperkasakan Sistem Tagal Tradisi. Justeru itu, sasaran pencapaian bagi mewujudkan Tagal Tradisi baharu dikurangkan kepada 3 Tagal Tradisi baru setiap tahun"
+            },
+            {
+                  "id": 99,
+                  "teras": 3,
+                  "bahagian": "Bahagian Pengurusan Sumber dan Konservasi",
+                  "strategi": "17. Pemuliharaan sungai yang mampan dan lestari",
+                  "inisiatif": "3 Jawatankuasa Tagal menandatangani MOU Tagal",
+                  "sasaran": "5 Jawatankuasa Tagal M.O.U",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• 5 M.O.U\n\nUntuk RMKe-13 ini, fokus Tagal adalah untuk memperkasakan Sistem Tagal Tradisi. Justeru itu, sasaran pencapaian bagi Tagal M.O.U ditambah kepada 5 Tagal M.O.U agar lebih banyak yang layak untuk menerima bantuan infrastruktur asas dan seterusnya dapat memberikan perkhidmatan dan fasiliti yang lebih baik kepada pengunjung"
+            },
+            {
+                  "id": 100,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "18. Mengurus dan melaksana Program Kawalan Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Mengawal penyakit ikan daripada keluar/masuk perairan Sabah melalui Program Inspection Prior To Export (IPTE) dan Post Import Inspection (PII)",
+                  "sasaran": "1. IPTE : 100% pemeriksaan akan dilaksanakan                                ",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Semua permohonan dilaksanakan"
+            },
+            {
+                  "id": 101,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "18. Mengurus dan melaksana Program Kawalan Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Mengawal penyakit ikan daripada keluar/masuk perairan Sabah melalui Program Inspection Prior To Export (IPTE) dan Post Import Inspection (PII)",
+                  "sasaran": "2. PII : 100% pemeriksaan akan dilaksanakan",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Semua permohonan dilaksanakan"
+            },
+            {
+                  "id": 102,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "18. Mengurus dan melaksana Program Kawalan Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Mengawal kehadiran ikan larangan di perairan Sabah ",
+                  "sasaran": "24 buah premis",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": ""
+            },
+            {
+                  "id": 103,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "18. Mengurus dan melaksana Program Kawalan Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Melaksanakan pemantauan fenomena air merah melalui persampelan kerang-kerangan dan air laut",
+                  "sasaran": "Menjalankan sampel kerang-kerangan dan ikan secara berkala di 14 daerah di Sabah (250 sampel)",
+                  "p1": 13,
+                  "p2": 0,
+                  "ulasan": "• 33 sampel\n\nAnalisis sampel kerang ditangguh dan makmal tidak menerima sampel untuk sementara waktu. Sampel yang ditolak disimpan hingga ruang simpanan penuh dan pensampelan tertangguh. Pensampelan dan analisis akan diteruskan susulan persetujuan makmal untuk meneruskan analisis."
+            },
+            {
+                  "id": 104,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "18. Mengurus dan melaksana Program Kawalan Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Melaksanakan pemantauan fenomena air merah melalui persampelan kerang-kerangan dan air laut",
+                  "sasaran": "Menjalankan pensampelan sel alga berbahaya (HAB) kepada hidupan akuatik (700 sampel)",
+                  "p1": 44,
+                  "p2": 0,
+                  "ulasan": "• 305 sampel"
+            },
+            {
+                  "id": 105,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "18. Mengurus dan melaksana Program Kawalan Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Mengawal penyakit ikan daripada merebak diperairan Sabah",
+                  "sasaran": "Menjalankan pensampelan dari premis/ladang yang menjalankan aktiviti perikanan (250 sampel) ",
+                  "p1": 28,
+                  "p2": 0,
+                  "ulasan": "• 70 sampel"
+            },
+            {
+                  "id": 106,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "19. Mengurus dan melaksana Program Jaminan Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Mengeluarkan dokumen Sijil Tempasal, Sijil Pengakusaksian, Borang DS2031, Sijil Tangkap dan Sijil Kesihatan bagi memenuhi keperluan eksport produk perikanan",
+                  "sasaran": "Sijil Tempasal (dikeluarkan dalam tempoh 5 hari setelah permohonan diterima)",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Semua permohonan di keluarkan 5 hari setelah diterima"
+            },
+            {
+                  "id": 107,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "19. Mengurus dan melaksana Program Jaminan Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Mengeluarkan dokumen Sijil Tempasal, Sijil Pengakusaksian, Borang DS2031, Sijil Tangkap dan Sijil Kesihatan bagi memenuhi keperluan eksport produk perikanan",
+                  "sasaran": "Sijil Kesihatan (dikeluarkan dalam tempoh 5 hari setelah permohonan diterima)",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Semua permohonan di keluarkan 5 hari setelah diterima"
+            },
+            {
+                  "id": 108,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "19. Mengurus dan melaksana Program Jaminan Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Mengurus dan melaksanakan program galakan pensijilan MyGAP/FQC/HOB ke atas penternak, nelayan, pengusaha kilang tepung ikan, kilang makanan ikan pengeksport dan pengimport produk perikanan",
+                  "sasaran": "60 peserta taklimat",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Taklimat MyGAP/FQC telah dilaksanakan 12 Ogos 2026 di Tawau, Sabah. Seramai 60 peserta telah mengikuti taklimat ini."
+            },
+            {
+                  "id": 109,
+                  "teras": 3,
+                  "bahagian": "Bahagian Biosekuriti",
+                  "strategi": "20. Mengurus dan melaksana Program Analisis Rasmi Biosekuriti Perikanan",
+                  "inisiatif": "Menjalankan analisis rasmi sebagai sokongan kepada program-program jabatan; termasuklah analisis PCR penyakit ikan, biotoksin, kualiti air, mikrobiologi dan autopsi ikan",
+                  "sasaran": "85% laporan analisis makmal akan dikeluarkan tidak melebihi 10 hari",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "100% pengeluaran keputusan daripada kesemua makmal tidak \nmelebihi 10 hari berkerja"
+            },
+            {
+                  "id": 111,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pengurusan Industri Perikanan dan Pelaburan",
+                  "strategi": "1. Meningkatkan pengeluaran ikan hiasan dan tumbuhan akuatik",
+                  "inisiatif": "Memberikan bantuan berupa bahan dan peralatan kepada pengusaha berkaitan ikan hiasan dan tumbuhan akuatik",
+                  "sasaran": "10 orang",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "SST telah dikeluarkan pada 23 Julai. Dalam proses pemenuhan perolehan oleh pembekal \n(tempoh pembekalan adalah 23 Jun - 10 Oktober 2026)"
+            },
+            {
+                  "id": 112,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pengurusan Industri Perikanan dan Pelaburan",
+                  "strategi": "1. Meningkatkan pengeluaran ikan hiasan dan tumbuhan akuatik",
+                  "inisiatif": "Meningkatkan pengeluaran benih ikan hiasan sebanyak 5%",
+                  "sasaran": "247,000 ekor",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "2024 - 156,392 ekor,\n2025 - 278,518 ekor"
+            },
+            {
+                  "id": 113,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Air Tawar",
+                  "strategi": "2. Meningkatkan pengeluaran Akuakultur Air Tawar",
+                  "inisiatif": "Peningkatan produktiviti pengeluaran akuakultur air tawar dengan memberi bantuan peralatan sistem ladang kepada:-\ni. penternak skala kecil dan pengeluar benih ikan air tawar\nii. pengusaha komersial spesies bernilai tinggi",
+                  "sasaran": "i. 32 penternak skala kecil ii. 7 pengusaha komersial",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "i. 35 permohonan diluluskan yang \n   memenuhi syarat\nii. 7 permohonan diluluskan yang \n   memenuhi syarat   \n\n• Dalam proses bekalan bantuan kepada penternak"
+            },
+            {
+                  "id": 114,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Air Tawar",
+                  "strategi": "2. Meningkatkan pengeluaran Akuakultur Air Tawar",
+                  "inisiatif": "Program Pengukuhan Keupayaan Akua-Air Tawar di bawah RMK-13\ni. Pemberian bantuan peralatan Insentif",
+                  "sasaran": "3 penternak",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• 3 permohonan diluluskan\n\nDalam proses bekalan bantuan kepada penternak\n\nSasaran penternak untuk RMK-12 adalah 10 penternak dan tercapai. \nUntuk RMK-13 sasaran penternak adalah 3 orang/tahun. "
+            },
+            {
+                  "id": 115,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Air Tawar",
+                  "strategi": "2. Meningkatkan pengeluaran Akuakultur Air Tawar",
+                  "inisiatif": "Pembangunan induk ikan tilapia untuk keperluan penternak:\ni. Memberi bantuan baka induk",
+                  "sasaran": "20 penternak",
+                  "p1": 25,
+                  "p2": 0,
+                  "ulasan": "• 5 permohonan diluluskan"
+            },
+            {
+                  "id": 116,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Air Tawar",
+                  "strategi": "2. Meningkatkan pengeluaran Akuakultur Air Tawar",
+                  "inisiatif": "Pengembangan teknologi penyediaan makanan ikan kepada penternak.\ni. Memberi bantuan mesin makanan ikan",
+                  "sasaran": "2 penternak",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "2 penternak telah dibantu dan bantuan telah diserahkan kepada Nicky Michael (Sook) dan Calvin Jibrah (Ranau)."
+            },
+            {
+                  "id": 117,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan  Modal Insan",
+                  "strategi": "3. Memperkasa pembangunan modal insan dan tadbir urus terbaik untuk mencapai perkhidmatan yang progresif, efisien dan berdaya saing",
+                  "inisiatif": "Pelaksanaan program- program peningkatan pengetahuan dan kepakaran di kalangan kumpulan sasar (nelayan, penternak & pengusaha)",
+                  "sasaran": "8 siri kursus",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Setakat 28 Ogos 2026, sebanyak 8 siri kursus telah dilaksanakan."
+            },
+            {
+                  "id": 118,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Modal Insan",
+                  "strategi": "3. Memperkasa pembangunan modal insan dan tadbir urus terbaik untuk mencapai perkhidmatan yang progresif, efisien dan berdaya saing",
+                  "inisiatif": "Pelaksanaan Pemantauan bekas peserta kursus",
+                  "sasaran": "50 orang",
+                  "p1": 16,
+                  "p2": 0,
+                  "ulasan": "• Pemantauan siri 1 telah dilaksanakan pada 24 - 26 Feb 2026 melibatkan 4 orang dari Lahad Datu dan 4 orang dari Kunak."
+            },
+            {
+                  "id": 119,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "4. Meningkatkan pengeluaran subsektor perikanan tangkap",
+                  "inisiatif": "Peningkatan pendapatan nelayan setempat",
+                  "sasaran": "40 orang nelayan",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• Bantuan telah diserahkan"
+            },
+            {
+                  "id": 120,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "4. Meningkatkan pengeluaran subsektor perikanan tangkap",
+                  "inisiatif": "Bantuan nelayan pesisir pantai",
+                  "sasaran": "40 orang nelayan",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• Bantuan telah diserahkan"
+            },
+            {
+                  "id": 121,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "4. Meningkatkan pengeluaran subsektor perikanan tangkap",
+                  "inisiatif": "Transformasi sosio ekonomi nelayan miskin termiskin",
+                  "sasaran": "10 orang nelayan",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• Pakej bantuan telah diserahkan"
+            },
+            {
+                  "id": 122,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "4. Meningkatkan pengeluaran subsektor perikanan tangkap",
+                  "inisiatif": "Penyelenggaraan jeti/pondok bot/pondok jualan nelayan",
+                  "sasaran": "7 buah",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "3 buah jeti/pondok siap diselenggara manakala 4 buah jeti dalam proses penyelenggaraan"
+            },
+            {
+                  "id": 123,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pembangunan Marin dan Pelesenan",
+                  "strategi": "5. Meningkatkan pengeluaran subsektor perikanan hiliran",
+                  "inisiatif": "Pembangunan produk perikanan hiliran",
+                  "sasaran": "30 orang pengusaha",
+                  "p1": 25,
+                  "p2": 0,
+                  "ulasan": "Dalam proses hantar serah bantuan insentif peralatan kepada pengusaha hiliran"
+            },
+            {
+                  "id": 124,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pengurusan Sumber dan Konservasi",
+                  "strategi": "6. Melaksana Program kesedaran konservasi marin untuk pelajar sekolah",
+                  "inisiatif": "Usaha untuk melahirkan generasi pelapis yang peka akan kepentingan konservasi ekosistem marin\ni. 2 program kesedaran konservasi marin / Setahun",
+                  "sasaran": "2 program kesedaran konservasi marin untuk pelajar sekolah ",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• Program Kesedaran Konservasi Marin bersama Kinabalu Japanese School telah dilaksanakan pada 17 Julai 2026\n• Program kesedaran Konservasi Marin/ Akuatik bagi Pelajar-Pelajar  Sekolah di SK Padang Berampah Sipitang akan dilaksanakan pada  9 September 2026"
+            },
+            {
+                  "id": 125,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pengurusan Sumber dan Konservasi",
+                  "strategi": "7. Membina keupayaan golongan sasar dalam pengurusan perikanan melalui Pendekatan Ekosistem (EAFM)",
+                  "inisiatif": "Melaksanakan program membina keupayaan dalam pengurusan perikanan melalui pendekatan ekosistem (EAFM)",
+                  "sasaran": "2 Bengkel Kesedaran bersama Golongan Sasar (Kempen Anti-Pengeboman Ikan di Kudat dan Semporna) melalui Pendekatan EAFM",
+                  "p1": 0,
+                  "p2": 0,
+                  "ulasan": "2 Program Kempen Anti-Pengeboman Ikan akan dijalankan pada 9 September 2026 dan 22 September 2026"
+            },
+            {
+                  "id": 126,
+                  "teras": 4,
+                  "bahagian": "Bahagian Pengurusan Sumber dan Konservasi",
+                  "strategi": "8. Meningkatkan pendapatan ekonomi komuniti melalui aktiviti tagal",
+                  "inisiatif": "Mengenalpasti 1 komuniti Tagal yang berpotensi menjalankan aktiviti eko-pelancongan",
+                  "sasaran": "2 Komuniti Tagal yang berpotensi menjalankan aktiviti eko-pelancongan",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "• Tagal Kg. Mohimboyong Kundasang, Ranau\n• Pemerkasaan Tagal M.O.U untuk menjalankan aktiviti eko-pelancongan perikanan"
+            },
+            {
+                  "id": 127,
+                  "teras": 5,
+                  "bahagian": "Bahagian Pembangunan Akuakultur Air Tawar",
+                  "strategi": "2. Kolaborasi bersama dengan penternak akuakultur air tawar yang terpilih",
+                  "inisiatif": "Kolaborasi pengeluaran benih ikan/Induk serta Pembangunan Modal insan kepada penternak baru",
+                  "sasaran": "1 penternak",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Kerjasama dengan penternak En. Chong Wong Choi, dalam pengeluaran baka induk ikan."
+            },
+            {
+                  "id": 128,
+                  "teras": 5,
+                  "bahagian": "Bahagian Pembangunan Modal Insan",
+                  "strategi": "3. Memperkasa kerjasama dengan rakan kolaboratif dalam memastikan pengurusan dan pembangunan sektor perikanan yang lestari, progresif dan berdaya saing",
+                  "inisiatif": "Pelaksanaan latihan industri dengan Institut Pengajian Tinggi Awam (IPTA) untuk menghasilkan sumber tenaga pekerja yang mahir dalam bidang perikanan",
+                  "sasaran": "50 orang",
+                  "p1": 100,
+                  "p2": 0,
+                  "ulasan": "Setakat 24 Ogos 2026, seramai 115 permohonan latihan industri telah diproses dan dikeluarkan surat penempatan dipelbagai daerah termasuk ibu pejabat.\n\nSeramai 6 orang telah tamat latihan industri."
+            },
+            {
+                  "id": 129,
+                  "teras": 5,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "4. Memperkasa kerjasama dan hubungan strategik dengan pihak berkepentingan dalam skop penyelidikan.",
+                  "inisiatif": "Membuat kerjasama dan aktiviti perundingan dengan pakar professional dan penyelidik.\n\n1.Kajian Trend Pendaratan dan Tekanan Eksploitasi Ikan Bilis di Perairan Sabah: Cadangan Strategi Pengurusan dan Polisi.",
+                  "sasaran": "100% unjuran waktu kajian mengikuti unjuran pada carta perbatuan projek penyelidikan.    (a) Perolehan Kolaborator  (b) Penentuan Tatacara Perolehan (c) Penyediaan Kertas Penyelidikan (d) Penyediaan Kos Penyelidikan (e) Ground Truthing (f) Perolehan Research Material (g) Data Collection ",
+                  "p1": 80,
+                  "p2": 0,
+                  "ulasan": "(a) Perolehan Kolaborator (10%)\n(b) Penentuan Tatacara Perolehan (10%)\n(c) Penyediaan Kertas Penyelidikan (10%)\n(d) Penyediaan Kos Penyelidikan (10%)\n(e) Ground Truthing (20%)\n(f) Perolehan Research Material (20%)"
+            },
+            {
+                  "id": 130,
+                  "teras": 5,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "4. Memperkasa kerjasama dan hubungan strategik dengan pihak berkepentingan dalam skop penyelidikan.",
+                  "inisiatif": "2.Status Eksploitasi dan Komposisi Tangkapan Ikan Baja di Perairan Sabah: Implikasi terhadap Polisi dan Dasar Perikanan",
+                  "sasaran": "100% unjuran waktu kajian mengikuti unjuran pada carta perbatuan projek penyelidikan.    (a) Perolehan Kolaborator  (b) Penentuan Tatacara Perolehan (c) Penyediaan Kertas Penyelidikan (d) Penyediaan Kos Penyelidikan (e) Ground Truthing (f) Perolehan Research Material (g) Data Collection ",
+                  "p1": 80,
+                  "p2": 0,
+                  "ulasan": "(a) Perolehan Kolaborator (10%)\n(b) Penentuan Tatacara Perolehan (10%)\n(c) Penyediaan Kertas Penyelidikan (10%)\n(d) Penyediaan Kos Penyelidikan (10%)\n(e) Ground Truthing (20%)\n(f) Perolehan Research Material (20%)"
+            },
+            {
+                  "id": 131,
+                  "teras": 5,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "4. Memperkasa kerjasama dan hubungan strategik dengan pihak berkepentingan dalam skop penyelidikan.",
+                  "inisiatif": "3.Penyelidikan, Pembangunan dan Penilaian Teknologi Akuakultur Pelian Genetik Ditambahbaik di Sabah: Dari Pembiakan Terkawal hingga Sistem Ternakan Lestari",
+                  "sasaran": "100% unjuran waktu kajian mengikuti unjuran pada carta perbatuan projek penyelidikan.    (a) Perolehan Kolaborator  (b) Penentuan Tatacara Perolehan (c) Penyediaan Kertas Penyelidikan (d) Penyediaan Kos Penyelidikan (e) Ground Truthing (f) Perolehan Research Material (g) Data Collection ",
+                  "p1": 80,
+                  "p2": 0,
+                  "ulasan": "(a) Perolehan Kolaborator (10%)\n(b) Penentuan Tatacara Perolehan (10%)\n(c) Penyediaan Kertas Penyelidikan (10%)\n(d) Penyediaan Kos Penyelidikan (10%)\n(e) Ground Truthing (20%)\n(f) Perolehan Research Material (20%)"
+            },
+            {
+                  "id": 132,
+                  "teras": 5,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "4. Memperkasa kerjasama dan hubungan strategik dengan pihak berkepentingan dalam skop penyelidikan.",
+                  "inisiatif": "4.Kajian Perintis Teknologi Akuakultur Ikan Salarong di Sabah: Integrasi Biologi, Pemakanan, dan Sistem Ternakan",
+                  "sasaran": "100% unjuran waktu kajian mengikuti unjuran pada carta perbatuan projek penyelidikan.    (a) Perolehan Kolaborator  (b) Penentuan Tatacara Perolehan (c) Penyediaan Kertas Penyelidikan (d) Penyediaan Kos Penyelidikan (e) Ground Truthing (f) Perolehan Research Material (g) Data Collection ",
+                  "p1": 80,
+                  "p2": 0,
+                  "ulasan": "(a) Perolehan Kolaborator (10%)\n(b) Penentuan Tatacara Perolehan (10%)\n(c) Penyediaan Kertas Penyelidikan (10%)\n(d) Penyediaan Kos Penyelidikan (10%)\n(e) Ground Truthing (20%)\n(f) Perolehan Research Material (20%)"
+            },
+            {
+                  "id": 133,
+                  "teras": 5,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "4. Memperkasa kerjasama dan hubungan strategik dengan pihak berkepentingan dalam skop penyelidikan.",
+                  "inisiatif": " 5.Stock Enhancement & Analisis Keberkesanan  dalam Pemulihan Stok Ketam Bakau Sabah",
+                  "sasaran": "1. Pembinaan nurseri ketam bakau di Tasik Sitompok (70%) 2. Kajiselidik 1 daerah (30%)",
+                  "p1": 70,
+                  "p2": 0,
+                  "ulasan": "• Pembinaan nurseri ketam bakau di Tasik Sitompok (70%)"
+            },
+            {
+                  "id": 134,
+                  "teras": 5,
+                  "bahagian": "Bahagian Penyelidikan Perikanan",
+                  "strategi": "4. Memperkasa kerjasama dan hubungan strategik dengan pihak berkepentingan dalam skop penyelidikan.",
+                  "inisiatif": "6. Kajian Pentaksiran Stok Udang Kara (Panulirus spp.) di Perairan Sabah: Asas Saintifik untuk Pengurusan Lestari",
+                  "sasaran": "Kajiselidik di 7 daerah (100%) 1. Tawau 2. Kudat 3. Sipitang 4. Kuala Penyu 5. Lahad Datu 6. Semporna 7. Kota Kinabalu",
+                  "p1": 28.6,
+                  "p2": 0,
+                  "ulasan": "• 2 daerah:\n1. Kota Kinabalu\n2. Semporna"
+            },
+            {
+                  "id": 135,
+                  "teras": 5,
+                  "bahagian": "Bahagian Pengurusan Sumber dan Konservasi",
+                  "strategi": "5. Meningkatkan kesedaran mengenai pengurusan dan pembangunan sektor perikanan yang lestari",
+                  "inisiatif": "Memberi 10 taklimat kesedaran pemuliharaan sungai di sekolah, komuniti kampung, Persatuan Tagal",
+                  "sasaran": "10 taklimat kesedaran  ",
+                  "p1": 50,
+                  "p2": 0,
+                  "ulasan": "• 5 taklimat\n\nTaklimat kepada komuniti kampung yang berminat dengan konsep Sistem Tagal Jabatan Perikanan Sabah dan kepada murid-murid di sekolah mengenai kepentingan penjagaan/pemuliharaan sungai dan ekosistem melalui pendekatan Sistem Tagal"
+            }
+      ];
 
     let kpiData = [...initialKPIData];
     let terasChartInstance = null;
@@ -643,44 +2008,70 @@
       window.closeModal();
     };
 
+    function updateSyncStatusBadge(text, isLive = true) {
+      const badge = document.getElementById('live-badge');
+      if (!badge) return;
+      if (isLive) {
+        badge.className = "bg-emerald-400/20 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-400/30 flex items-center gap-2 shadow-sm backdrop-blur-md";
+        badge.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span> ${text}
+        `;
+      } else {
+        badge.className = "bg-amber-400/20 text-amber-200 text-xs font-semibold px-3 py-1 rounded-full border border-amber-400/30 flex items-center gap-2 shadow-sm backdrop-blur-md";
+        badge.innerHTML = `<i class="fa-solid fa-database text-amber-300"></i> ${text}`;
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       try {
-        if(window.initializeApp && firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("GANTI_DENGAN")) {
-          const app = window.initializeApp(firebaseConfig);
-          const db = window.getDatabase(app);
-          dbRef = window.ref(db, 'dofs_kpi_2026');
+        if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("GANTI_DENGAN")) {
+          const app = initializeApp(firebaseConfig);
+          const db = getDatabase(app);
+          dbRef = ref(db, 'dofs_kpi_2026');
 
-          window.onValue(dbRef, (snapshot) => {
+          onValue(dbRef, (snapshot) => {
             const val = snapshot.val();
             if (val) {
-              // PENUKARAN AUTOMATIK TERUS KEPADA ARRAY TERJAMIN TALLY
               const rawData = Array.isArray(val) ? val : Object.values(val);
-              kpiData = rawData.filter(item => item !== null && typeof item === 'object');
-              localStorage.setItem('dofs_kpi_2026', JSON.stringify(kpiData));
-            } else {
-              const stored = localStorage.getItem('dofs_kpi_2026');
-              if (stored) {
-                try { kpiData = JSON.parse(stored); } catch(e){}
-              } else {
-                window.set(dbRef, initialKPIData);
-                kpiData = [...initialKPIData];
+              const cleaned = rawData.filter(item => item !== null && typeof item === 'object');
+              if (cleaned.length > 0) {
+                kpiData = cleaned;
+                localStorage.setItem('dofs_kpi_2026', JSON.stringify(kpiData));
+                updateSyncStatusBadge('Real-time Live Sync (Firebase)', true);
               }
+            } else {
+              // Seed Firebase with initialKPIData (126 records from backup) so all devices start identical
+              kpiData = [...initialKPIData];
+              localStorage.setItem('dofs_kpi_2026', JSON.stringify(kpiData));
+              set(dbRef, kpiData).catch(err => console.warn("Firebase seed warning:", err));
+              updateSyncStatusBadge('Real-time Live Sync (Seeded)', true);
             }
+            renderDashboard();
+          }, (err) => {
+            console.warn("Firebase read fallback:", err);
+            const stored = localStorage.getItem('dofs_kpi_2026');
+            if (stored) {
+              try { kpiData = JSON.parse(stored); } catch (e) {}
+            }
+            updateSyncStatusBadge('Mod Tempatan / Cache', false);
             renderDashboard();
           });
         } else {
           const stored = localStorage.getItem('dofs_kpi_2026');
-          if(stored) {
-            try { kpiData = JSON.parse(stored); } catch(e){}
+          if (stored) {
+            try { kpiData = JSON.parse(stored); } catch (e) {}
           }
+          updateSyncStatusBadge('Mod Tempatan', false);
           renderDashboard();
         }
-      } catch(e) {
+      } catch (e) {
         console.error("Firebase Error:", e);
         const stored = localStorage.getItem('dofs_kpi_2026');
-        if(stored) {
-          try { kpiData = JSON.parse(stored); } catch(err){}
+        if (stored) {
+          try { kpiData = JSON.parse(stored); } catch (err) {}
         }
+        updateSyncStatusBadge('Mod Tempatan (Fallback)', false);
         renderDashboard();
       }
 
@@ -691,10 +2082,12 @@
     // FUNGSI KEMASKINI PENUH KE FIREBASE & LOCALSTORAGE
     function saveToCloud(data) {
       localStorage.setItem('dofs_kpi_2026', JSON.stringify(data));
+      renderDashboard();
       if (dbRef) {
-        window.set(dbRef, data);
-      } else {
-        renderDashboard();
+        set(dbRef, data).catch(err => {
+          console.error("Gagal simpan ke Firebase:", err);
+          alert("Amaran: Perubahan disimpan pada peranti ini, tetapi gagal dihantar ke Firebase. Periksa peraturan (rules) Realtime Database.");
+        });
       }
     }
 
