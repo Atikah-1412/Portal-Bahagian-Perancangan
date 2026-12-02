@@ -32,6 +32,22 @@
     "status": "SELESAI"
   },
   {
+    "id": "sch-4",
+    "hari": "09-10",
+    "bulan": "FEB 2026",
+    "tarikhPenuh": "09-10 Feb 2026",
+    "tarikhSasaran": "2026-02-09",
+    "suku": "S1",
+    "keutamaan": "SEDERHANA",
+    "kemajuan": 100,
+    "pegawai": "Bahagian Perancangan",
+    "tajuk": "Bengkel Penulisan Kertas Kabinet",
+    "lokasi": "Wisma Serbaguna MAFFI, Wisma Pertanian",
+    "kategori": "BENGKEL",
+    "catatan": "Pendedahan tentang cara penyediaan serta garis panduan dalam penulisan kertas kabinet.",
+    "status": "SELESAI"
+  },
+  {
     "id": "sch-3",
     "hari": "24",
     "bulan": "FEB 2026",
@@ -45,22 +61,6 @@
     "lokasi": "Bilik Mesyuarat Utama, Ibu Pejabat Perikanan",
     "kategori": "SESI PEMERIKSAAN BAJET PERSEKUTUAN",
     "catatan": "Sesi pemeriksaan Permohonan RP2 Tahun 2027 bersama pemegang projek.",
-    "status": "SELESAI"
-  },
-  {
-    "id": "sch-4",
-    "hari": "09-10",
-    "bulan": "FEB 2026",
-    "tarikhPenuh": "09-10 Feb 2026",
-    "tarikhSasaran": "2026-02-09",
-    "suku": "S1",
-    "keutamaan": "SEDERHANA",
-    "kemajuan": 100,
-    "pegawai": "Bahagian Perancangan",
-    "tajuk": "Bengkel Penulisan Kertas Kabinet",
-    "lokasi": "Wisma Serbaguna MAFFI, Wisma Pertanian",
-    "kategori": "BENGKEL",
-    "catatan": "Pendedahan tentang cara penyediaan  serta garis panduan dalam penulisan kertas kabinet.",
     "status": "SELESAI"
   },
   {
@@ -82,7 +82,7 @@
   {
     "id": "sch-1796178958822",
     "hari": "13",
-    "bulan": "APRIL 2026",
+    "bulan": "APR 2026",
     "tarikhPenuh": "13 April 2026",
     "tarikhSasaran": "2026-04-13",
     "suku": "S2",
@@ -98,7 +98,7 @@
   {
     "id": "sch-1796179132534",
     "hari": "22",
-    "bulan": "APRIL 2026",
+    "bulan": "APR 2026",
     "tarikhPenuh": "22 April 2026",
     "tarikhSasaran": "2026-04-22",
     "suku": "S2",
@@ -114,7 +114,7 @@
   {
     "id": "sch-1796179331978",
     "hari": "22",
-    "bulan": "APRIL 2026",
+    "bulan": "APR 2026",
     "tarikhPenuh": "22 April 2026",
     "tarikhSasaran": "2026-04-22",
     "suku": "S2",
@@ -130,7 +130,7 @@
   {
     "id": "sch-1796179465655",
     "hari": "30",
-    "bulan": "APRIL 2026",
+    "bulan": "APR 2026",
     "tarikhPenuh": "30 April 2026",
     "tarikhSasaran": "2026-04-30",
     "suku": "S2",
