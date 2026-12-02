@@ -842,12 +842,73 @@
       }
     ];
 
-    let jadualData = loadSchedule();
-    let currentFilter = 'SEMUA';
-    let currentQuarter = 'SEMUA_SUKU';
-    let onlyHighPriority = false;
-    let onlyAlerts = false;
-    let viewMode = 'LIST';
+    const MONTH_MAP = {
+      jan: 1, januari: 1,
+      feb: 2, februari: 2,
+      mac: 3, mar: 3, march: 3,
+      apr: 4, april: 4,
+      mei: 5, may: 5,
+      jun: 6, june: 6,
+      jul: 7, julai: 7, july: 7,
+      ogo: 8, ogoa: 8, ogos: 8, aug: 8, august: 8,
+      sep: 9, sept: 9, september: 9,
+      okt: 10, oktober: 10, oct: 10, october: 10,
+      nov: 11, november: 11,
+      dis: 12, disember: 12, dec: 12, december: 12
+    };
+
+    function parseProgramDateValue(item) {
+      const combined = `${item.tarikhPenuh || ""} ${item.hari || ""} ${item.bulan || ""}`.toLowerCase().trim();
+      const yearMatch = combined.match(/\b(20\d{2})\b/);
+      const year = yearMatch ? parseInt(yearMatch[1], 10) : 2026;
+
+      let month = 0;
+      const tokens = combined.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+      for (const tok of tokens) {
+        if (MONTH_MAP[tok] !== undefined) {
+          month = MONTH_MAP[tok];
+          break;
+        }
+      }
+
+      let day = 0;
+      const dayMatch = (item.tarikhPenuh || "").match(/\b([1-9]|[12]\d|3[01])\b/) ||
+                       (item.hari || "").match(/\b([1-9]|[12]\d|3[01])\b/);
+      if (dayMatch) {
+        day = parseInt(dayMatch[1], 10);
+      } else if ((item.hari || "").toLowerCase().includes("awal")) {
+        day = 1;
+      } else if ((item.hari || "").toLowerCase().includes("pertengahan")) {
+        day = 15;
+      } else if ((item.hari || "").toLowerCase().includes("akhir") || (item.hari || "").toLowerCase().includes("dis")) {
+        day = 28;
+      }
+
+      if (month > 0 && day > 0) {
+        const constructed = new Date(year, month - 1, day);
+        if (!isNaN(constructed.getTime())) return constructed.getTime();
+      }
+
+      if (month > 0) {
+        const monthStart = new Date(year, month - 1, 15);
+        if (!isNaN(monthStart.getTime())) return monthStart.getTime();
+      }
+
+      if (item.tarikhSasaran) {
+        const d = new Date(item.tarikhSasaran + "T00:00:00");
+        if (!isNaN(d.getTime())) return d.getTime();
+      }
+
+      return Number.MAX_SAFE_INTEGER;
+    }
+
+    function inferQuarter(bulan = "", penuh = "") {
+      const txt = `${bulan} ${penuh}`.toLowerCase();
+      if (txt.includes("jan") || txt.includes("feb") || txt.includes("mac") || txt.includes("mar")) return "S1";
+      if (txt.includes("apr") || txt.includes("mei") || txt.includes("may") || txt.includes("jun")) return "S2";
+      if (txt.includes("jul") || txt.includes("ogo") || txt.includes("aug") || txt.includes("sep")) return "S3";
+      return "S4";
+    }
 
     function loadSchedule() {
       try {
@@ -883,13 +944,12 @@
       return JSON.parse(JSON.stringify(DEFAULT_JADUAL)).sort((a, b) => parseProgramDateValue(a) - parseProgramDateValue(b));
     }
 
-    function inferQuarter(bulan = "", penuh = "") {
-      const txt = `${bulan} ${penuh}`.toLowerCase();
-      if (txt.includes("jan") || txt.includes("feb") || txt.includes("mac") || txt.includes("mar")) return "S1";
-      if (txt.includes("apr") || txt.includes("mei") || txt.includes("may") || txt.includes("jun")) return "S2";
-      if (txt.includes("jul") || txt.includes("ogo") || txt.includes("aug") || txt.includes("sep")) return "S3";
-      return "S4";
-    }
+    let jadualData = loadSchedule();
+    let currentFilter = 'SEMUA';
+    let currentQuarter = 'SEMUA_SUKU';
+    let onlyHighPriority = false;
+    let onlyAlerts = false;
+    let viewMode = 'LIST';
 
     function getDateAlertInfo(item) {
       if (item.status === "SELESAI" || !item.tarikhSasaran) return null;
@@ -1071,66 +1131,6 @@
       const info = getDateAlertInfo(item);
       if (!info) return "";
       return `<span class="alert-badge ${info.badgeClass}"><i class="fa-solid fa-bell"></i> ${escapeHtml(info.label)}</span>`;
-    }
-
-    const MONTH_MAP = {
-      jan: 1, januari: 1,
-      feb: 2, februari: 2,
-      mac: 3, mar: 3, march: 3,
-      apr: 4, april: 4,
-      mei: 5, may: 5,
-      jun: 6, june: 6,
-      jul: 7, julai: 7, july: 7,
-      ogo: 8, ogoa: 8, ogos: 8, aug: 8, august: 8,
-      sep: 9, sept: 9, september: 9,
-      okt: 10, oktober: 10, oct: 10, october: 10,
-      nov: 11, november: 11,
-      dis: 12, disember: 12, dec: 12, december: 12
-    };
-
-    function parseProgramDateValue(item) {
-      const combined = `${item.tarikhPenuh || ""} ${item.hari || ""} ${item.bulan || ""}`.toLowerCase().trim();
-      const yearMatch = combined.match(/\b(20\d{2})\b/);
-      const year = yearMatch ? parseInt(yearMatch[1], 10) : 2026;
-
-      let month = 0;
-      const tokens = combined.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
-      for (const tok of tokens) {
-        if (MONTH_MAP[tok] !== undefined) {
-          month = MONTH_MAP[tok];
-          break;
-        }
-      }
-
-      let day = 0;
-      const dayMatch = (item.tarikhPenuh || "").match(/\b([1-9]|[12]\d|3[01])\b/) ||
-                       (item.hari || "").match(/\b([1-9]|[12]\d|3[01])\b/);
-      if (dayMatch) {
-        day = parseInt(dayMatch[1], 10);
-      } else if ((item.hari || "").toLowerCase().includes("awal")) {
-        day = 1;
-      } else if ((item.hari || "").toLowerCase().includes("pertengahan")) {
-        day = 15;
-      } else if ((item.hari || "").toLowerCase().includes("akhir") || (item.hari || "").toLowerCase().includes("dis")) {
-        day = 28;
-      }
-
-      if (month > 0 && day > 0) {
-        const constructed = new Date(year, month - 1, day);
-        if (!isNaN(constructed.getTime())) return constructed.getTime();
-      }
-
-      if (month > 0) {
-        const monthStart = new Date(year, month - 1, 15);
-        if (!isNaN(monthStart.getTime())) return monthStart.getTime();
-      }
-
-      if (item.tarikhSasaran) {
-        const d = new Date(item.tarikhSasaran + "T00:00:00");
-        if (!isNaN(d.getTime())) return d.getTime();
-      }
-
-      return Number.MAX_SAFE_INTEGER;
     }
 
     function getFilteredSortedItems(ignoreStatusFilter = false) {
