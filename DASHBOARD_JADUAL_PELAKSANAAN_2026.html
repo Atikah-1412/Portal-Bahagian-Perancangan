@@ -435,6 +435,46 @@
       .search-input { width: 100%; min-width: 0; }
       .form-grid { grid-template-columns: 1fr; }
     }
+
+    .cat-accent-bar {
+      width: 5px; align-self: stretch; border-radius: 999px; flex-shrink: 0;
+      background: var(--cat-color, var(--accent-sky));
+    }
+    .category-chip {
+      background: var(--cat-bg, rgba(14, 165, 233, 0.12));
+      border: 1px solid var(--cat-border, rgba(14, 165, 233, 0.32));
+      color: var(--cat-text, #0369a1);
+    }
+    body.theme-night .category-chip {
+      background: var(--cat-night-bg, rgba(14, 165, 233, 0.16));
+      border-color: var(--cat-night-border, rgba(56, 189, 248, 0.38));
+      color: var(--cat-night-text, #7dd3fc);
+    }
+    .breakdown-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--cat-bg, var(--surface-soft));
+      border-color: var(--cat-border, var(--panel-border));
+      color: var(--cat-text, var(--text-main));
+    }
+    body.theme-night .breakdown-pill {
+      background: var(--cat-night-bg, var(--surface-soft));
+      border-color: var(--cat-night-border, var(--panel-border));
+      color: var(--cat-night-text, var(--text-main));
+    }
+    .breakdown-pill.selected {
+      box-shadow: 0 0 0 2px var(--cat-color, var(--accent-sky));
+      font-weight: 800;
+    }
+    .cat-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      background: var(--cat-color, var(--accent-sky));
+    }
+    .schedule-card {
+      border-left: 4px solid var(--cat-color, var(--accent-indigo));
+    }
+    .kanban-card {
+      border-left: 4px solid var(--cat-color, var(--accent-indigo));
+    }
   </style>
   <script>
     window.isEditMode = false;
@@ -1120,7 +1160,7 @@
         ...categories.map(cat => {
           const count = jadualData.filter(i => (i.kategori || '').trim() === cat).length;
           const active = selectedCat === cat ? 'selected' : '';
-          return `<button class="breakdown-pill ${active}" onclick="selectCategoryPill('${escapeJs(cat)}')">${escapeHtml(cat)} (${count})</button>`;
+          return `<button class="breakdown-pill ${active}" style="${getCategoryStyleVars(cat)}" onclick="selectCategoryPill('${escapeJs(cat)}')"><span class="cat-dot"></span>${escapeHtml(cat)} (${count})</button>`;
         })
       ].join('');
     }
@@ -1149,6 +1189,31 @@
       document.getElementById('statRateSub').innerText = `${done} daripada ${total} aktiviti selesai`;
       document.getElementById('progressText').innerText = `${avgProgress}% Purata Kemajuan (${done} / ${total} Selesai)`;
       document.getElementById('progressBar').style.width = `${avgProgress}%`;
+    }
+
+    const CATEGORY_PALETTE = [
+      { color: "#4f46e5", bg: "rgba(79, 70, 229, 0.12)", border: "rgba(79, 70, 229, 0.32)", text: "#3730a3", nBg: "rgba(99, 102, 241, 0.18)", nBorder: "rgba(129, 140, 248, 0.42)", nText: "#a5b4fc" },
+      { color: "#0284c7", bg: "rgba(2, 132, 199, 0.12)", border: "rgba(2, 132, 199, 0.32)", text: "#0369a1", nBg: "rgba(14, 165, 233, 0.18)", nBorder: "rgba(56, 189, 248, 0.42)", nText: "#7dd3fc" },
+      { color: "#059669", bg: "rgba(5, 150, 105, 0.12)", border: "rgba(5, 150, 105, 0.32)", text: "#047857", nBg: "rgba(16, 185, 129, 0.18)", nBorder: "rgba(52, 211, 153, 0.42)", nText: "#6ee7b7" },
+      { color: "#d97706", bg: "rgba(217, 119, 6, 0.13)", border: "rgba(217, 119, 6, 0.34)", text: "#b45309", nBg: "rgba(245, 158, 11, 0.18)", nBorder: "rgba(251, 191, 36, 0.42)", nText: "#fcd34d" },
+      { color: "#db2777", bg: "rgba(219, 39, 119, 0.12)", border: "rgba(219, 39, 119, 0.32)", text: "#be185d", nBg: "rgba(236, 72, 153, 0.18)", nBorder: "rgba(244, 114, 182, 0.42)", nText: "#f9a8d4" },
+      { color: "#7c3aed", bg: "rgba(124, 58, 237, 0.12)", border: "rgba(124, 58, 237, 0.32)", text: "#6d28d9", nBg: "rgba(139, 92, 246, 0.18)", nBorder: "rgba(167, 139, 250, 0.42)", nText: "#c4b5fd" },
+      { color: "#0d9488", bg: "rgba(13, 148, 136, 0.12)", border: "rgba(13, 148, 136, 0.32)", text: "#0f766e", nBg: "rgba(20, 184, 166, 0.18)", nBorder: "rgba(45, 212, 191, 0.42)", nText: "#5eead4" },
+      { color: "#ea580c", bg: "rgba(234, 88, 12, 0.12)", border: "rgba(234, 88, 12, 0.32)", text: "#c2410c", nBg: "rgba(249, 115, 22, 0.18)", nBorder: "rgba(251, 146, 60, 0.42)", nText: "#fdba74" }
+    ];
+
+    function getCategoryTheme(catName) {
+      const normalized = String(catName || "UMUM").trim().toUpperCase();
+      let hash = 0;
+      for (let i = 0; i < normalized.length; i++) {
+        hash = (hash * 31 + normalized.charCodeAt(i)) >>> 0;
+      }
+      return CATEGORY_PALETTE[hash % CATEGORY_PALETTE.length];
+    }
+
+    function getCategoryStyleVars(catName) {
+      const t = getCategoryTheme(catName);
+      return `--cat-color:${t.color};--cat-bg:${t.bg};--cat-border:${t.border};--cat-text:${t.text};--cat-night-bg:${t.nBg};--cat-night-border:${t.nBorder};--cat-night-text:${t.nText};`;
     }
 
     function getPriorityRank(prio) {
@@ -1262,8 +1327,9 @@
         const alertInfo = getDateAlertInfo(item);
         const overdueClass = alertInfo && alertInfo.type === "OVERDUE" ? "overdue-card" : "";
 
+        const catVars = getCategoryStyleVars(item.kategori);
         return `
-          <div class="schedule-card ${overdueClass}">
+          <div class="schedule-card ${overdueClass}" style="${catVars}">
             <div class="schedule-left">
               <div class="date-box">
                 <div class="date-day">${escapeHtml(item.hari)}</div>
@@ -1291,7 +1357,7 @@
               </div>
             </div>
             <div class="schedule-right">
-              <span class="category-chip">${escapeHtml(item.kategori)}</span>
+              <span class="category-chip" style="${catVars}">${escapeHtml(item.kategori)}</span>
               <button class="status-chip ${statusClass}" onclick="toggleStatus('${escapeJs(item.id)}')" title="Klik untuk tukar status (Perlu kata laluan Edit)">
                 ${statusLabel}
               </button>
@@ -1314,8 +1380,9 @@
     function renderKanbanCard(item) {
       const pct = item.kemajuan ?? (item.status === 'SELESAI' ? 100 : 0);
       const hiddenClass = window.isEditMode ? '' : 'edit-hidden';
+      const catVars = getCategoryStyleVars(item.kategori);
       return `
-        <div class="kanban-card" draggable="true" ondragstart="onKanbanDragStart(event, '${escapeJs(item.id)}')" ondragend="onKanbanDragEnd(event)">
+        <div class="kanban-card" style="${catVars}" draggable="true" ondragstart="onKanbanDragStart(event, '${escapeJs(item.id)}')" ondragend="onKanbanDragEnd(event)">
           <div class="title-row">
             <div class="schedule-title" style="font-size:0.86rem;">${escapeHtml(item.tajuk)}</div>
             ${getPriorityBadge(item.keutamaan)}
@@ -1332,7 +1399,7 @@
             <span><i class="fa-solid fa-location-dot"></i> ${escapeHtml(item.lokasi)}</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="category-chip">${escapeHtml(item.kategori)}</span>
+            <span class="category-chip" style="${catVars}">${escapeHtml(item.kategori)}</span>
             <div class="admin-only ${hiddenClass}" style="display:flex;gap:5px;">
               <button class="icon-btn" onclick="openEditModal('${escapeJs(item.id)}')" title="Sunting"><i class="fa-solid fa-pen"></i></button>
               <button class="icon-btn del" onclick="deleteActivity('${escapeJs(item.id)}')" title="Buang"><i class="fa-solid fa-trash"></i></button>
