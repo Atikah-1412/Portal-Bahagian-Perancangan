@@ -786,6 +786,8 @@
   <script>
     const STORAGE_KEY = "dofs_jadual_pelaksanaan_2026_v3";
     const THEME_KEY = "dofs_jadual_theme_v1";
+    const CENTRAL_JSON_URL = "jadual_pelaksanaan_2026.json";
+    const CENTRAL_SYNC_META_KEY = "dofs_jadual_central_sync_v1";
 
     const SPIRIT_QUOTES = [
       "Perancangan yang jelas dan tersusun menjadikan setiap sasaran lebih mudah dicapai.",
@@ -953,42 +955,16 @@
       return "S4";
     }
 
-    function loadSchedule() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("dofs_jadual_pelaksanaan_2026_v2");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            return parsed.map((item, idx) => {
-              const status = item.status === "SELESAI" ? "SELESAI" : "AKAN_DATANG";
-              const kemajuan = typeof item.kemajuan === "number"
-                ? Math.max(0, Math.min(100, item.kemajuan))
-                : (status === "SELESAI" ? 100 : 25);
-              return {
-                id: item.id || ("act-" + (idx + 1)),
-                hari: item.hari || "",
-                bulan: item.bulan || "",
-                tarikhPenuh: item.tarikhPenuh || "",
-                tarikhSasaran: item.tarikhSasaran || "",
-                suku: item.suku || inferQuarter(item.bulan, item.tarikhPenuh),
-                keutamaan: item.keutamaan || "SEDERHANA",
-                kemajuan,
-                pegawai: item.pegawai || "Bahagian Perancangan",
-                tajuk: item.tajuk || "",
-                lokasi: item.lokasi || "",
-                kategori: item.kategori || "UMUM",
-                catatan: item.catatan || "",
-                status
-              };
-            });
-          }
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_JADUAL)).sort((a, b) => parseProgramDateValue(a) - parseProgramDateValue(b));
+    function normalizeProgressValue(val, status) {
+      if (typeof val === "number" && !isNaN(val)) {
+        return Math.max(0, Math.min(100, Math.round(val)));
+      }
+      if (typeof val === "string") {
+        const cleaned = parseFloat(val.replace("%", "").trim());
+        if (!isNaN(cleaned)) return Math.max(0, Math.min(100, Math.round(cleaned)));
+      }
+      return status === "SELESAI" ? 100 : 25;
     }
-
-    const CENTRAL_JSON_URL = "jadual_pelaksanaan_2026.json";
-    const CENTRAL_SYNC_META_KEY = "dofs_jadual_central_sync_v1";
 
     function extractScheduleArrayFromParsed(parsed) {
       if (Array.isArray(parsed)) return parsed;
@@ -1022,6 +998,20 @@
       });
     }
 
+    function loadSchedule() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("dofs_jadual_pelaksanaan_2026_v2");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const arr = extractScheduleArrayFromParsed(parsed);
+          if (Array.isArray(arr)) {
+            return mapRawScheduleArray(arr);
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_JADUAL)).sort((a, b) => parseProgramDateValue(a) - parseProgramDateValue(b));
+    }
+
     let jadualData = loadSchedule();
     let currentFilter = 'SEMUA';
     let currentQuarter = 'SEMUA_SUKU';
@@ -1047,6 +1037,10 @@
 
     function saveScheduleToStorage() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(jadualData));
+      localStorage.setItem(CENTRAL_SYNC_META_KEY, JSON.stringify({
+        mode: "local_edit",
+        updatedAt: new Date().toISOString()
+      }));
     }
 
     function showToast(msg) {
@@ -1627,17 +1621,6 @@
       document.getElementById('importJsonInput').click();
     }
 
-    function normalizeProgressValue(val, status) {
-      if (typeof val === "number" && !isNaN(val)) {
-        return Math.max(0, Math.min(100, Math.round(val)));
-      }
-      if (typeof val === "string") {
-        const cleaned = parseFloat(val.replace("%", "").trim());
-        if (!isNaN(cleaned)) return Math.max(0, Math.min(100, Math.round(cleaned)));
-      }
-      return status === "SELESAI" ? 100 : 25;
-    }
-
     function importScheduleJson(event) {
       if (!window.requireEditAccess("Import JSON")) {
         event.target.value = "";
@@ -1697,8 +1680,25 @@
           if (showFeedback) showToast("Format JSON berpusat di server tidak sah.");
           return;
         }
-        jadualData = mapRawScheduleArray(arr);
-        saveScheduleToStorage();
+        const serverItems = mapRawScheduleArray(arr);
+
+        // Semak jika ada perubahan tempatan (tambah/sunting/padam) yang lebih baharu daripada sync server
+        let syncMeta = null;
+        try {
+          syncMeta = JSON.parse(localStorage.getItem(CENTRAL_SYNC_META_KEY) || "null");
+        } catch (e) {}
+
+        const hasLocalEdit = syncMeta && syncMeta.mode === "local_edit" && syncMeta.updatedAt;
+        const lastSyncedAt = syncMeta && syncMeta.syncedAt ? Date.parse(syncMeta.syncedAt) : 0;
+        const localEditedAt = hasLocalEdit ? Date.parse(syncMeta.updatedAt) : 0;
+
+        if (!showFeedback && hasLocalEdit && localEditedAt >= lastSyncedAt) {
+          // Kekalkan perubahan tempatan supaya aktiviti baru tidak tertindih oleh JSON lama di GitHub/server
+          return;
+        }
+
+        jadualData = serverItems;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(jadualData));
         localStorage.setItem(CENTRAL_SYNC_META_KEY, JSON.stringify({
           mode: "central_json",
           syncedAt: new Date().toISOString()
