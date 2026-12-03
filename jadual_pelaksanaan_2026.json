@@ -433,7 +433,6 @@
   },
   {
     "id": "act-1796340553004",
-    "tajuk": "Gotong-royong Mega AKKP & EKSA Jabatan Perikanan Sabah Tahun 2026",
     "hari": "14",
     "bulan": "DIS 2026",
     "tarikhPenuh": "14 Disember 2026",
@@ -441,10 +440,27 @@
     "suku": "S4",
     "keutamaan": "SEDERHANA",
     "kemajuan": 0,
-    "lokasi": "Bahagian/Pejabat masing-masing",
     "pegawai": "UKPO, Bahagian Khidmat Pengurusan",
+    "tajuk": "Gotong-royong Mega AKKP & EKSA Jabatan Perikanan Sabah Tahun 2026",
+    "lokasi": "Bahagian/Pejabat masing-masing",
     "kategori": "AKTIVITI LAIN",
     "catatan": "Membersihkan Bahagian/Pejabat masing-masing, melaksanakan aktiviti 5S (Sisih, Susun, Sapu, Seragam, dan Sentiasa Amal).",
+    "status": "AKAN_DATANG"
+  },
+  {
+    "id": "act-1796341267980",
+    "hari": "13-16",
+    "bulan": "DIS 2026",
+    "tarikhPenuh": "13-16 Disember 2026",
+    "tarikhSasaran": "2026-12-13",
+    "suku": "S4",
+    "keutamaan": "SEDERHANA",
+    "kemajuan": 0,
+    "pegawai": "Bahagian Perancangan",
+    "tajuk": "Pemantauan program dan projek bimbingan Jabatan Perikanan Sabah di daerah Tawau, Kunak dan Lahad Datu",
+    "lokasi": "Tawau, Lahad Datu dan Kunak",
+    "kategori": "PEMANTAUAN",
+    "catatan": "Akan dikemaskini kemudian.",
     "status": "AKAN_DATANG"
   }
 ]
