@@ -422,27 +422,61 @@
       showToast(`Catatan pasang surut dikemas kini: ${currentTideText}`);
     }
 
-    const ARKIB_ITEMS = [
+    const ARKIB_JSON_URL = "arkib.json";
+    const ARKIB_FALLBACK = [
       { tajuk: "Laporan Tahunan 2024 (Digital)", tarikh: "2026", jenis: "LAPORAN", url: "https://anyflip.com/vbagt/syuh/" },
-      { tajuk: "Pembentangan Pelan Hala Tuju Strategik DOFS 2026", tarikh: "2026", jenis: "PEMBENTANGAN", url: "https://anyflip.com/vbagt/wras/" }
+      { tajuk: "Pembentangan Pelan Hala Tuju Strategik DOFS 2026", tarikh: "2026", jenis: "PEMBENTANGAN", url: "https://anyflip.com/vbagt/wras/" },
+      { tajuk: "Pencapaian Pelan Strategik DOFS 2025-2026", tarikh: "2026", jenis: "PEMBENTANGAN", url: "https://online.anyflip.com/vbagt/ceio/mobile/index.html" }
     ];
 
-    function renderArkib() {
+    function renderArkibItems(items) {
       const grid = document.getElementById("arkibGrid");
-      grid.innerHTML = ARKIB_ITEMS.map(item => `
-        <a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" class="arkib-item">
-          <div class="arkib-icon"><i class="fa-solid fa-book-open"></i></div>
-          <div class="arkib-info">
-            <h4>${escapeHtml(item.tajuk)}</h4>
-            <div class="arkib-meta">
-              <span>${escapeHtml(item.jenis)} • ${escapeHtml(item.tarikh)}</span>
-              <span style="color:#38bdf8;font-weight:700;">Buka <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      if (!grid) return;
+      const list = Array.isArray(items) ? items : [];
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="color:#94a3b8;font-size:0.82rem;padding:8px;">Tiada rekod arkib dokumentasi ditemui.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(item => {
+        const rawUrl = String(item.url || "#").trim();
+        const safeUrl = /^https?:\/\//i.test(rawUrl) ? escapeAttr(rawUrl) : "#";
+        return `
+          <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="arkib-item">
+            <div class="arkib-icon"><i class="fa-solid fa-book-open"></i></div>
+            <div class="arkib-info">
+              <h4>${escapeHtml(item.tajuk || "Dokumen Arkib")}</h4>
+              <div class="arkib-meta">
+                <span>${escapeHtml((item.jenis || "DOKUMEN").toUpperCase())} • ${escapeHtml(item.tarikh || "2026")}</span>
+                <span style="color:#38bdf8;font-weight:700;">Buka <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </div>
             </div>
-          </div>
-        </a>
-      `).join("");
+          </a>
+        `;
+      }).join("");
     }
-    renderArkib();
+
+    async function loadArkibFromJson() {
+      renderArkibItems(ARKIB_FALLBACK);
+      if (window.location.protocol === "file:") return;
+      try {
+        const sep = ARKIB_JSON_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${ARKIB_JSON_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const text = (await res.text()).replace(/^\uFEFF/, "").trim();
+        if (!text) return;
+        const parsed = JSON.parse(text);
+        const arr = Array.isArray(parsed)
+          ? parsed
+          : (parsed && Array.isArray(parsed.arkib) ? parsed.arkib : null);
+        if (Array.isArray(arr)) {
+          renderArkibItems(arr);
+        }
+      } catch (err) {
+        console.warn("Gagal memuatkan arkib.json, guna senarai lalai:", err);
+      }
+    }
+
+    loadArkibFromJson();
 
     // =========================================================================
     // NAVIGASI KE DASHBOARD TERKINI (TERMASUK DASHBOARD_JADUAL_PELAKSANAAN_2026.html)
