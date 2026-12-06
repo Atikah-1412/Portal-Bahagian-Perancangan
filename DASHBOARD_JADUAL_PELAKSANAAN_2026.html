@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DASHBOARD JADUAL PELAKSANAAN BAHAGIAN PERANCANGAN 2026</title>
+  <title>DASHBOARD JADUAL PELAKSANAAN BAHAGIAN PERANCANGAN 2026 & 2027</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
@@ -12,7 +12,7 @@
     :root {
       --bg-base: #eef4ff;
       --bg-gradient: linear-gradient(145deg, #eef6ff 0%, #f5f3ff 48%, #ecfdf5 100%);
-      --panel-bg: rgba(255, 255, 255, 0.86);
+      --panel-bg: rgba(255, 255, 255, 0.88);
       --panel-border: rgba(99, 102, 241, 0.18);
       --text-main: #0f172a;
       --text-muted: #475569;
@@ -30,11 +30,11 @@
       --bg-gradient: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 45%),
                      radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.15), transparent 45%),
                      linear-gradient(160deg, #071124 0%, #0d1b36 100%);
-      --panel-bg: rgba(15, 23, 42, 0.78);
+      --panel-bg: rgba(15, 23, 42, 0.8);
       --panel-border: rgba(148, 163, 184, 0.22);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --surface-soft: rgba(30, 41, 59, 0.74);
+      --surface-soft: rgba(30, 41, 59, 0.76);
       --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
 
@@ -67,23 +67,23 @@
     }
 
     .page-wrapper {
-      position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; padding: 28px 22px 58px;
+      position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 26px 22px 58px;
     }
 
     .top-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 14px;
-      flex-wrap: wrap; margin-bottom: 20px;
+      flex-wrap: wrap; margin-bottom: 18px;
     }
     .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .brand-logo {
-      height: 52px; width: auto; object-fit: contain; padding: 6px 10px; border-radius: 14px;
+      height: 50px; width: auto; object-fit: contain; padding: 6px 10px; border-radius: 14px;
       background: rgba(255, 255, 255, 0.95);
       box-shadow: 0 8px 22px rgba(79, 70, 229, 0.15);
     }
     .badge-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(14, 165, 233, 0.12));
-      border: 1px solid rgba(79, 70, 229, 0.28);
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(13, 148, 136, 0.14));
+      border: 1px solid rgba(79, 70, 229, 0.3);
       border-radius: 999px; color: var(--accent-indigo); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.5px;
     }
     body.theme-night .badge-pill { color: #93c5fd; border-color: rgba(56, 189, 248, 0.35); }
@@ -96,8 +96,8 @@
     .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .btn-action {
       background: var(--panel-bg); border: 1px solid var(--panel-border);
-      color: var(--text-main); padding: 9px 14px; border-radius: 12px; cursor: pointer;
-      font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 7px;
+      color: var(--text-main); padding: 9px 13px; border-radius: 12px; cursor: pointer;
+      font-size: 0.77rem; font-weight: 700; display: inline-flex; align-items: center; gap: 7px;
       transition: all 0.22s ease; text-decoration: none; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
     .btn-action:hover { transform: translateY(-2px); border-color: var(--accent-indigo); }
@@ -105,7 +105,6 @@
       background: linear-gradient(135deg, #4f46e5, #0ea5e9); border-color: transparent; color: #fff;
       box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
     }
-    .btn-primary:hover { filter: brightness(1.06); color: #fff; }
     .btn-boost {
       background: linear-gradient(135deg, #f59e0b, #ec4899); border-color: transparent; color: #fff;
       box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
@@ -116,89 +115,187 @@
     }
     .btn-lock {
       background: linear-gradient(135deg, #1e293b, #334155); border-color: rgba(251, 191, 36, 0.45); color: #fde68a;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
     }
     .btn-lock.unlocked {
       background: linear-gradient(135deg, #059669, #0d9488); border-color: rgba(167, 243, 208, 0.5); color: #ffffff;
     }
-    .admin-only.edit-hidden {
-      display: none !important;
+    .admin-only.edit-hidden { display: none !important; }
+
+    /* Bar Pemilih Tahun Utama (Semua / 2026 / 2027) */
+    .year-switcher-bar {
+      background: var(--panel-bg); border: 1px solid var(--panel-border);
+      backdrop-filter: blur(18px); border-radius: 22px; padding: 14px 18px;
+      margin-bottom: 18px; box-shadow: var(--shadow-soft);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .year-tabs {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+      padding: 6px; border-radius: 18px; background: var(--surface-soft);
+      border: 1px solid var(--panel-border);
+    }
+    .year-tab-btn {
+      padding: 10px 18px; border-radius: 13px; border: 1px solid transparent;
+      background: transparent; color: var(--text-muted); font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.22s ease;
+    }
+    .year-tab-btn:hover { color: var(--text-main); background: rgba(99, 102, 241, 0.08); }
+    .year-tab-btn.active-all {
+      background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; border-color: transparent;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+    }
+    .year-tab-btn.active-2026 {
+      background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border-color: transparent;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.32);
+    }
+    .year-tab-btn.active-2027 {
+      background: linear-gradient(135deg, #0d9488, #059669); color: #fff; border-color: transparent;
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.34);
+    }
+    .year-tab-count {
+      padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 900;
+      background: rgba(15, 23, 42, 0.08); color: inherit;
+    }
+    .year-tab-btn.active-all .year-tab-count,
+    .year-tab-btn.active-2026 .year-tab-count,
+    .year-tab-btn.active-2027 .year-tab-count {
+      background: rgba(255, 255, 255, 0.22); color: #fff;
     }
 
+    .active-year-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 16px; margin-bottom: 16px;
+      border: 1px solid var(--panel-border); background: var(--surface-soft);
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .active-year-banner.mode-2026 {
+      border-color: rgba(37, 99, 235, 0.35);
+      background: rgba(37, 99, 235, 0.07);
+    }
+    .active-year-banner.mode-2027 {
+      border-color: rgba(13, 148, 136, 0.38);
+      background: rgba(13, 148, 136, 0.08);
+    }
+
+    .year-compare-pills { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 0.76rem; }
+    .year-summary-tag {
+      padding: 7px 12px; border-radius: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .tag-2026 {
+      background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(37, 99, 235, 0.32); color: #1d4ed8;
+    }
+    .tag-2027 {
+      background: rgba(13, 148, 136, 0.13); border: 1px solid rgba(13, 148, 136, 0.35); color: #0f766e;
+    }
+    body.theme-night .tag-2026 { background: rgba(59, 130, 246, 0.18); border-color: rgba(96, 165, 250, 0.42); color: #93c5fd; }
+    body.theme-night .tag-2027 { background: rgba(20, 184, 166, 0.18); border-color: rgba(45, 212, 191, 0.42); color: #5eead4; }
+
+    /* Lencana Tahun pada Kad / Baris */
+    .year-badge {
+      padding: 3px 10px; border-radius: 999px; font-size: 0.66rem; font-weight: 900;
+      letter-spacing: 0.4px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .year-badge-2026 {
+      background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(37, 99, 235, 0.38); color: #1d4ed8;
+    }
+    .year-badge-2027 {
+      background: rgba(13, 148, 136, 0.15); border: 1px solid rgba(13, 148, 136, 0.42); color: #0f766e;
+    }
+    body.theme-night .year-badge-2026 { background: rgba(59, 130, 246, 0.22); border-color: rgba(96, 165, 250, 0.45); color: #93c5fd; }
+    body.theme-night .year-badge-2027 { background: rgba(20, 184, 166, 0.22); border-color: rgba(45, 212, 191, 0.45); color: #5eead4; }
+
+    .schedule-card.year-2026 {
+      border-left: 5px solid #2563eb;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.045), var(--surface-soft) 28%);
+    }
+    .schedule-card.year-2027 {
+      border-left: 5px solid #0d9488;
+      background: linear-gradient(90deg, rgba(13, 148, 136, 0.06), var(--surface-soft) 28%);
+    }
+    .kanban-card.year-2026 { border-left: 4px solid #2563eb; }
+    .kanban-card.year-2027 { border-left: 4px solid #0d9488; }
+
+    .date-box.year-2026 {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(79, 70, 229, 0.14));
+      border-color: rgba(37, 99, 235, 0.32);
+    }
+    .date-box.year-2027 {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.16), rgba(16, 185, 129, 0.16));
+      border-color: rgba(13, 148, 136, 0.38);
+    }
+    .date-box.year-2027 .date-day { color: #0f766e; }
+    body.theme-night .date-box.year-2027 .date-day { color: #5eead4; }
+
     .spirit-banner {
-      background: linear-gradient(120deg, rgba(79, 70, 229, 0.12), rgba(14, 165, 233, 0.13), rgba(16, 185, 129, 0.12));
+      background: linear-gradient(120deg, rgba(79, 70, 229, 0.12), rgba(14, 165, 233, 0.13), rgba(13, 148, 136, 0.12));
       border: 1px solid rgba(79, 70, 229, 0.22);
-      border-radius: 22px; padding: 18px 22px; margin-bottom: 22px;
+      border-radius: 22px; padding: 16px 20px; margin-bottom: 20px;
       display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
       box-shadow: var(--shadow-soft);
     }
     .spirit-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 260px; }
     .spirit-badge-icon {
-      width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
       background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff;
-      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
-      box-shadow: 0 8px 18px rgba(236, 72, 153, 0.28);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
     }
     .spirit-kicker {
-      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
-      color: var(--accent-indigo); margin-bottom: 3px;
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: var(--accent-indigo); margin-bottom: 2px;
     }
     body.theme-night .spirit-kicker { color: #7dd3fc; }
-    .spirit-quote { font-size: 0.96rem; font-weight: 800; color: var(--text-main); line-height: 1.4; }
-    .spirit-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .spirit-quote { font-size: 0.94rem; font-weight: 800; color: var(--text-main); line-height: 1.4; }
+    .spirit-sub { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
 
-    .header-box { margin-bottom: 22px; }
+    .header-box { margin-bottom: 20px; }
     .header-box h1 {
-      font-size: 2.05rem; font-weight: 900; line-height: 1.18; margin-bottom: 6px;
-      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 48%, #0284c7 100%);
+      font-size: 2rem; font-weight: 900; line-height: 1.18; margin-bottom: 6px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #2563eb 45%, #0d9488 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     body.theme-night .header-box h1 {
-      background: linear-gradient(135deg, #ffffff 0%, #93c5fd 55%, #6ee7b7 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #93c5fd 50%, #5eead4 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .header-box p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.6; max-width: 880px; }
+    .header-box p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; max-width: 920px; }
 
     .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 18px;
     }
     .stat-card {
       background: var(--panel-bg); border: 1px solid var(--panel-border);
-      backdrop-filter: blur(18px); border-radius: 20px; padding: 18px 20px;
+      backdrop-filter: blur(18px); border-radius: 20px; padding: 17px 18px;
       box-shadow: var(--shadow-soft); position: relative; overflow: hidden;
       transition: transform 0.22s ease, box-shadow 0.22s ease; cursor: pointer;
     }
-    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px rgba(79, 70, 229, 0.14); }
+    .stat-card:hover { transform: translateY(-3px); }
     .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
-    .stat-total::before { background: linear-gradient(90deg, #4f46e5, #0ea5e9); }
+    .stat-total::before { background: linear-gradient(90deg, #2563eb, #0d9488); }
     .stat-done::before { background: linear-gradient(90deg, #059669, #10b981); }
     .stat-upcoming::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
     .stat-rate::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
     .stat-high::before { background: linear-gradient(90deg, #db2777, #f97316); }
     .stat-alert::before { background: linear-gradient(90deg, #e11d48, #fb923c); }
 
-    .stat-label { font-size: 0.72rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
-    .stat-value { font-size: 1.85rem; font-weight: 900; color: var(--text-main); margin-bottom: 2px; }
-    .stat-sub { font-size: 0.74rem; color: var(--text-muted); }
+    .stat-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; }
+    .stat-value { font-size: 1.8rem; font-weight: 900; color: var(--text-main); margin-bottom: 2px; }
+    .stat-sub { font-size: 0.73rem; color: var(--text-muted); }
 
     .quarter-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px;
     }
     .quarter-box {
       background: var(--panel-bg); border: 1px solid var(--panel-border);
       border-radius: 16px; padding: 13px 16px; cursor: pointer; transition: all 0.2s ease;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
     }
-    .quarter-box:hover, .quarter-box.active-q {
-      border-color: var(--accent-indigo); transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.16);
-    }
+    .quarter-box:hover, .quarter-box.active-q { border-color: var(--accent-indigo); transform: translateY(-2px); }
     .quarter-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
     .quarter-name { font-size: 0.78rem; font-weight: 800; color: var(--text-main); }
-    .quarter-count { font-size: 0.73rem; font-weight: 800; color: var(--accent-indigo); }
+    .quarter-count { font-size: 0.72rem; font-weight: 800; color: var(--accent-indigo); }
     body.theme-night .quarter-count { color: #7dd3fc; }
     .quarter-mini-bar { height: 6px; border-radius: 999px; background: rgba(99, 102, 241, 0.14); overflow: hidden; }
-    .quarter-mini-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0ea5e9, #6366f1); transition: width 0.35s ease; }
+    .quarter-mini-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #0ea5e9, #0d9488); transition: width 0.35s ease; }
 
     .glass-panel {
       background: var(--panel-bg); border: 1px solid var(--panel-border);
@@ -232,21 +329,19 @@
       color: var(--text-main); padding: 8px 12px; border-radius: 12px; font-size: 0.79rem;
       outline: none; transition: border-color 0.2s ease;
     }
-    .search-input { min-width: 210px; }
-    .filter-select:focus, .search-input:focus { border-color: var(--accent-indigo); }
+    .search-input { min-width: 200px; }
 
     .progress-wrap { margin-bottom: 16px; }
     .progress-meta {
       display: flex; justify-content: space-between; font-size: 0.79rem; color: var(--text-main);
-      margin-bottom: 8px; font-weight: 800;
+      margin-bottom: 8px; font-weight: 800; gap: 8px; flex-wrap: wrap;
     }
     .progress-track {
-      width: 100%; height: 12px; border-radius: 999px; background: rgba(99, 102, 241, 0.14);
-      overflow: hidden;
+      width: 100%; height: 12px; border-radius: 999px; background: rgba(99, 102, 241, 0.14); overflow: hidden;
     }
     .progress-fill {
       height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, #10b981, #0ea5e9, #6366f1, #ec4899);
+      background: linear-gradient(90deg, #2563eb, #0ea5e9, #10b981, #0d9488);
       transition: width 0.4s ease;
     }
 
@@ -254,12 +349,12 @@
     .breakdown-pill {
       background: var(--surface-soft); border: 1px solid var(--panel-border);
       color: var(--text-main); padding: 6px 12px; border-radius: 999px; font-size: 0.73rem; font-weight: 700;
-      cursor: pointer; transition: all 0.2s ease;
+      cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
     }
-    .breakdown-pill:hover, .breakdown-pill.selected {
-      border-color: var(--accent-sky); background: rgba(14, 165, 233, 0.16); color: var(--accent-sky);
+    .breakdown-pill.selected {
+      border-color: var(--accent-sky); background: rgba(14, 165, 233, 0.16); color: var(--accent-sky); font-weight: 800;
     }
-    body.theme-night .breakdown-pill.selected { color: #7dd3fc; }
+    .cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--cat-color, var(--accent-sky)); }
 
     .schedule-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .kanban-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; align-items: start; }
@@ -285,20 +380,18 @@
       border-color: rgba(225, 29, 72, 0.45);
       background: linear-gradient(90deg, rgba(225, 29, 72, 0.05), var(--surface-soft) 35%);
     }
-    .schedule-card:hover {
-      border-color: var(--accent-indigo); transform: translateY(-2px);
-      box-shadow: 0 14px 26px rgba(79, 70, 229, 0.12);
-    }
+    .schedule-card:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(79, 70, 229, 0.12); }
+
     .kanban-card {
       background: var(--panel-bg); border: 1px solid var(--panel-border);
       border-radius: 15px; padding: 13px 14px; cursor: grab; transition: all 0.2s ease;
     }
     .kanban-card:active { cursor: grabbing; }
-    .kanban-card:hover { border-color: var(--accent-indigo); transform: translateY(-2px); }
+    .kanban-card:hover { transform: translateY(-2px); }
 
     .schedule-left { display: flex; align-items: flex-start; gap: 14px; min-width: 260px; flex: 1; }
     .date-box {
-      width: 72px; padding: 9px 6px; border-radius: 14px; text-align: center; flex-shrink: 0;
+      width: 74px; padding: 9px 6px; border-radius: 14px; text-align: center; flex-shrink: 0;
       background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(14, 165, 233, 0.14));
       border: 1px solid rgba(79, 70, 229, 0.28);
     }
@@ -333,7 +426,7 @@
       background: linear-gradient(90deg, #0ea5e9, #10b981); transition: width 0.25s ease;
     }
     .item-progress-label {
-      font-size: 0.7rem; font-weight: 800; color: var(--accent-indigo); min-width: 72px;
+      font-size: 0.7rem; font-weight: 800; color: var(--accent-indigo); min-width: 78px;
     }
     body.theme-night .item-progress-label { color: #7dd3fc; }
 
@@ -344,9 +437,15 @@
     .schedule-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .category-chip {
       padding: 5px 10px; border-radius: 999px; font-size: 0.69rem; font-weight: 800;
-      background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(14, 165, 233, 0.28); color: #0369a1;
+      background: var(--cat-bg, rgba(14, 165, 233, 0.12));
+      border: 1px solid var(--cat-border, rgba(14, 165, 233, 0.28));
+      color: var(--cat-text, #0369a1);
     }
-    body.theme-night .category-chip { color: #7dd3fc; }
+    body.theme-night .category-chip {
+      background: var(--cat-night-bg, rgba(14, 165, 233, 0.16));
+      border-color: var(--cat-night-border, rgba(56, 189, 248, 0.38));
+      color: var(--cat-night-text, #7dd3fc);
+    }
     .status-chip {
       padding: 6px 12px; border-radius: 999px; font-size: 0.69rem; font-weight: 800; cursor: pointer;
       transition: transform 0.15s ease;
@@ -377,7 +476,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 600px; background: var(--panel-bg); border: 1px solid var(--panel-border);
+      width: 100%; max-width: 620px; background: var(--panel-bg); border: 1px solid var(--panel-border);
       color: var(--text-main); border-radius: 22px; padding: 24px; box-shadow: 0 25px 60px rgba(15, 23, 42, 0.28);
       max-height: 92vh; overflow-y: auto;
     }
@@ -425,55 +524,15 @@
     @media print {
       .top-actions, .controls-row, .icon-btn, #bgCanvas, .sunbeam-1, .sunbeam-2, .toast { display: none !important; }
       body { background: #ffffff; color: #0f172a; }
-      .glass-panel, .stat-card, .quarter-box, .schedule-card, .spirit-banner {
+      .glass-panel, .stat-card, .quarter-box, .schedule-card, .spirit-banner, .year-switcher-bar {
         background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: none;
       }
     }
 
     @media (max-width: 768px) {
-      .header-box h1 { font-size: 1.55rem; }
+      .header-box h1 { font-size: 1.5rem; }
       .search-input { width: 100%; min-width: 0; }
       .form-grid { grid-template-columns: 1fr; }
-    }
-
-    .cat-accent-bar {
-      width: 5px; align-self: stretch; border-radius: 999px; flex-shrink: 0;
-      background: var(--cat-color, var(--accent-sky));
-    }
-    .category-chip {
-      background: var(--cat-bg, rgba(14, 165, 233, 0.12));
-      border: 1px solid var(--cat-border, rgba(14, 165, 233, 0.32));
-      color: var(--cat-text, #0369a1);
-    }
-    body.theme-night .category-chip {
-      background: var(--cat-night-bg, rgba(14, 165, 233, 0.16));
-      border-color: var(--cat-night-border, rgba(56, 189, 248, 0.38));
-      color: var(--cat-night-text, #7dd3fc);
-    }
-    .breakdown-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--cat-bg, var(--surface-soft));
-      border-color: var(--cat-border, var(--panel-border));
-      color: var(--cat-text, var(--text-main));
-    }
-    body.theme-night .breakdown-pill {
-      background: var(--cat-night-bg, var(--surface-soft));
-      border-color: var(--cat-night-border, var(--panel-border));
-      color: var(--cat-night-text, var(--text-main));
-    }
-    .breakdown-pill.selected {
-      box-shadow: 0 0 0 2px var(--cat-color, var(--accent-sky));
-      font-weight: 800;
-    }
-    .cat-dot {
-      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-      background: var(--cat-color, var(--accent-sky));
-    }
-    .schedule-card {
-      border-left: 4px solid var(--cat-color, var(--accent-indigo));
-    }
-    .kanban-card {
-      border-left: 4px solid var(--cat-color, var(--accent-indigo));
     }
   </style>
   <script>
@@ -550,7 +609,7 @@
         <img src="LOGO PERIKANAN UPDATED (2024).png" alt="Logo Jabatan Perikanan Sabah" class="brand-logo" onerror="this.style.display='none'">
         <div class="badge-pill">
           <span class="badge-dot"></span>
-          DASHBOARD JADUAL PELAKSANAAN BAHAGIAN PERANCANGAN 2026
+          DASHBOARD JADUAL PELAKSANAAN BAHAGIAN PERANCANGAN 2026 & 2027
         </div>
       </div>
       <div class="top-actions">
@@ -579,7 +638,7 @@
         <button class="btn-action" onclick="window.print()" title="Cetak atau simpan sebagai PDF">
           <i class="fa-solid fa-print"></i> Cetak
         </button>
-        <button class="btn-action admin-only edit-hidden" onclick="resetDefaultSchedule()" title="Pulihkan senarai asal">
+        <button class="btn-action admin-only edit-hidden" onclick="resetDefaultSchedule()" title="Pulihkan senarai asal 2026 & 2027">
           <i class="fa-solid fa-rotate-left"></i> Set Semula
         </button>
         <button class="btn-action" onclick="returnToParentOrHome()">
@@ -588,28 +647,47 @@
       </div>
     </div>
 
-    <div class="spirit-banner">
-      <div class="spirit-left">
-        <div class="spirit-badge-icon"><i class="fa-solid fa-rocket"></i></div>
-        <div>
-          <div class="spirit-kicker">Fokus & Semangat Bahagian Perancangan</div>
-          <div class="spirit-quote" id="spiritQuoteText">"Perancangan yang jelas dan tersusun menjadikan setiap sasaran lebih mudah dicapai."</div>
-          <div class="spirit-sub" id="spiritNextActivity">Memuatkan aktiviti fokus seterusnya...</div>
-        </div>
+    <!-- Bar Pemilih Tahun & Perbandingan 2026 vs 2027 -->
+    <div class="year-switcher-bar" role="tablist" aria-label="Tab Tahun Pelaksanaan">
+      <div class="year-tabs">
+        <button type="button" role="tab" aria-selected="false" class="year-tab-btn" id="btnYear2026" onclick="setYearFilter('2026')">
+          <i class="fa-solid fa-calendar-day"></i>
+          <span>Tab 2026</span>
+          <span class="year-tab-count" id="tabCount2026">0</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="year-tab-btn" id="btnYear2027" onclick="setYearFilter('2027')">
+          <i class="fa-solid fa-calendar-plus"></i>
+          <span>Tab 2027</span>
+          <span class="year-tab-count" id="tabCount2027">0</span>
+        </button>
+        <button type="button" role="tab" aria-selected="true" class="year-tab-btn active-all" id="btnYearAll" onclick="setYearFilter('SEMUA_TAHUN')">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Semua Tahun</span>
+          <span class="year-tab-count" id="tabCountAll">0</span>
+        </button>
       </div>
-      <button class="btn-action" onclick="focusNextUpcoming()" style="font-weight:800;">
-        <i class="fa-solid fa-crosshairs" style="color:var(--accent-indigo);"></i> Fokus Aktiviti Seterusnya
+
+      <div class="year-compare-pills" id="yearCompareSummary"></div>
+    </div>
+
+    <div class="active-year-banner" id="activeYearBanner">
+      <div id="activeYearBannerText">
+        <i class="fa-solid fa-layer-group" style="color:var(--accent-indigo);"></i>
+        <span>Sedang memaparkan <strong>Semua Tahun (2026 & 2027)</strong>. Klik tab <strong>2026</strong> atau <strong>2027</strong> untuk fokus penuh pada tahun tertentu.</span>
+      </div>
+      <button type="button" class="btn-action" id="btnQuickAddForYear" onclick="openAddModal()">
+        <i class="fa-solid fa-plus"></i> Tambah Aktiviti Tahun Ini
       </button>
     </div>
 
     <div class="header-box">
-      <h1>Pemantauan Jadual Pelaksanaan & Aktiviti Bahagian</h1>
-      <p>Dashboard interaktif bertema segar dan bertenaga untuk menjejak peratus kemajuan aktiviti, peringatan tarikh sasaran, mesyuarat pembangunan, bengkel, serta semakan prestasi Bahagian Perancangan 2026.</p>
+      <h1 id="mainDashboardHeading">Pemantauan Jadual Pelaksanaan 2026 & 2027</h1>
+      <p id="mainDashboardDesc">Dashboard bersepadu untuk menjejak aktiviti pelaksanaan tahun 2026 dan 2027 dalam satu paparan dengan pengecaman warna dan lencana tahun yang jelas bagi membezakan kedua-dua tahun.</p>
     </div>
 
     <div class="stats-grid">
       <div class="stat-card stat-total" onclick="setFilter('SEMUA')">
-        <div class="stat-label">Jumlah Aktiviti 2026</div>
+        <div class="stat-label" id="statTotalLabel">Jumlah Aktiviti (2026 & 2027)</div>
         <div class="stat-value" id="statTotal">0</div>
         <div class="stat-sub">Klik untuk lihat semua jadual</div>
       </div>
@@ -646,10 +724,15 @@
       <div class="panel-header">
         <div class="panel-title">
           <i class="fa-solid fa-calendar-check" style="color: var(--accent-indigo);"></i>
-          <span>Senarai Jadual Pelaksanaan Interaktif</span>
+          <span id="panelListTitle">Senarai Jadual Pelaksanaan Interaktif (2026 & 2027)</span>
         </div>
 
         <div class="controls-row">
+          <select class="filter-select" id="yearSelectFilter" onchange="setYearFilter(this.value)" title="Tapis mengikut tahun">
+            <option value="SEMUA_TAHUN">Semua Tahun (2026 & 2027)</option>
+            <option value="2026">Tahun 2026 Sahaja</option>
+            <option value="2027">Tahun 2027 Sahaja</option>
+          </select>
           <button class="filter-btn active" id="btnAll" onclick="setFilter('SEMUA')">Semua</button>
           <button class="filter-btn" id="btnDone" onclick="setFilter('SELESAI')">Telah Dilaksanakan</button>
           <button class="filter-btn" id="btnUpcoming" onclick="setFilter('AKAN_DATANG')">Akan Datang</button>
@@ -657,9 +740,9 @@
             <option value="SEMUA_KATEGORI">Semua Kategori</option>
           </select>
           <select class="filter-select" id="sortSelect" onchange="renderSchedule()">
-            <option value="DATE_ASC" selected>Susunan: Tarikh Program (Awal Tahun hingga Terkini)</option>
-            <option value="DATE_DESC">Susunan: Tarikh Program (Terkini hingga Awal Tahun)</option>
-            <option value="DEFAULT">Susunan: Lalai</option>
+            <option value="YEAR_DATE_ASC" selected>Susunan: Tahun & Tarikh (2026 &rarr; 2027)</option>
+            <option value="DATE_ASC">Susunan: Tarikh Program (Awal ke Terkini)</option>
+            <option value="DATE_DESC">Susunan: Tarikh Program (Terkini ke Awal)</option>
             <option value="PRIORITY">Susunan: Keutamaan Tinggi</option>
             <option value="PROGRESS_DESC">Susunan: Kemajuan Tertinggi</option>
             <option value="PROGRESS_ASC">Susunan: Kemajuan Terendah</option>
@@ -671,13 +754,13 @@
           <button class="filter-btn" id="btnViewKanban" onclick="setViewMode('KANBAN')">
             <i class="fa-solid fa-table-columns"></i> Kanban
           </button>
-          <input type="text" class="search-input" id="searchInput" placeholder="Cari tajuk, lokasi, pegawai, catatan..." oninput="renderSchedule()">
+          <input type="text" class="search-input" id="searchInput" placeholder="Cari tajuk, tahun, lokasi, pegawai..." oninput="renderSchedule()">
         </div>
       </div>
 
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>Purata Kemajuan Keseluruhan Aktiviti</span>
+          <span id="progressBarCaption">Purata Kemajuan Keseluruhan Aktiviti (2026 & 2027)</span>
           <span id="progressText">0% Purata Kemajuan (0 / 0 Selesai)</span>
         </div>
         <div class="progress-track">
@@ -691,7 +774,7 @@
     </div>
 
     <div class="footer-note">
-      © 2026 JABATAN PERIKANAN SABAH — BAHAGIAN PERANCANGAN (DATA DISIMPAN LOKAL DI PELAYAR)
+      © 2026–2027 JABATAN PERIKANAN SABAH — BAHAGIAN PERANCANGAN (DATA DISIMPAN LOKAL DI PELAYAR)
     </div>
   </div>
 
@@ -707,23 +790,14 @@
         <div class="form-grid">
           <div class="form-group full">
             <label for="inpTajuk">Tajuk Aktiviti / Program *</label>
-            <input type="text" class="form-control" id="inpTajuk" required placeholder="Contoh: Bengkel Semakan Pelan Strategik 2026">
+            <input type="text" class="form-control" id="inpTajuk" required placeholder="Contoh: Bengkel Semakan Pelan Strategik 2027">
           </div>
           <div class="form-group">
-            <label for="inpHari">Hari / Label Tarikh Ringkas *</label>
-            <input type="text" class="form-control" id="inpHari" required placeholder="Contoh: 15 atau DIS">
-          </div>
-          <div class="form-group">
-            <label for="inpBulan">Bulan / Tahun Ringkas *</label>
-            <input type="text" class="form-control" id="inpBulan" required placeholder="Contoh: NOV 2026">
-          </div>
-          <div class="form-group">
-            <label for="inpTarikhPenuh">Tarikh Penuh *</label>
-            <input type="text" class="form-control" id="inpTarikhPenuh" required placeholder="Contoh: 15 Nov 2026">
-          </div>
-          <div class="form-group">
-            <label for="inpTarikhSasaran">Tarikh Sasaran / Peringatan (Pilihan)</label>
-            <input type="date" class="form-control" id="inpTarikhSasaran">
+            <label for="inpTahun">Tahun Pelaksanaan *</label>
+            <select class="form-control" id="inpTahun" onchange="onModalYearChange()">
+              <option value="2026">2026</option>
+              <option value="2027" selected>2027</option>
+            </select>
           </div>
           <div class="form-group">
             <label for="inpSuku">Suku Tahun *</label>
@@ -735,10 +809,26 @@
             </select>
           </div>
           <div class="form-group">
+            <label for="inpHari">Hari / Label Tarikh Ringkas *</label>
+            <input type="text" class="form-control" id="inpHari" required placeholder="Contoh: 15 atau JAN">
+          </div>
+          <div class="form-group">
+            <label for="inpBulan">Bulan / Tahun Ringkas *</label>
+            <input type="text" class="form-control" id="inpBulan" required placeholder="Contoh: FEB 2027">
+          </div>
+          <div class="form-group">
+            <label for="inpTarikhPenuh">Tarikh Penuh *</label>
+            <input type="text" class="form-control" id="inpTarikhPenuh" required placeholder="Contoh: 15 Feb 2027">
+          </div>
+          <div class="form-group">
+            <label for="inpTarikhSasaran">Tarikh Sasaran / Peringatan (Pilihan)</label>
+            <input type="date" class="form-control" id="inpTarikhSasaran">
+          </div>
+          <div class="form-group">
             <label for="inpStatus">Status Pelaksanaan *</label>
             <select class="form-control" id="inpStatus" onchange="syncStatusWithProgress()">
               <option value="SELESAI">TELAH DILAKSANAKAN</option>
-              <option value="AKAN_DATANG">AKAN DATANG</option>
+              <option value="AKAN_DATANG" selected>AKAN DATANG</option>
             </select>
           </div>
           <div class="form-group">
@@ -753,6 +843,10 @@
             <label for="inpLokasi">Lokasi *</label>
             <input type="text" class="form-control" id="inpLokasi" required placeholder="Contoh: Kota Kinabalu">
           </div>
+          <div class="form-group">
+            <label for="inpKategori">Kategori *</label>
+            <input type="text" class="form-control" id="inpKategori" required placeholder="Contoh: BENGKEL & MESYUARAT">
+          </div>
           <div class="form-group full">
             <label for="inpKemajuan">Peratus Kemajuan Aktiviti (%)</label>
             <div class="range-row">
@@ -760,17 +854,13 @@
               <span class="range-badge" id="kemajuanBadge">0%</span>
             </div>
           </div>
-          <div class="form-group">
+          <div class="form-group full">
             <label for="inpPegawai">Pegawai / Unit Bertanggungjawab</label>
             <input type="text" class="form-control" id="inpPegawai" placeholder="Contoh: Unit Perancangan & Dasar">
           </div>
-          <div class="form-group">
-            <label for="inpKategori">Kategori *</label>
-            <input type="text" class="form-control" id="inpKategori" required placeholder="Contoh: BENGKEL & MESYUARAT">
-          </div>
           <div class="form-group full">
             <label for="inpCatatan">Catatan / Peringatan / Hasil Pelaksanaan (Pilihan)</label>
-            <input type="text" class="form-control" id="inpCatatan" placeholder="Contoh: Peringatan semakan draf akhir sebelum mesyuarat">
+            <input type="text" class="form-control" id="inpCatatan" placeholder="Contoh: Penyediaan kertas kerja & penyelarasan daerah">
           </div>
         </div>
         <div class="modal-footer">
@@ -784,15 +874,16 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const STORAGE_KEY = "dofs_jadual_pelaksanaan_2026_v3";
+    const STORAGE_KEY = "dofs_jadual_pelaksanaan_2026_2027_v1";
+    const LEGACY_2026_KEY = "dofs_jadual_pelaksanaan_2026_v3";
     const THEME_KEY = "dofs_jadual_theme_v1";
     const CENTRAL_JSON_URL = "jadual_pelaksanaan_2026.json";
     const CENTRAL_SYNC_META_KEY = "dofs_jadual_central_sync_v1";
 
     const SPIRIT_QUOTES = [
-      "Perancangan yang jelas dan tersusun menjadikan setiap sasaran lebih mudah dicapai.",
+      "Perancangan yang jelas dan tersusun menjadikan setiap sasaran 2026 & 2027 lebih mudah dicapai.",
       "Satu langkah terancang hari ini membawa impak besar kepada prestasi bahagian esok.",
-      "Kerjasama berpasukan dan pemantauan berterusan adalah kunci kejayaan pelaksanaan 2026.",
+      "Kerjasama berpasukan dan pemantauan berterusan adalah kunci kejayaan pelaksanaan bahagian.",
       "Setiap tugasan yang diselesaikan tepat pada jadual membina kecemerlangan jabatan."
     ];
     let quoteIdx = 0;
@@ -820,9 +911,11 @@
 
     applyTheme(localStorage.getItem(THEME_KEY) === 'night');
 
-    const DEFAULT_JADUAL = [
+    const DEFAULT_JADUAL_2026_2027 = [
+      // REKOD 2026
       {
-        id: "act-1",
+        id: "act-2026-1",
+        tahun: "2026",
         hari: "12",
         bulan: "SEP 2026",
         tarikhPenuh: "12 Sept 2026",
@@ -838,7 +931,8 @@
         status: "SELESAI"
       },
       {
-        id: "act-2",
+        id: "act-2026-2",
+        tahun: "2026",
         hari: "20",
         bulan: "OKT 2026",
         tarikhPenuh: "20 Okt 2026",
@@ -854,35 +948,107 @@
         status: "SELESAI"
       },
       {
-        id: "act-3",
+        id: "act-2026-3",
+        tahun: "2026",
         hari: "15",
         bulan: "NOV 2026",
         tarikhPenuh: "15 Nov 2026",
         tarikhSasaran: "2026-11-15",
         suku: "S4",
         keutamaan: "TINGGI",
-        kemajuan: 65,
+        kemajuan: 80,
         pegawai: "Unit Dasar & Strategi",
-        tajuk: "Semakan Draf Pelan Tindakan Daerah",
+        tajuk: "Semakan Draf Pelan Tindakan Daerah 2026",
         lokasi: "Bahagian Perancangan DOFS",
         kategori: "PELAN TINDAKAN",
-        catatan: "Peringatan: Menunggu input akhir daripada beberapa pejabat daerah.",
+        catatan: "Penyelarasan maklum balas akhir daripada pejabat daerah terpilih.",
         status: "AKAN_DATANG"
       },
       {
-        id: "act-4",
+        id: "act-2026-4",
+        tahun: "2026",
         hari: "DIS",
         bulan: "2026",
         tarikhPenuh: "Disember 2026",
         tarikhSasaran: "2026-12-18",
         suku: "S4",
         keutamaan: "TINGGI",
-        kemajuan: 35,
+        kemajuan: 55,
         pegawai: "Unit KPI & Pelaporan",
-        tajuk: "Semakan Akhir Pencapaian KPI & Laporan Tahunan",
+        tajuk: "Semakan Akhir Pencapaian KPI & Laporan Tahunan 2026",
         lokasi: "Bahagian Perancangan DOFS",
         kategori: "KPI & PELAPORAN",
-        catatan: "Kompilasi pencapaian akhir tahun dan penyediaan pelaporan eksekutif.",
+        catatan: "Kompilasi pencapaian akhir tahun 2026 dan penyediaan pelaporan eksekutif.",
+        status: "AKAN_DATANG"
+      },
+
+      // REKOD 2027
+      {
+        id: "act-2027-1",
+        tahun: "2027",
+        hari: "22",
+        bulan: "JAN 2027",
+        tarikhPenuh: "22 Jan 2027",
+        tarikhSasaran: "2027-01-22",
+        suku: "S1",
+        keutamaan: "TINGGI",
+        kemajuan: 30,
+        pegawai: "Unit Perancangan & Hala Tuju",
+        tajuk: "Bengkel Penetapan Sasaran KPI & Pelan Operasi 2027",
+        lokasi: "Kota Kinabalu",
+        kategori: "KPI & PELAPORAN",
+        catatan: "Penetapan sasaran awal tahun 2027 serta pemetaan petunjuk prestasi utama.",
+        status: "AKAN_DATANG"
+      },
+      {
+        id: "act-2027-2",
+        tahun: "2027",
+        hari: "18",
+        bulan: "FEB 2027",
+        tarikhPenuh: "18 Feb 2027",
+        tarikhSasaran: "2027-02-18",
+        suku: "S1",
+        keutamaan: "TINGGI",
+        kemajuan: 15,
+        pegawai: "Unit Pembangunan Projek",
+        tajuk: "Mesyuarat Pembangunan Bil. 1/2027 & Saringan Projek",
+        lokasi: "Bilik Mesyuarat Bahagian Perancangan",
+        kategori: "MESYUARAT PEMBANGUNAN",
+        catatan: "Saringan permohonan projek baharu dan jadual pelaksanaan fizikal/kewangan 2027.",
+        status: "AKAN_DATANG"
+      },
+      {
+        id: "act-2027-3",
+        tahun: "2027",
+        hari: "16",
+        bulan: "APR 2027",
+        tarikhPenuh: "16 Apr 2027",
+        tarikhSasaran: "2027-04-16",
+        suku: "S2",
+        keutamaan: "SEDERHANA",
+        kemajuan: 10,
+        pegawai: "Unit Dasar & Strategi",
+        tajuk: "Makmal Pemantauan Pelan Tindakan Daerah Suku 1/2027",
+        lokasi: "Sandakan / Pantai Timur",
+        kategori: "PELAN TINDAKAN",
+        catatan: "Semakan kemajuan pelaksanaan peringkat daerah bagi Suku 1 2027.",
+        status: "AKAN_DATANG"
+      },
+      {
+        id: "act-2027-4",
+        tahun: "2027",
+        hari: "14",
+        bulan: "JUL 2027",
+        tarikhPenuh: "14 Jul 2027",
+        tarikhSasaran: "2027-07-14",
+        suku: "S3",
+        keutamaan: "TINGGI",
+        kemajuan: 0,
+        pegawai: "Unit Perancangan & Hala Tuju",
+        tajuk: "Kajian Separuh Tahun Pelaksanaan 2027",
+        lokasi: "Kota Kinabalu",
+        kategori: "TAKLIMAT & HALA TUJU",
+        catatan: "Penilaian prestasi pertengahan tahun dan penyesuaian strategi Suku 3 & Suku 4.",
         status: "AKAN_DATANG"
       }
     ];
@@ -902,10 +1068,18 @@
       dis: 12, disember: 12, dec: 12, december: 12
     };
 
+    function detectYearFromItem(item) {
+      const explicitYear = String(item.tahun || "").trim();
+      if (explicitYear === "2026" || explicitYear === "2027") return explicitYear;
+      const combined = `${item.tarikhPenuh || ""} ${item.bulan || ""} ${item.tarikhSasaran || ""}`;
+      const match = combined.match(/\b(2026|2027)\b/);
+      if (match) return match[1];
+      return "2026";
+    }
+
     function parseProgramDateValue(item) {
+      const year = parseInt(detectYearFromItem(item), 10) || 2026;
       const combined = `${item.tarikhPenuh || ""} ${item.hari || ""} ${item.bulan || ""}`.toLowerCase().trim();
-      const yearMatch = combined.match(/\b(20\d{2})\b/);
-      const year = yearMatch ? parseInt(yearMatch[1], 10) : 2026;
 
       let month = 0;
       const tokens = combined.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
@@ -933,17 +1107,14 @@
         const constructed = new Date(year, month - 1, day);
         if (!isNaN(constructed.getTime())) return constructed.getTime();
       }
-
       if (month > 0) {
         const monthStart = new Date(year, month - 1, 15);
         if (!isNaN(monthStart.getTime())) return monthStart.getTime();
       }
-
       if (item.tarikhSasaran) {
         const d = new Date(item.tarikhSasaran + "T00:00:00");
         if (!isNaN(d.getTime())) return d.getTime();
       }
-
       return Number.MAX_SAFE_INTEGER;
     }
 
@@ -979,8 +1150,10 @@
         const rawStatus = String(item.status || "").toUpperCase();
         const status = (rawStatus === "SELESAI" || rawStatus === "TELAH DILAKSANAKAN") ? "SELESAI" : "AKAN_DATANG";
         const kemajuan = normalizeProgressValue(item.kemajuan, status);
+        const tahun = detectYearFromItem(item);
         return {
-          id: item.id || ("imp-" + Date.now() + "-" + idx),
+          id: item.id || ("imp-" + tahun + "-" + Date.now() + "-" + idx),
+          tahun,
           hari: item.hari || "",
           bulan: item.bulan || "",
           tarikhPenuh: item.tarikhPenuh || "",
@@ -1000,19 +1173,39 @@
 
     function loadSchedule() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("dofs_jadual_pelaksanaan_2026_v2");
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           const arr = extractScheduleArrayFromParsed(parsed);
-          if (Array.isArray(arr)) {
+          if (Array.isArray(arr) && arr.length > 0) {
             return mapRawScheduleArray(arr);
           }
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_JADUAL)).sort((a, b) => parseProgramDateValue(a) - parseProgramDateValue(b));
+
+      // Jika belum ada data gabungan 2026 & 2027, gabungkan rekod 2026 sedia ada (jika ada) dengan sampel 2027
+      let existing2026 = [];
+      try {
+        const raw2026 = localStorage.getItem(LEGACY_2026_KEY);
+        if (raw2026) {
+          const parsed2026 = JSON.parse(raw2026);
+          const arr2026 = extractScheduleArrayFromParsed(parsed2026);
+          if (Array.isArray(arr2026) && arr2026.length > 0) {
+            existing2026 = mapRawScheduleArray(arr2026).map(x => ({ ...x, tahun: "2026" }));
+          }
+        }
+      } catch (e) {}
+
+      if (existing2026.length > 0) {
+        const sample2027 = DEFAULT_JADUAL_2026_2027.filter(x => x.tahun === "2027");
+        return [...existing2026, ...sample2027];
+      }
+
+      return JSON.parse(JSON.stringify(DEFAULT_JADUAL_2026_2027));
     }
 
     let jadualData = loadSchedule();
+    let currentYearFilter = 'SEMUA_TAHUN';
     let currentFilter = 'SEMUA';
     let currentQuarter = 'SEMUA_SUKU';
     let onlyHighPriority = false;
@@ -1051,14 +1244,102 @@
       window._toastTimer = setTimeout(() => box.classList.remove('show'), 2400);
     }
 
+    function setYearFilter(yr) {
+      currentYearFilter = yr || 'SEMUA_TAHUN';
+      const sel = document.getElementById('yearSelectFilter');
+      if (sel && sel.value !== currentYearFilter) sel.value = currentYearFilter;
+
+      const btnAll = document.getElementById('btnYearAll');
+      const btn2026 = document.getElementById('btnYear2026');
+      const btn2027 = document.getElementById('btnYear2027');
+
+      btnAll.className = currentYearFilter === 'SEMUA_TAHUN' ? 'year-tab-btn active-all' : 'year-tab-btn';
+      btn2026.className = currentYearFilter === '2026' ? 'year-tab-btn active-2026' : 'year-tab-btn';
+      btn2027.className = currentYearFilter === '2027' ? 'year-tab-btn active-2027' : 'year-tab-btn';
+
+      btnAll.setAttribute('aria-selected', String(currentYearFilter === 'SEMUA_TAHUN'));
+      btn2026.setAttribute('aria-selected', String(currentYearFilter === '2026'));
+      btn2027.setAttribute('aria-selected', String(currentYearFilter === '2027'));
+
+      const banner = document.getElementById('activeYearBanner');
+      const bannerText = document.getElementById('activeYearBannerText');
+      const quickAddBtn = document.getElementById('btnQuickAddForYear');
+
+      if (currentYearFilter === '2026') {
+        banner.className = 'active-year-banner mode-2026';
+        bannerText.innerHTML = `<i class="fa-solid fa-calendar-day" style="color:#2563eb;"></i><span>Tab Aktif: <strong>Jadual Pelaksanaan Tahun 2026</strong> — semua metrik, suku tahun dan senarai ditapis khusus untuk 2026.</span>`;
+        if (quickAddBtn) quickAddBtn.innerHTML = `<i class="fa-solid fa-plus"></i> Tambah Aktiviti 2026`;
+      } else if (currentYearFilter === '2027') {
+        banner.className = 'active-year-banner mode-2027';
+        bannerText.innerHTML = `<i class="fa-solid fa-calendar-plus" style="color:#0d9488;"></i><span>Tab Aktif: <strong>Jadual Pelaksanaan Tahun 2027</strong> — semua metrik, suku tahun dan senarai ditapis khusus untuk 2027.</span>`;
+        if (quickAddBtn) quickAddBtn.innerHTML = `<i class="fa-solid fa-plus"></i> Tambah Aktiviti 2027`;
+      } else {
+        banner.className = 'active-year-banner';
+        bannerText.innerHTML = `<i class="fa-solid fa-layer-group" style="color:var(--accent-indigo);"></i><span>Tab Aktif: <strong>Semua Tahun (2026 & 2027)</strong> — memaparkan keseluruhan jadual gabungan dua tahun.</span>`;
+        if (quickAddBtn) quickAddBtn.innerHTML = `<i class="fa-solid fa-plus"></i> Tambah Aktiviti Baharu`;
+      }
+
+      const yearLabelText = currentYearFilter === 'SEMUA_TAHUN'
+        ? '2026 & 2027'
+        : `Tahun ${currentYearFilter}`;
+
+      document.getElementById('mainDashboardHeading').innerText = currentYearFilter === 'SEMUA_TAHUN'
+        ? 'Pemantauan Jadual Pelaksanaan 2026 & 2027'
+        : `Pemantauan Jadual Pelaksanaan Tahun ${currentYearFilter}`;
+
+      document.getElementById('statTotalLabel').innerText = `Jumlah Aktiviti (${yearLabelText})`;
+      document.getElementById('panelListTitle').innerText = `Senarai Jadual Pelaksanaan Interaktif (${yearLabelText})`;
+      document.getElementById('progressBarCaption').innerText = `Purata Kemajuan Aktiviti (${yearLabelText})`;
+
+      renderSchedule();
+    }
+
+    function renderYearComparisonSummary() {
+      const items2026 = jadualData.filter(i => detectYearFromItem(i) === '2026');
+      const items2027 = jadualData.filter(i => detectYearFromItem(i) === '2027');
+
+      const c26 = document.getElementById('tabCount2026');
+      const c27 = document.getElementById('tabCount2027');
+      const cAll = document.getElementById('tabCountAll');
+      if (c26) c26.textContent = String(items2026.length);
+      if (c27) c27.textContent = String(items2027.length);
+      if (cAll) cAll.textContent = String(jadualData.length);
+
+      const done2026 = items2026.filter(i => i.status === 'SELESAI').length;
+      const done2027 = items2027.filter(i => i.status === 'SELESAI').length;
+
+      const pct2026 = items2026.length
+        ? Math.round(items2026.reduce((s, i) => s + (i.kemajuan ?? (i.status === 'SELESAI' ? 100 : 0)), 0) / items2026.length)
+        : 0;
+      const pct2027 = items2027.length
+        ? Math.round(items2027.reduce((s, i) => s + (i.kemajuan ?? (i.status === 'SELESAI' ? 100 : 0)), 0) / items2027.length)
+        : 0;
+
+      document.getElementById('yearCompareSummary').innerHTML = `
+        <button type="button" onclick="setYearFilter('2026')" class="year-summary-tag tag-2026 cursor-pointer" title="Klik untuk buka Tab 2026">
+          <i class="fa-solid fa-calendar-day"></i> 2026: ${items2026.length} Aktiviti (${done2026} Selesai • ${pct2026}%)
+        </button>
+        <button type="button" onclick="setYearFilter('2027')" class="year-summary-tag tag-2027 cursor-pointer" title="Klik untuk buka Tab 2027">
+          <i class="fa-solid fa-calendar-plus"></i> 2027: ${items2027.length} Aktiviti (${done2027} Selesai • ${pct2027}%)
+        </button>
+      `;
+    }
+
+    function getYearScopedData() {
+      if (currentYearFilter === 'SEMUA_TAHUN') return jadualData;
+      return jadualData.filter(i => detectYearFromItem(i) === currentYearFilter);
+    }
+
     function updateSpiritNextBanner() {
-      const nextItem = jadualData.find(i => i.status !== 'SELESAI');
+      const scoped = getYearScopedData();
+      const nextItem = scoped.find(i => i.status !== 'SELESAI');
       const el = document.getElementById('spiritNextActivity');
       if (!el) return;
       if (nextItem) {
-        el.innerHTML = `<strong>Aktiviti Akan Datang:</strong> ${escapeHtml(nextItem.tajuk)} (${nextItem.kemajuan ?? 0}% kemajuan) • <span>${escapeHtml(nextItem.tarikhPenuh)} (${escapeHtml(nextItem.lokasi)})</span>`;
+        const yr = detectYearFromItem(nextItem);
+        el.innerHTML = `<strong>Aktiviti Akan Datang [${yr}]:</strong> ${escapeHtml(nextItem.tajuk)} (${nextItem.kemajuan ?? 0}% kemajuan) • <span>${escapeHtml(nextItem.tarikhPenuh)} (${escapeHtml(nextItem.lokasi)})</span>`;
       } else {
-        el.innerHTML = `<strong>Hebat!</strong> Semua aktiviti dalam senarai telah ditanda sebagai dilaksanakan.`;
+        el.innerHTML = `<strong>Hebat!</strong> Semua aktiviti dalam paparan tahun semasa telah dilaksanakan.`;
       }
     }
 
@@ -1104,6 +1385,7 @@
     }
 
     function renderQuarterStrip() {
+      const scoped = getYearScopedData();
       const strip = document.getElementById('quarterStrip');
       const quarters = [
         { code: "S1", label: "Suku 1 (Jan–Mac)" },
@@ -1113,7 +1395,7 @@
       ];
 
       strip.innerHTML = quarters.map(q => {
-        const items = jadualData.filter(i => i.suku === q.code);
+        const items = scoped.filter(i => i.suku === q.code);
         const avgPct = items.length > 0
           ? Math.round(items.reduce((sum, i) => sum + (i.kemajuan ?? (i.status === 'SELESAI' ? 100 : 0)), 0) / items.length)
           : 0;
@@ -1134,9 +1416,10 @@
     }
 
     function syncCategoryControls() {
+      const scoped = getYearScopedData();
       const select = document.getElementById('categoryFilter');
       const currentVal = select.value;
-      const categories = [...new Set(jadualData.map(i => (i.kategori || 'UMUM').trim()).filter(Boolean))];
+      const categories = [...new Set(scoped.map(i => (i.kategori || 'UMUM').trim()).filter(Boolean))];
 
       select.innerHTML = `<option value="SEMUA_KATEGORI">Semua Kategori</option>` +
         categories.map(cat => `<option value="${escapeAttr(cat)}">${escapeHtml(cat)}</option>`).join('');
@@ -1150,9 +1433,9 @@
       const breakdown = document.getElementById('categoryBreakdown');
       const selectedCat = select.value;
       breakdown.innerHTML = [
-        `<button class="breakdown-pill ${selectedCat === 'SEMUA_KATEGORI' ? 'selected' : ''}" onclick="selectCategoryPill('SEMUA_KATEGORI')">Semua (${jadualData.length})</button>`,
+        `<button class="breakdown-pill ${selectedCat === 'SEMUA_KATEGORI' ? 'selected' : ''}" onclick="selectCategoryPill('SEMUA_KATEGORI')">Semua (${scoped.length})</button>`,
         ...categories.map(cat => {
-          const count = jadualData.filter(i => (i.kategori || '').trim() === cat).length;
+          const count = scoped.filter(i => (i.kategori || '').trim() === cat).length;
           const active = selectedCat === cat ? 'selected' : '';
           return `<button class="breakdown-pill ${active}" style="${getCategoryStyleVars(cat)}" onclick="selectCategoryPill('${escapeJs(cat)}')"><span class="cat-dot"></span>${escapeHtml(cat)} (${count})</button>`;
         })
@@ -1165,13 +1448,14 @@
     }
 
     function updateStats() {
-      const total = jadualData.length;
-      const done = jadualData.filter(i => i.status === 'SELESAI').length;
-      const upcoming = jadualData.filter(i => i.status === 'AKAN_DATANG').length;
-      const high = jadualData.filter(i => (i.keutamaan || '').toUpperCase() === 'TINGGI').length;
-      const alerts = jadualData.filter(i => !!getDateAlertInfo(i)).length;
+      const scoped = getYearScopedData();
+      const total = scoped.length;
+      const done = scoped.filter(i => i.status === 'SELESAI').length;
+      const upcoming = scoped.filter(i => i.status === 'AKAN_DATANG').length;
+      const high = scoped.filter(i => (i.keutamaan || '').toUpperCase() === 'TINGGI').length;
+      const alerts = scoped.filter(i => !!getDateAlertInfo(i)).length;
       const avgProgress = total > 0
-        ? Math.round(jadualData.reduce((sum, i) => sum + (i.kemajuan ?? (i.status === 'SELESAI' ? 100 : 0)), 0) / total)
+        ? Math.round(scoped.reduce((sum, i) => sum + (i.kemajuan ?? (i.status === 'SELESAI' ? 100 : 0)), 0) / total)
         : 0;
 
       document.getElementById('statTotal').innerText = total;
@@ -1191,9 +1475,7 @@
       { color: "#059669", bg: "rgba(5, 150, 105, 0.12)", border: "rgba(5, 150, 105, 0.32)", text: "#047857", nBg: "rgba(16, 185, 129, 0.18)", nBorder: "rgba(52, 211, 153, 0.42)", nText: "#6ee7b7" },
       { color: "#d97706", bg: "rgba(217, 119, 6, 0.13)", border: "rgba(217, 119, 6, 0.34)", text: "#b45309", nBg: "rgba(245, 158, 11, 0.18)", nBorder: "rgba(251, 191, 36, 0.42)", nText: "#fcd34d" },
       { color: "#db2777", bg: "rgba(219, 39, 119, 0.12)", border: "rgba(219, 39, 119, 0.32)", text: "#be185d", nBg: "rgba(236, 72, 153, 0.18)", nBorder: "rgba(244, 114, 182, 0.42)", nText: "#f9a8d4" },
-      { color: "#7c3aed", bg: "rgba(124, 58, 237, 0.12)", border: "rgba(124, 58, 237, 0.32)", text: "#6d28d9", nBg: "rgba(139, 92, 246, 0.18)", nBorder: "rgba(167, 139, 250, 0.42)", nText: "#c4b5fd" },
-      { color: "#0d9488", bg: "rgba(13, 148, 136, 0.12)", border: "rgba(13, 148, 136, 0.32)", text: "#0f766e", nBg: "rgba(20, 184, 166, 0.18)", nBorder: "rgba(45, 212, 191, 0.42)", nText: "#5eead4" },
-      { color: "#ea580c", bg: "rgba(234, 88, 12, 0.12)", border: "rgba(234, 88, 12, 0.32)", text: "#c2410c", nBg: "rgba(249, 115, 22, 0.18)", nBorder: "rgba(251, 146, 60, 0.42)", nText: "#fdba74" }
+      { color: "#7c3aed", bg: "rgba(124, 58, 237, 0.12)", border: "rgba(124, 58, 237, 0.32)", text: "#6d28d9", nBg: "rgba(139, 92, 246, 0.18)", nBorder: "rgba(167, 139, 250, 0.42)", nText: "#c4b5fd" }
     ];
 
     function getCategoryTheme(catName) {
@@ -1208,6 +1490,14 @@
     function getCategoryStyleVars(catName) {
       const t = getCategoryTheme(catName);
       return `--cat-color:${t.color};--cat-bg:${t.bg};--cat-border:${t.border};--cat-text:${t.text};--cat-night-bg:${t.nBg};--cat-night-border:${t.nBorder};--cat-night-text:${t.nText};`;
+    }
+
+    function getYearBadgeHtml(item) {
+      const yr = detectYearFromItem(item);
+      if (yr === '2027') {
+        return `<span class="year-badge year-badge-2027"><i class="fa-solid fa-calendar-plus"></i> TAHUN 2027</span>`;
+      }
+      return `<span class="year-badge year-badge-2026"><i class="fa-solid fa-calendar-day"></i> TAHUN 2026</span>`;
     }
 
     function getPriorityRank(prio) {
@@ -1233,25 +1523,35 @@
     function getFilteredSortedItems(ignoreStatusFilter = false) {
       const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const selectedCat = document.getElementById('categoryFilter').value;
-      const sortBy = document.getElementById('sortSelect').value || 'DATE_ASC';
+      const sortBy = document.getElementById('sortSelect').value || 'YEAR_DATE_ASC';
 
       const list = jadualData.filter(item => {
+        const yr = detectYearFromItem(item);
+        const matchYear = currentYearFilter === 'SEMUA_TAHUN' || yr === currentYearFilter;
         const matchStatus = ignoreStatusFilter || currentFilter === 'SEMUA' || item.status === currentFilter;
         const matchCat = selectedCat === 'SEMUA_KATEGORI' || (item.kategori || '').trim() === selectedCat;
         const matchQuarter = currentQuarter === 'SEMUA_SUKU' || (item.suku || 'S4') === currentQuarter;
         const matchPrio = !onlyHighPriority || (item.keutamaan || '').toUpperCase() === 'TINGGI';
         const matchAlert = !onlyAlerts || !!getDateAlertInfo(item);
         const matchQuery = !query ||
+          yr.includes(query) ||
           (item.tajuk || '').toLowerCase().includes(query) ||
           (item.lokasi || '').toLowerCase().includes(query) ||
           (item.kategori || '').toLowerCase().includes(query) ||
           (item.pegawai || '').toLowerCase().includes(query) ||
           (item.catatan || '').toLowerCase().includes(query) ||
           (item.tarikhPenuh || '').toLowerCase().includes(query);
-        return matchStatus && matchCat && matchQuarter && matchPrio && matchAlert && matchQuery;
+        return matchYear && matchStatus && matchCat && matchQuarter && matchPrio && matchAlert && matchQuery;
       });
 
-      if (sortBy === 'DATE_ASC') {
+      if (sortBy === 'YEAR_DATE_ASC') {
+        list.sort((a, b) => {
+          const ya = parseInt(detectYearFromItem(a), 10);
+          const yb = parseInt(detectYearFromItem(b), 10);
+          if (ya !== yb) return ya - yb;
+          return parseProgramDateValue(a) - parseProgramDateValue(b);
+        });
+      } else if (sortBy === 'DATE_ASC') {
         list.sort((a, b) => parseProgramDateValue(a) - parseProgramDateValue(b));
       } else if (sortBy === 'DATE_DESC') {
         list.sort((a, b) => parseProgramDateValue(b) - parseProgramDateValue(a));
@@ -1268,6 +1568,7 @@
     }
 
     function renderSchedule() {
+      renderYearComparisonSummary();
       syncCategoryControls();
       renderQuarterStrip();
       updateStats();
@@ -1308,29 +1609,32 @@
 
       const filtered = getFilteredSortedItems(false);
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">Tiada jadual pelaksanaan sepadan dengan tapisan atau carian semasa.</div>`;
+        container.innerHTML = `<div class="empty-state">Tiada jadual pelaksanaan sepadan dengan tapisan tahun, kategori atau carian semasa.</div>`;
         return;
       }
 
       const hiddenClass = window.isEditMode ? '' : 'edit-hidden';
       container.innerHTML = `<div class="schedule-list">${filtered.map(item => {
+        const yr = detectYearFromItem(item);
+        const yearClass = yr === '2027' ? 'year-2027' : 'year-2026';
         const isDone = item.status === 'SELESAI';
         const statusClass = isDone ? 'status-done' : 'status-upcoming';
         const statusLabel = isDone ? 'TELAH DILAKSANAKAN' : 'AKAN DATANG';
         const pct = item.kemajuan ?? (isDone ? 100 : 0);
         const alertInfo = getDateAlertInfo(item);
         const overdueClass = alertInfo && alertInfo.type === "OVERDUE" ? "overdue-card" : "";
-
         const catVars = getCategoryStyleVars(item.kategori);
+
         return `
-          <div class="schedule-card ${overdueClass}" style="${catVars}">
+          <div class="schedule-card ${yearClass} ${overdueClass}" style="${catVars}">
             <div class="schedule-left">
-              <div class="date-box">
+              <div class="date-box ${yearClass}">
                 <div class="date-day">${escapeHtml(item.hari)}</div>
                 <div class="date-month">${escapeHtml(item.bulan)}</div>
               </div>
               <div style="flex:1;">
                 <div class="title-row">
+                  ${getYearBadgeHtml(item)}
                   <div class="schedule-title">${escapeHtml(item.tajuk)}</div>
                   ${getPriorityBadge(item.keutamaan)}
                   ${getAlertBadge(item)}
@@ -1372,12 +1676,15 @@
     }
 
     function renderKanbanCard(item) {
+      const yr = detectYearFromItem(item);
+      const yearClass = yr === '2027' ? 'year-2027' : 'year-2026';
       const pct = item.kemajuan ?? (item.status === 'SELESAI' ? 100 : 0);
       const hiddenClass = window.isEditMode ? '' : 'edit-hidden';
       const catVars = getCategoryStyleVars(item.kategori);
       return `
-        <div class="kanban-card" style="${catVars}" draggable="true" ondragstart="onKanbanDragStart(event, '${escapeJs(item.id)}')" ondragend="onKanbanDragEnd(event)">
+        <div class="kanban-card ${yearClass}" style="${catVars}" draggable="true" ondragstart="onKanbanDragStart(event, '${escapeJs(item.id)}')" ondragend="onKanbanDragEnd(event)">
           <div class="title-row">
+            ${getYearBadgeHtml(item)}
             <div class="schedule-title" style="font-size:0.86rem;">${escapeHtml(item.tajuk)}</div>
             ${getPriorityBadge(item.keutamaan)}
             ${getAlertBadge(item)}
@@ -1497,13 +1804,23 @@
       }
     }
 
+    function onModalYearChange() {
+      const yr = document.getElementById('inpTahun').value || "2027";
+      const bulanInp = document.getElementById('inpBulan');
+      if (bulanInp && bulanInp.value.trim()) {
+        bulanInp.value = bulanInp.value.replace(/\b(2026|2027)\b/g, yr);
+      }
+    }
+
     function openAddModal() {
       if (!window.requireEditAccess("Tambah Aktiviti")) return;
-      document.getElementById('modalTitle').innerText = "Tambah Aktiviti Pelaksanaan";
+      const defaultYear = (currentYearFilter === "2026" || currentYearFilter === "2027") ? currentYearFilter : "2027";
+      document.getElementById('modalTitle').innerText = `Tambah Aktiviti Pelaksanaan (${defaultYear})`;
       document.getElementById('editId').value = "";
       document.getElementById('activityForm').reset();
-      document.getElementById('inpBulan').value = "DIS 2026";
-      document.getElementById('inpSuku').value = "S4";
+      document.getElementById('inpTahun').value = defaultYear;
+      document.getElementById('inpBulan').value = `FEB ${defaultYear}`;
+      document.getElementById('inpSuku').value = defaultYear === "2027" ? "S1" : "S4";
       document.getElementById('inpKeutamaan').value = "SEDERHANA";
       document.getElementById('inpStatus').value = "AKAN_DATANG";
       document.getElementById('inpKemajuan').value = 0;
@@ -1516,9 +1833,11 @@
       if (!window.requireEditAccess("Sunting Aktiviti")) return;
       const item = jadualData.find(i => i.id === id);
       if (!item) return;
+      const yr = detectYearFromItem(item);
       const pct = item.kemajuan ?? (item.status === 'SELESAI' ? 100 : 0);
-      document.getElementById('modalTitle').innerText = "Sunting Aktiviti Pelaksanaan";
+      document.getElementById('modalTitle').innerText = `Sunting Aktiviti Pelaksanaan (${yr})`;
       document.getElementById('editId').value = item.id;
+      document.getElementById('inpTahun').value = yr;
       document.getElementById('inpTajuk').value = item.tajuk || "";
       document.getElementById('inpHari').value = item.hari || "";
       document.getElementById('inpBulan').value = item.bulan || "";
@@ -1544,11 +1863,13 @@
       e.preventDefault();
       if (!window.requireEditAccess("Simpan Perubahan")) return;
       const idVal = document.getElementById('editId').value;
+      const tahunVal = document.getElementById('inpTahun').value || "2027";
       const statusVal = document.getElementById('inpStatus').value;
       const pctVal = parseInt(document.getElementById('inpKemajuan').value || "0", 10);
 
       const payload = {
-        id: idVal || ("act-" + Date.now()),
+        id: idVal || (`act-${tahunVal}-` + Date.now()),
+        tahun: tahunVal,
         tajuk: document.getElementById('inpTajuk').value.trim(),
         hari: document.getElementById('inpHari').value.trim().toUpperCase(),
         bulan: document.getElementById('inpBulan').value.trim().toUpperCase(),
@@ -1567,10 +1888,10 @@
       if (idVal) {
         const idx = jadualData.findIndex(i => i.id === idVal);
         if (idx !== -1) jadualData[idx] = payload;
-        showToast("Aktiviti berjaya dikemas kini.");
+        showToast(`Aktiviti (${tahunVal}) berjaya dikemas kini.`);
       } else {
         jadualData.push(payload);
-        showToast("Aktiviti baharu berjaya ditambah.");
+        showToast(`Aktiviti baharu (${tahunVal}) berjaya ditambah.`);
       }
 
       saveScheduleToStorage();
@@ -1592,28 +1913,32 @@
 
     function resetDefaultSchedule() {
       if (!window.requireEditAccess("Set Semula Jadual")) return;
-      if (confirm("Pulihkan senarai jadual pelaksanaan kepada data asal?")) {
-        jadualData = JSON.parse(JSON.stringify(DEFAULT_JADUAL));
+      if (confirm("Pulihkan senarai jadual pelaksanaan 2026 & 2027 kepada data asal?")) {
+        jadualData = JSON.parse(JSON.stringify(DEFAULT_JADUAL_2026_2027));
+        currentYearFilter = 'SEMUA_TAHUN';
         currentQuarter = 'SEMUA_SUKU';
         onlyHighPriority = false;
         onlyAlerts = false;
         document.getElementById('highPrioritySub').innerText = "Klik untuk tapis keutamaan tinggi";
         document.getElementById('alertFilterSub').innerText = "Klik untuk tapis peringatan tarikh";
         saveScheduleToStorage();
-        renderSchedule();
-        showToast("Jadual telah dipulihkan.");
+        setYearFilter('SEMUA_TAHUN');
+        showToast("Jadual 2026 & 2027 telah dipulihkan.");
       }
     }
 
     function exportScheduleJson() {
-      const blob = new Blob([JSON.stringify(jadualData, null, 2)], { type: "application/json" });
+      const dataToExport = getYearScopedData();
+      const blob = new Blob([JSON.stringify(dataToExport, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "jadual_pelaksanaan_2026.json";
+      a.download = currentYearFilter === 'SEMUA_TAHUN'
+        ? "jadual_pelaksanaan_2026_2027.json"
+        : `jadual_pelaksanaan_${currentYearFilter}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Fail JSON jadual berjaya dimuat turun.");
+      showToast("Fail JSON jadual berjaya dieksport.");
     }
 
     function triggerImportJson() {
@@ -1682,7 +2007,6 @@
         }
         const serverItems = mapRawScheduleArray(arr);
 
-        // Semak jika ada perubahan tempatan (tambah/sunting/padam) yang lebih baharu daripada sync server
         let syncMeta = null;
         try {
           syncMeta = JSON.parse(localStorage.getItem(CENTRAL_SYNC_META_KEY) || "null");
@@ -1693,18 +2017,21 @@
         const localEditedAt = hasLocalEdit ? Date.parse(syncMeta.updatedAt) : 0;
 
         if (!showFeedback && hasLocalEdit && localEditedAt >= lastSyncedAt) {
-          // Kekalkan perubahan tempatan supaya aktiviti baru tidak tertindih oleh JSON lama di GitHub/server
           return;
         }
 
-        jadualData = serverItems;
+        const has2027InServer = serverItems.some(i => detectYearFromItem(i) === '2027');
+        jadualData = has2027InServer
+          ? serverItems
+          : [...serverItems.map(x => ({ ...x, tahun: '2026' })), ...DEFAULT_JADUAL_2026_2027.filter(x => x.tahun === '2027')];
+
         localStorage.setItem(STORAGE_KEY, JSON.stringify(jadualData));
         localStorage.setItem(CENTRAL_SYNC_META_KEY, JSON.stringify({
           mode: "central_json",
           syncedAt: new Date().toISOString()
         }));
         renderSchedule();
-        if (showFeedback) showToast(`Sync berjaya: ${jadualData.length} aktiviti dimuatkan dari GitHub/server.`);
+        if (showFeedback) showToast(`Sync berjaya: ${jadualData.length} aktiviti dimuatkan.`);
       } catch (err) {
         if (showFeedback) showToast("Gagal sync fail JSON dari server.");
       }
