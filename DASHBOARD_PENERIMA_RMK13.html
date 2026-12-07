@@ -1,0 +1,3489 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Senarai Penerima Bantuan RMK13 — Bahagian Perancangan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    // Konfigurasi Tailwind untuk mod gelap berasaskan kelas dan tipografi Plus Jakarta Sans
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-grad:
+        radial-gradient(circle at 8% 10%, rgba(14, 165, 233, 0.16), transparent 38%),
+        radial-gradient(circle at 92% 14%, rgba(16, 185, 129, 0.14), transparent 40%),
+        linear-gradient(150deg, #eff6ff 0%, #f5f3ff 48%, #ecfdf5 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(79, 70, 229, 0.15);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --soft-surface: rgba(248, 250, 252, 0.9);
+    }
+
+    html.dark {
+      --bg-grad:
+        radial-gradient(circle at 12% 12%, rgba(14, 165, 233, 0.20), transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(16, 185, 129, 0.16), transparent 42%),
+        linear-gradient(160deg, #050d1c 0%, #0a1830 55%, #071b26 100%);
+      --card-bg: rgba(15, 23, 42, 0.84);
+      --card-border: rgba(148, 163, 184, 0.20);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --soft-surface: rgba(30, 41, 59, 0.76);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.065);
+    }
+
+    html.dark .glass-card {
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+    }
+
+    .soft-box {
+      background: var(--soft-surface);
+      border: 1px solid var(--card-border);
+    }
+
+    .ambient-orb-1 {
+      position: fixed;
+      top: -12%;
+      left: -8%;
+      width: 48vw;
+      height: 48vw;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, rgba(99, 102, 241, 0.08) 55%, transparent 72%);
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-orb-2 {
+      position: fixed;
+      bottom: -14%;
+      right: -8%;
+      width: 52vw;
+      height: 52vw;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.20) 0%, rgba(245, 158, 11, 0.08) 55%, transparent 72%);
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .rmk-year-tab {
+      position: relative;
+      transition: all 0.22s ease;
+    }
+
+    .rmk-year-tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .rmk-year-tab-active {
+      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 55%, #059669 100%);
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.36);
+      border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(79, 70, 229, 0.55);
+    }
+
+    /* Pastikan butang kawalan di header sentiasa boleh diklik tanpa halangan lapisan */
+    header, header button, header label, header input, header select {
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="custom-scrollbar antialiased">
+  <div class="ambient-orb-1"></div>
+  <div class="ambient-orb-2"></div>
+
+  <div id="app" class="relative z-10 max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Bahagian Header Utama & Butang Kawalan -->
+    <header class="relative z-30 glass-card rounded-3xl p-5 sm:p-6">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <img
+              src="LOGO PERIKANAN UPDATED (2024).png"
+              alt="Logo Jabatan Perikanan Sabah"
+              class="h-11 w-auto rounded-xl bg-white/95 p-1.5 shadow-sm"
+              onerror="this.onerror=null;this.src='https://placehold.co/120x44/0f172a/7dd3fc?text=DOFS+SABAH';"
+            >
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide bg-indigo-600/10 text-indigo-700 dark:text-sky-300 border border-indigo-500/25">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              RMK13 (2026–2030) • BAHAGIAN PERANCANGAN
+            </span>
+            <span id="updatingHeaderBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/50 shadow-sm">
+              <svg class="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span id="updatingHeaderBadgeText">DALAM PENGEMASKINIAN</span>
+            </span>
+            <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+              <span>&#128451;&#65039;</span>
+              <span id="syncStatusBadgeText">Data Sampel / Tempatan</span>
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-r from-slate-900 via-indigo-700 to-sky-700 dark:from-white dark:via-sky-300 dark:to-emerald-300 bg-clip-text text-transparent">
+            Dashboard Senarai Penerima Bantuan RMK13
+          </h1>
+          <p class="text-sm text-slate-600 dark:text-slate-300 max-w-4xl leading-relaxed">
+            Pemantauan bersepadu penerima bantuan perikanan &amp; akuakultur fasa Rancangan Malaysia Ke-13 (<strong>2026–2030</strong>) merangkumi maklumat pengusaha, perlindungan No. Kad Pengenalan awam, profil demografi &amp; kawasan (Daerah, Kampung, Parlimen, DUN), spesifikasi bantuan, nilai (RM) serta pecahan sumber peruntukan <strong class="text-violet-700 dark:text-violet-300">Persekutuan (P21)</strong> dan <strong class="text-emerald-700 dark:text-emerald-300">Negeri (D28)</strong> secara masa nyata melalui Google Sheets.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="toggleUpdatingStatus()"
+            id="btnToggleUpdating"
+            class="relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-black inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/25 hover:brightness-105 transition cursor-pointer"
+            title="Tukar status dashboard antara Dalam Pengemaskinian dan Data Terkini"
+          >
+            <span id="updatingBtnIcon">&#9888;&#65039;</span>
+            <span id="updatingBtnLabel">Status: Dalam Pengemaskinian</span>
+          </button>
+
+          <button
+            type="button"
+            id="btnToggleEditMode"
+            onclick="toggleEditMode()"
+            class="relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 soft-box hover:border-amber-500 transition cursor-pointer"
+            title="Aktifkan atau tutup Mod Sunting Rekod Penerima"
+          >
+            <span id="editModeIcon">&#9998;&#65039;</span>
+            <span id="editModeLabel">Mod Edit: Tutup</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleIcPrivacy()"
+            id="btnToggleIc"
+            class="relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 bg-slate-900 text-amber-300 dark:bg-slate-800 dark:text-amber-300 border border-amber-400/40 hover:scale-[1.01] transition cursor-pointer"
+            title="Buka atau tapis No. Kad Pengenalan penuh dengan kata laluan pentadbir"
+          >
+            <span id="icPrivacyIcon">&#128274;</span>
+            <span id="icPrivacyLabel">Censor IC Aktif (Awam)</span>
+          </button>
+
+          <button
+            type="button"
+            id="btnConnectSheets"
+            onclick="toggleSheetsPanel(event)"
+            class="relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-sky-600 text-white shadow-md shadow-indigo-500/20 hover:brightness-105 transition cursor-pointer select-none"
+          >
+            <span>&#128202;</span>
+            <span>Sambung Google Sheets</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="syncGoogleSheets(true)"
+            class="relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 bg-emerald-600 text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-700 transition cursor-pointer"
+            title="Kemaskini data sekarang daripada Google Sheets"
+          >
+            <span id="syncSpinIcon" class="inline-block">&#128260;</span>
+            <span>Sync Sekarang</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="exportFilteredCsv()"
+            class="relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 soft-box hover:border-indigo-500 transition cursor-pointer"
+          >
+            <span class="text-emerald-600 dark:text-emerald-400">&#128196;</span>
+            <span>Eksport CSV</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="exportFilteredJson()"
+            class="relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 soft-box hover:border-indigo-500 transition cursor-pointer"
+          >
+            <span class="text-indigo-600 dark:text-sky-400">&#128187;</span>
+            <span>Eksport JSON</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            class="relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 soft-box hover:border-indigo-500 transition cursor-pointer"
+            title="Tukar tema cerah / gelap"
+          >
+            <span id="themeIcon">&#127769;</span>
+            <span id="themeLabel">Tema Gelap</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sepanduk Notis Status Pengemaskinian -->
+      <div id="updatingNoticeBanner" class="mt-4 rounded-2xl p-4 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-rose-500/10 border border-amber-500/45 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div id="updatingBannerIconWrap" class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 shadow-sm mt-0.5 font-black text-base">
+            <span id="updatingBannerIcon">&#9888;&#65039;</span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="updatingBannerTitle" class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-900 dark:text-amber-200">
+                NOTIS: DASHBOARD &amp; SENARAI PENERIMA RMK13 SEDANG DALAM PENGEMASKINIAN
+              </span>
+              <span id="updatingBannerMeta" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200">
+                Anggaran Semakan: Fasa Awal RMK13 (2026–2030)
+              </span>
+            </div>
+            <p id="updatingBannerMessage" class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+              Senarai penerima bantuan, nilai peruntukan (P21 / D28), tarikh penyerahan, dan maklumat kawasan sedang dikemas kini serta disahkan oleh Bahagian Perancangan secara berperingkat melalui Google Sheets.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="toggleNoticeEditor()"
+            class="px-3 py-2 rounded-xl text-xs font-extrabold soft-box hover:border-amber-500 transition cursor-pointer"
+          >
+            &#9998;&#65039; Sunting Notis
+          </button>
+          <button
+            type="button"
+            onclick="toggleUpdatingStatus()"
+            id="btnBannerQuickSwitch"
+            class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-600 text-white hover:bg-amber-700 transition cursor-pointer"
+          >
+            Tandakan Selesai Kemaskini
+          </button>
+        </div>
+      </div>
+
+      <!-- Borang Sunting Notis -->
+      <div id="updatingNoticeEditor" class="hidden mt-3 soft-box rounded-2xl p-4 space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+          Tetapan Teks Notis Pengemaskinian
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Tajuk Notis</label>
+            <input type="text" id="inputNoticeTitle" class="w-full px-3 py-2 rounded-xl text-xs soft-box focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Label Fasa / Catatan Ringkas</label>
+            <input type="text" id="inputNoticeMeta" class="w-full px-3 py-2 rounded-xl text-xs soft-box focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Mesej Penjelasan</label>
+            <input type="text" id="inputNoticeMessage" class="w-full px-3 py-2 rounded-xl text-xs soft-box focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="resetNoticeDefaults()" class="px-3 py-1.5 rounded-xl text-xs font-bold soft-box cursor-pointer">
+            Set Semula Teks
+          </button>
+          <button type="button" onclick="saveNoticeSettings()" class="px-4 py-1.5 rounded-xl text-xs font-extrabold bg-amber-600 text-white hover:bg-amber-700 transition cursor-pointer">
+            Simpan Notis
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Sambung Google Sheets & Integrasi Portal -->
+      <div id="sheetsConfigPanel" class="hidden mt-5 pt-5 border-t border-slate-200 dark:border-slate-700/80 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 soft-box rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-indigo-700 dark:text-sky-300 flex items-center gap-2">
+                <span>&#128279;</span> Pautan Real-Time Google Sheets (CSV Published / Export)
+              </h2>
+              <span id="lastSyncedTimestamp" class="text-xs text-slate-500 dark:text-slate-400 font-semibold">
+                Belum diselaraskan dengan Google Sheets
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="url"
+                id="googleSheetUrlInput"
+                placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv atau .../export?format=csv&gid=0"
+                class="flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+              <button
+                type="button"
+                onclick="saveAndSyncSheetsUrl()"
+                class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer shrink-0"
+              >
+                Simpan &amp; Sync
+              </button>
+            </div>
+
+            <div id="sheetsDiagBox" class="hidden rounded-xl p-3 text-[11px] leading-relaxed bg-rose-500/10 border border-rose-500/30 text-rose-800 dark:text-rose-200 space-y-2">
+              <div class="font-extrabold" id="sheetsDiagTitle">Status Sync Google Sheets</div>
+              <div id="sheetsDiagReason"></div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a id="sheetsDirectCsvLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white dark:bg-slate-800 font-bold hover:opacity-90">
+                  &#8599; Buka Pautan CSV di Tab Baharu
+                </a>
+                <label class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold hover:bg-indigo-700 cursor-pointer">
+                  &#128228; Muat Naik Fail CSV
+                  <input type="file" accept=".csv,text/csv" onchange="handleLocalCsvFileUpload(event)" class="hidden">
+                </label>
+                <button type="button" onclick="togglePasteCsvBox()" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold hover:bg-amber-700 cursor-pointer">
+                  &#128203; Tampal Teks CSV
+                </button>
+              </div>
+            </div>
+
+            <div id="pasteCsvPanel" class="hidden rounded-xl p-3 soft-box space-y-2">
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                Tampal kandungan CSV daripada Google Sheets di sini:
+              </label>
+              <textarea id="pasteCsvTextarea" rows="4" placeholder="id_penerima,nama_pengusaha,no_kp,..." class="w-full p-2.5 rounded-xl text-xs font-mono soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="togglePasteCsvBox()" class="px-3 py-1 rounded-lg text-xs font-bold soft-box cursor-pointer">Tutup</button>
+                <button type="button" onclick="applyPastedCsvText()" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">Muatkan CSV</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-bold text-slate-600 dark:text-slate-300">Auto-Refresh Real-Time:</span>
+                <select
+                  id="autoSyncIntervalSelect"
+                  onchange="configureAutoSync()"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold soft-box focus:outline-none"
+                >
+                  <option value="0">Manual Sahaja</option>
+                  <option value="10000" selected>Setiap 10 Saat (Real-Time)</option>
+                  <option value="15000">Setiap 15 Saat</option>
+                  <option value="30000">Setiap 30 Saat</option>
+                  <option value="60000">Setiap 1 Minit</option>
+                  <option value="300000">Setiap 5 Minit</option>
+                </select>
+                <span id="nextSyncCountdown" class="text-slate-500 dark:text-slate-400 font-medium"></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onclick="downloadGoogleSheetsTemplate()"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition cursor-pointer"
+                >
+                  &#11015;&#65039; Muat Turun Templat CSV Sheets
+                </button>
+                <button
+                  type="button"
+                  onclick="loadSampleDataset()"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold soft-box hover:border-indigo-500 transition cursor-pointer"
+                >
+                  &#129514; Pulih Data Sampel
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="soft-box rounded-2xl p-4 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+              <span>&#9881;&#65039;</span> Integrasi Dalam <code class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800">index.html</code>
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Fail ini berdiri sendiri (<code class="font-bold">DASHBOARD_PENERIMA_RMK13_2.html</code>). Masukkan ke dalam portal utama <code class="font-bold">index.html</code> menggunakan <code class="font-bold">&lt;iframe&gt;</code> responsif atau buka terus sebagai modul:
+            </p>
+            <pre class="text-[11px] leading-snug p-2.5 rounded-xl bg-slate-900 text-emerald-300 overflow-x-auto custom-scrollbar"><code>&lt;iframe
+  src="DASHBOARD_PENERIMA_RMK13_2.html"
+  title="Dashboard Penerima RMK13"
+  class="w-full min-h-[1250px] rounded-2xl border-0"
+  loading="lazy"&gt;
+&lt;/iframe&gt;</code></pre>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+              * Di Google Sheets: <strong>File &rarr; Share &rarr; Publish to web &rarr; Comma-separated values (.csv)</strong> dan tampal pautan CSV tersebut di sebelah kiri.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bar Tab Tahun RMK13 (2026–2030) -->
+    <section class="glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 text-indigo-700 dark:text-sky-300">
+            <span>&#128197;</span> Navigasi Pantas Tahun Pelaksanaan RMK13 (2026–2030)
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Pilih tab tahun untuk menapis serta-merta metrik KPI, carta pai, carta daerah, dan senarai penerima mengikut tahun RMK13.
+          </p>
+        </div>
+        <span id="selectedYearTabCaption" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-600/10 text-indigo-700 dark:text-sky-300 border border-indigo-500/20 self-start sm:self-auto">
+          Paparan: Semua Tahun (2026–2030)
+        </span>
+      </div>
+
+      <div id="rmkYearTabsBar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+    </section>
+
+    <!-- Kad Ringkasan KPI -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+      <div class="glass-card rounded-2xl p-5 border-t-4 border-t-indigo-600">
+        <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span>Jumlah Rekod (Ditapis)</span>
+          <span class="text-indigo-600 dark:text-sky-400 text-sm">&#128101;</span>
+        </div>
+        <div id="kpiTotalRecipients" class="text-3xl font-black mt-2">0</div>
+        <div id="kpiTotalRecipientsSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Daripada 0 rekod keseluruhan</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-t-4 border-t-sky-600">
+        <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span>Nilai Keseluruhan Bantuan</span>
+          <span class="text-sky-600 dark:text-sky-400 text-sm">&#128176;</span>
+        </div>
+        <div id="kpiTotalValue" class="text-2xl sm:text-3xl font-black mt-2 text-sky-700 dark:text-sky-300">RM 0.00</div>
+        <div id="kpiTotalValueSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Purata RM 0.00 / rekod</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-t-4 border-t-violet-600">
+        <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span>Persekutuan (P21)</span>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-violet-600/15 text-violet-700 dark:text-violet-300">P21</span>
+        </div>
+        <div id="kpiP21Value" class="text-2xl sm:text-3xl font-black mt-2 text-violet-700 dark:text-violet-300">RM 0.00</div>
+        <div id="kpiP21Count" class="text-xs text-slate-500 dark:text-slate-400 mt-1">0 rekod • 0% nilai</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-t-4 border-t-emerald-600">
+        <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span>Negeri (D28)</span>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-600/15 text-emerald-700 dark:text-emerald-300">D28</span>
+        </div>
+        <div id="kpiD28Value" class="text-2xl sm:text-3xl font-black mt-2 text-emerald-700 dark:text-emerald-300">RM 0.00</div>
+        <div id="kpiD28Count" class="text-xs text-slate-500 dark:text-slate-400 mt-1">0 rekod • 0% nilai</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 border-t-4 border-t-amber-500">
+        <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span>Demografi &amp; Status</span>
+          <span class="text-amber-600 dark:text-amber-300 text-sm">&#128200;</span>
+        </div>
+        <div id="kpiGenderSplit" class="text-xl sm:text-2xl font-black mt-2">0L / 0P</div>
+        <div id="kpiStatusSplit" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Selesai: 0 • Aktif/Proses: 0</div>
+      </div>
+    </section>
+
+    <!-- Pecahan Visual: P21 vs D28 & Taburan Tahun RMK13 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="glass-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider flex items-center gap-2">
+            <span>&#9878;&#65039;</span>
+            Perbandingan Sumber Peruntukan: P21 vs D28
+          </h2>
+          <span id="sourceShareLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400">0% P21 • 0% D28</span>
+        </div>
+
+        <div class="w-full h-4 rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800 flex">
+          <div id="barP21" class="h-full bg-gradient-to-r from-violet-600 to-indigo-500 transition-all duration-500" style="width: 50%"></div>
+          <div id="barD28" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 50%"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="soft-box rounded-2xl p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-violet-700 dark:text-violet-300">Bantuan Persekutuan (P21)</div>
+              <div id="breakdownP21Detail" class="text-sm font-black mt-0.5">RM 0.00 (0)</div>
+            </div>
+            <button
+              type="button"
+              onclick="quickFilterSource('P21')"
+              class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-violet-600/15 text-violet-700 dark:text-violet-300 hover:bg-violet-600/25 transition cursor-pointer shrink-0"
+            >
+              Tapis P21
+            </button>
+          </div>
+          <div class="soft-box rounded-2xl p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">Bantuan Negeri (D28)</div>
+              <div id="breakdownD28Detail" class="text-sm font-black mt-0.5">RM 0.00 (0)</div>
+            </div>
+            <button
+              type="button"
+              onclick="quickFilterSource('D28')"
+              class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/25 transition cursor-pointer shrink-0"
+            >
+              Tapis D28
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider flex items-center gap-2">
+            <span>&#128202;</span>
+            Taburan Nilai Bantuan Mengikut Tahun RMK13 (2026–2030)
+          </h2>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Klik baris untuk tapis</span>
+        </div>
+        <div id="yearBreakdownList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Carta Pai & Analitik Komposisi RMK13 -->
+    <section class="glass-card rounded-3xl p-5 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-700/80 pb-3.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-black uppercase tracking-wider flex items-center gap-2">
+            <span>&#129383;</span>
+            Carta Pai Komposisi Sumber, Status &amp; Tahun RMK13
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Klik mana-mana keratan carta pai untuk menapis senarai secara langsung mengikut sumber peruntukan, status penyaluran, atau tahun RMK13.
+          </p>
+        </div>
+        <span id="pieChartsSummaryPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 self-start sm:self-auto">
+          3 Carta Pai Interaktif
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Carta Pai 1: Pecahan Sumber Peruntukan (P21 vs D28) -->
+        <div class="soft-box rounded-2xl p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+              Pai 1: Sumber (P21 vs D28)
+            </span>
+            <span id="pieSourceMeta" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Nilai (RM)</span>
+          </div>
+          <div class="relative w-full h-[240px]">
+            <canvas id="sourcePieChart"></canvas>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 text-center font-semibold">
+            Klik keratan P21 atau D28 untuk menapis sumber peruntukan
+          </div>
+        </div>
+
+        <!-- Carta Pai 2: Status Penyaluran Bantuan -->
+        <div class="soft-box rounded-2xl p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              Pai 2: Status Penyaluran
+            </span>
+            <span id="pieStatusMeta" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Bil. Rekod</span>
+          </div>
+          <div class="relative w-full h-[240px]">
+            <canvas id="statusPieChart"></canvas>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 text-center font-semibold">
+            Klik keratan status untuk menapis rekod mengikut status
+          </div>
+        </div>
+
+        <!-- Carta Pai 3: Taburan Nilai Mengikut Tahun RMK13 (2026–2030) -->
+        <div class="soft-box rounded-2xl p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-sky-300">
+              Pai 3: Taburan Tahun (2026–2030)
+            </span>
+            <span id="pieYearMeta" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Nilai (RM)</span>
+          </div>
+          <div class="relative w-full h-[240px]">
+            <canvas id="yearPieChart"></canvas>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 text-center font-semibold">
+            Klik keratan tahun untuk memilih tab tahun berkenaan
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Daerah & Carta Visual Bersepadu -->
+    <section class="glass-card rounded-3xl p-5 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-700/80 pb-3.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-black uppercase tracking-wider flex items-center gap-2">
+            <span>&#128205;</span>
+            Ringkasan Daerah &amp; Carta Taburan Bantuan RMK13
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Klik kad atau bar daerah untuk menapis senarai penerima secara pantas. Tukar mod carta mengikut metrik yang diperlukan.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button
+            type="button"
+            id="btnChartMetricValue"
+            onclick="setDistrictChartMetric('VALUE')"
+            class="px-3 py-1.5 rounded-xl font-extrabold bg-indigo-600 text-white shadow-sm transition cursor-pointer"
+          >
+            Carta: Nilai (RM)
+          </button>
+          <button
+            type="button"
+            id="btnChartMetricCount"
+            onclick="setDistrictChartMetric('COUNT')"
+            class="px-3 py-1.5 rounded-xl font-extrabold soft-box hover:border-indigo-500 transition cursor-pointer"
+          >
+            Carta: Bil. Rekod
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+        <!-- Carta Bar Bertindih Pecahan P21 vs D28 Mengikut Daerah -->
+        <div class="xl:col-span-6 soft-box rounded-2xl p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-sky-300">
+              &#128202; Pecahan P21 vs D28 Mengikut Daerah
+            </span>
+            <span id="districtChartSubtitle" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              Nilai Peruntukan (RM)
+            </span>
+          </div>
+          <div class="relative w-full h-[270px]">
+            <canvas id="districtStackedChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Carta Donat Taburan Keseluruhan Mengikut Daerah -->
+        <div class="xl:col-span-6 soft-box rounded-2xl p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              &#127855; Perkongsian Mengikut Daerah
+            </span>
+            <span id="districtDonutSummary" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              0 Daerah Aktif
+            </span>
+          </div>
+          <div class="relative w-full h-[270px]">
+            <canvas id="districtShareChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kad Ringkasan Setiap Daerah -->
+      <div id="districtSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Bar Carian & Penapis Berbilang Kriteria -->
+    <section class="glass-card rounded-3xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-sm font-black uppercase tracking-wider flex items-center gap-2">
+            <span>&#128269;</span> Carian &amp; Penapis Terperinci
+          </span>
+          <span id="activeFilterCount" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-600/10 text-indigo-700 dark:text-sky-300 border border-indigo-500/20">
+            0 penapis aktif
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold soft-box hover:border-rose-500 hover:text-rose-600 dark:hover:text-rose-300 transition cursor-pointer self-start sm:self-auto"
+        >
+          &#10006; Kosongkan Semua Penapis
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <div class="sm:col-span-2 lg:col-span-2">
+          <label for="searchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            Carian Kata Kunci
+          </label>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="applyFiltersAndRender()"
+            placeholder="Cari nama, ID, No. KP, kampung, bantuan, spesifikasi..."
+            class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+        </div>
+
+        <div>
+          <label for="filterDaerah" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            Daerah
+          </label>
+          <select id="filterDaerah" onchange="handleCascadingLocationChange('daerah')" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Semua Daerah</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterParlimen" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            Parlimen
+          </label>
+          <select id="filterParlimen" onchange="handleCascadingLocationChange('parlimen')" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Semua Parlimen</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterDun" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            DUN
+          </label>
+          <select id="filterDun" onchange="applyFiltersAndRender()" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Semua DUN</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterSumber" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            Sumber Peruntukan
+          </label>
+          <select id="filterSumber" onchange="applyFiltersAndRender()" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Semua (P21 &amp; D28)</option>
+            <option value="P21">Persekutuan (P21)</option>
+            <option value="D28">Negeri (D28)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label for="filterTahun" class="font-bold text-slate-500 dark:text-slate-400">Tahun RMK13:</label>
+          <select id="filterTahun" onchange="handleYearSelectChange()" class="px-3 py-1.5 rounded-xl font-bold soft-box focus:outline-none">
+            <option value="ALL">Semua Tahun (2026–2030)</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+          </select>
+
+          <label for="filterJantina" class="font-bold text-slate-500 dark:text-slate-400 ml-1">Jantina:</label>
+          <select id="filterJantina" onchange="applyFiltersAndRender()" class="px-3 py-1.5 rounded-xl font-bold soft-box focus:outline-none">
+            <option value="ALL">Semua</option>
+            <option value="Lelaki">Lelaki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+
+          <label for="filterStatus" class="font-bold text-slate-500 dark:text-slate-400 ml-1">Status:</label>
+          <select id="filterStatus" onchange="applyFiltersAndRender()" class="px-3 py-1.5 rounded-xl font-bold soft-box focus:outline-none">
+            <option value="ALL">Semua Status</option>
+            <option value="Selesai Disalurkan">Selesai Disalurkan</option>
+            <option value="Dalam Proses">Dalam Proses</option>
+            <option value="Diluluskan">Diluluskan</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <label for="sortOrder" class="font-bold text-slate-500 dark:text-slate-400">Susun:</label>
+          <select id="sortOrder" onchange="applyFiltersAndRender()" class="px-3 py-1.5 rounded-xl font-bold soft-box focus:outline-none">
+            <option value="YEAR_DESC">Tahun Terkini dahulu</option>
+            <option value="VALUE_DESC">Nilai Bantuan Tertinggi</option>
+            <option value="VALUE_ASC">Nilai Bantuan Terendah</option>
+            <option value="NAME_ASC">Nama Pengusaha (A–Z)</option>
+            <option value="DAERAH_ASC">Daerah (A–Z)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jadual Senarai Penerima -->
+    <section class="glass-card rounded-3xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-black tracking-tight flex items-center gap-2">
+            <span>&#128203;</span>
+            Senarai Rekod Penerima Bantuan RMK13
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Klik mana-mana baris untuk melihat maklumat penuh penerima. Aktifkan <strong>Mod Edit</strong> di atas untuk menambah, menyunting, atau memadam rekod secara langsung.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            id="btnAddRecipientRow"
+            onclick="openEditRecipientModal(-1)"
+            class="hidden px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition cursor-pointer"
+          >
+            + Tambah Penerima Baharu
+          </button>
+          <div id="tableSummaryPill" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-indigo-600/10 text-indigo-700 dark:text-sky-300 border border-indigo-500/20">
+            Memaparkan 0 rekod
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse min-w-[1440px]">
+          <thead>
+            <tr class="bg-slate-900/[0.04] dark:bg-slate-800/75 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+              <th class="py-3.5 px-4">Pengusaha &amp; ID</th>
+              <th class="py-3.5 px-3">No. KP (Censor)</th>
+              <th class="py-3.5 px-3">No. Telefon</th>
+              <th class="py-3.5 px-3">Umur / Jantina</th>
+              <th class="py-3.5 px-3">Daerah &amp; Kampung</th>
+              <th class="py-3.5 px-3">Parlimen / DUN</th>
+              <th class="py-3.5 px-3">Bantuan Diterima &amp; Spesifikasi</th>
+              <th class="py-3.5 px-3 text-center">Tahun</th>
+              <th class="py-3.5 px-3 text-center">Sumber</th>
+              <th class="py-3.5 px-3">Penyerahan &amp; Catatan</th>
+              <th class="py-3.5 px-3 text-right">Nilai Bantuan (RM)</th>
+              <th class="py-3.5 px-4 text-right">Jumlah Penerima (RM)</th>
+              <th id="editActionHeader" class="hidden py-3.5 px-3 text-center">Tindakan Edit</th>
+            </tr>
+          </thead>
+          <tbody id="recipientsTableBody" class="divide-y divide-slate-200/70 dark:divide-slate-700/60 text-xs sm:text-[13px]"></tbody>
+        </table>
+      </div>
+
+      <!-- Keadaan Kosong Jika Tiada Rekod Sepadan -->
+      <div id="emptyStateBox" class="hidden p-10 text-center space-y-2">
+        <div class="text-2xl">&#128269;</div>
+        <div class="text-sm font-extrabold text-slate-800 dark:text-slate-100">Tiada rekod penerima ditemui</div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Cuba ubah kata kunci carian atau kosongkan penapis yang sedang aktif.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Butiran Penuh Penerima -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target===this)closeDetailModal()">
+    <div class="glass-card w-full max-w-2xl rounded-3xl p-6 space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalRecipientId" class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-indigo-600/15 text-indigo-700 dark:text-sky-300"></span>
+            <span id="modalSourceBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-violet-600/15 text-violet-700 dark:text-violet-300"></span>
+            <span id="modalStatusBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300"></span>
+          </div>
+          <h3 id="modalName" class="text-xl font-black mt-1.5"></h3>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="w-9 h-9 rounded-xl soft-box flex items-center justify-center hover:border-rose-500 hover:text-rose-600 transition cursor-pointer font-bold">
+          &#10005;
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">No. Kad Pengenalan</div>
+          <div id="modalIc" class="font-mono font-extrabold text-sm mt-1"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">No. Telefon Hubungi</div>
+          <div id="modalPhone" class="font-extrabold text-sm mt-1"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Umur &amp; Jantina</div>
+          <div id="modalAgeGender" class="font-extrabold text-sm mt-1"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Tahun Pelaksanaan RMK13</div>
+          <div id="modalYear" class="font-extrabold text-sm mt-1"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5 sm:col-span-2">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Daerah &amp; Kampung</div>
+          <div id="modalLocation" class="font-extrabold text-sm mt-1"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Parlimen</div>
+          <div id="modalParliament" class="font-extrabold text-sm mt-1"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">DUN</div>
+          <div id="modalDun" class="font-extrabold text-sm mt-1"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5 sm:col-span-2">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Bantuan Diterima</div>
+          <div id="modalAidName" class="font-extrabold text-sm mt-1"></div>
+          <div class="text-[11px] font-bold uppercase text-slate-400 mt-3">Spesifikasi Bantuan</div>
+          <div id="modalSpec" class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Tarikh Penyerahan</div>
+          <div id="modalDeliveryDate" class="font-extrabold text-sm mt-1"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Catatan Pegawai</div>
+          <div id="modalOfficerNote" class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-1"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-200 dark:border-slate-700">
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Nilai Rekod Ini</div>
+          <div id="modalSingleValue" class="text-base font-black text-sky-700 dark:text-sky-300 mt-0.5"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Bil. Bantuan Penerima</div>
+          <div id="modalRecipientRecordCount" class="text-base font-black mt-0.5"></div>
+        </div>
+        <div class="soft-box rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Jumlah Keseluruhan Penerima</div>
+          <div id="modalCumulativeValue" class="text-base font-black text-emerald-700 dark:text-emerald-300 mt-0.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kata Laluan Pentadbir untuk Buka No. KP -->
+  <div id="adminPassModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target===this)closeAdminPassModal()">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase bg-amber-500/20 text-amber-800 dark:text-amber-200">
+            Kawalan Privasi No. KP
+          </span>
+          <h3 class="text-lg font-black mt-1">Pengesahan Pentadbir</h3>
+        </div>
+        <button type="button" onclick="closeAdminPassModal()" class="w-8 h-8 rounded-xl soft-box flex items-center justify-center font-bold cursor-pointer">
+          &#10005;
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        Masukkan kata laluan pentadbir untuk memaparkan No. Kad Pengenalan penuh bagi sesi semasa.
+      </p>
+      <form onsubmit="submitAdminPasscode(event)" class="space-y-3">
+        <input
+          type="password"
+          id="adminPassInput"
+          placeholder="Masukkan kata laluan pentadbir..."
+          class="w-full px-3.5 py-2.5 rounded-xl text-sm font-bold soft-box focus:outline-none focus:ring-2 focus:ring-amber-500"
+        >
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeAdminPassModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold soft-box cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 hover:bg-amber-400 transition cursor-pointer">Buka No. KP</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Sunting / Tambah Rekod Penerima (Mod Edit) -->
+  <div id="editRecipientModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm p-4 flex items-center justify-center" onclick="if(event.target===this)closeEditRecipientModal()">
+    <div class="glass-card w-full max-w-3xl rounded-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-black bg-amber-500/20 text-amber-900 dark:text-amber-200">
+            MOD EDIT REKOD RMK13
+          </span>
+          <h3 id="editModalTitle" class="text-xl font-black mt-1">Sunting Maklumat Penerima</h3>
+        </div>
+        <button type="button" onclick="closeEditRecipientModal()" class="w-9 h-9 rounded-xl soft-box flex items-center justify-center hover:border-rose-500 hover:text-rose-600 transition cursor-pointer font-bold">
+          &#10005;
+        </button>
+      </div>
+
+      <form onsubmit="saveEditedRecipient(event)" class="space-y-4 text-xs">
+        <input type="hidden" id="editRecordIndex" value="-1">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">ID Penerima</label>
+            <input type="text" id="editFieldId" required class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Nama Pengusaha / Penerima</label>
+            <input type="text" id="editFieldNama" required class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">No. Kad Pengenalan</label>
+            <input type="text" id="editFieldNoKp" placeholder="870314-12-5431" class="w-full px-3 py-2 rounded-xl font-mono font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">No. Telefon</label>
+            <input type="text" id="editFieldTelefon" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Umur</label>
+            <input type="number" min="1" max="125" id="editFieldUmur" placeholder="Auto dari KP" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Jantina</label>
+            <select id="editFieldJantina" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Lelaki">Lelaki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Daerah</label>
+            <input type="text" id="editFieldDaerah" required class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Kampung / Kawasan</label>
+            <input type="text" id="editFieldKampung" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Parlimen</label>
+            <input type="text" id="editFieldParlimen" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">DUN</label>
+            <input type="text" id="editFieldDun" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Bantuan Diterima</label>
+            <input type="text" id="editFieldBantuan" required class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Tahun RMK13</label>
+            <select id="editFieldTahun" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Sumber Peruntukan</label>
+            <select id="editFieldSumber" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="P21">Persekutuan (P21)</option>
+              <option value="D28">Negeri (D28)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Nilai Bantuan (RM)</label>
+            <input type="number" step="0.01" min="0" id="editFieldNilai" required class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Status Penyaluran</label>
+            <select id="editFieldStatus" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Selesai Disalurkan">Selesai Disalurkan</option>
+              <option value="Dalam Proses">Dalam Proses</option>
+              <option value="Diluluskan">Diluluskan</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Tarikh Penyerahan</label>
+            <input type="text" id="editFieldTarikh" placeholder="2026-05-20" class="w-full px-3 py-2 rounded-xl font-bold soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Spesifikasi Bantuan</label>
+            <textarea id="editFieldSpesifikasi" rows="2" class="w-full px-3 py-2 rounded-xl font-medium soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 dark:text-slate-400 mb-1">Catatan Pegawai</label>
+            <textarea id="editFieldCatatan" rows="2" class="w-full px-3 py-2 rounded-xl font-medium soft-box focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">
+            Perubahan disimpan ke cache tempatan serta mengemas kini KPI, carta &amp; jadual secara langsung.
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeEditRecipientModal()" class="px-3.5 py-2 rounded-xl font-bold soft-box cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl font-extrabold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">Simpan Rekod</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-extrabold shadow-xl border border-sky-400/40 opacity-0 translate-y-3 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    // Kunci penyimpanan setempat (localStorage) bagi tetapan dan data cache
+    const STORAGE_KEYS = {
+      THEME: "dofs_rmk13_theme_v1",
+      SHEET_URL: "dofs_rmk13_sheet_url_v1",
+      AUTO_SYNC: "dofs_rmk13_auto_sync_v1",
+      CACHED_ROWS: "dofs_rmk13_cached_rows_v1",
+      UPDATING_STATE: "dofs_rmk13_updating_state_v1"
+    };
+
+    // Pautan eksport CSV lalai daripada hamparan Google Sheets RMK13
+    const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/13JhmM9AJhFF2MpTv-Rif8EnVcaSHi58RjGncU1scNuc/export?format=csv&gid=0";
+
+    const RMK13_YEARS = ["2026", "2027", "2028", "2029", "2030"];
+
+    // Tetapan lalai notis status pengemaskinian dashboard
+    const DEFAULT_UPDATING_STATE = {
+      isUpdating: true,
+      title: "NOTIS: DASHBOARD & SENARAI PENERIMA RMK13 SEDANG DALAM PENGEMASKINIAN",
+      meta: "Anggaran Semakan: Fasa RMK13 (2026–2030)",
+      message: "Senarai penerima bantuan, nilai peruntukan (P21 / D28), tarikh penyerahan, dan maklumat kawasan sedang dikemas kini serta disahkan oleh Bahagian Perancangan secara berperingkat melalui Google Sheets."
+    };
+
+    let updatingState = { ...DEFAULT_UPDATING_STATE };
+
+    // Kata laluan pentadbir untuk membuka No. Kad Pengenalan penuh
+    const ADMIN_IC_PASSCODE = "Atikah101209";
+
+    // Data sampel RMK13 (2026–2030) apabila belum disambungkan ke Google Sheets
+    const SAMPLE_RMK13_DATA = [
+      {
+        id: "RMK13-001",
+        nama: "Awangku Mohd Hafiz bin Pg. Salleh",
+        noKp: "870314-12-5431",
+        noTelefon: "019-842 3110",
+        umur: null,
+        jantina: "Lelaki",
+        daerah: "Papar",
+        kampung: "Kg. Kuala Papar",
+        parlimen: "P.175 Papar",
+        dun: "N.29 Pantai Manis",
+        bantuan: "Enjin Sangkut 4-Lejang & Peralatan Menangkap Ikan",
+        tahun: "2026",
+        spesifikasi: "Enjin sangkut 40HP (1 unit), pukat hanyut monofilamen (3 gulung) & jaket keselamatan (2 unit)",
+        tarikhPenyerahan: "2026-03-18",
+        catatanPegawai: "Borang penerimaan & gambar peralatan lengkap direkodkan.",
+        nilai: 18500.00,
+        sumber: "P21",
+        status: "Selesai Disalurkan"
+      },
+      {
+        id: "RMK13-002",
+        nama: "Dayangku Nurul Ain binti Awang Damit",
+        noKp: "920821-12-6124",
+        noTelefon: "013-559 8821",
+        umur: null,
+        jantina: "Perempuan",
+        daerah: "Tuaran",
+        kampung: "Kg. Tambalang",
+        parlimen: "P.172 Tuaran",
+        dun: "N.14 Tamparuli",
+        bantuan: "Sistem Sangkar Terapung HDPE & Benih Ikan Siakap",
+        tahun: "2026",
+        spesifikasi: "1 set sangkar terapung 4 petak (3m x 3m setiap petak) + 2,500 ekor benih ikan siakap saiz 3 inci",
+        tarikhPenyerahan: "2026-04-09",
+        catatanPegawai: "Semakan tapak sangkar telah dibuat bersama pegawai daerah.",
+        nilai: 24800.00,
+        sumber: "D28",
+        status: "Selesai Disalurkan"
+      },
+      {
+        id: "RMK13-003",
+        nama: "Joseph bin Majin",
+        noKp: "791105-12-5889",
+        noTelefon: "016-810 4492",
+        umur: null,
+        jantina: "Lelaki",
+        daerah: "Kudat",
+        kampung: "Kg. Tanjung Kapor",
+        parlimen: "P.167 Kudat",
+        dun: "N.02 Tanjong Kapor",
+        bantuan: "Peralatan Pemprosesan Hasil Laut & Peti Sejuk Beku",
+        tahun: "2026",
+        spesifikasi: "Chest freezer 500L (2 unit), mesin pembungkus vakum gred makanan & meja keluli tahan karat",
+        tarikhPenyerahan: "",
+        catatanPegawai: "Menunggu jadual penghantaran pembekal ke premis pemprosesan.",
+        nilai: 14200.00,
+        sumber: "P21",
+        status: "Dalam Proses"
+      },
+      {
+        id: "RMK13-004",
+        nama: "Siti Rahmah binti Abdullah",
+        noKp: "940219-12-5210",
+        noTelefon: "014-371 9045",
+        umur: null,
+        jantina: "Perempuan",
+        daerah: "Semporna",
+        kampung: "Kg. Bubul Lama",
+        parlimen: "P.189 Semporna",
+        dun: "N.64 Sulabayan",
+        bantuan: "Pakej Penanaman Rumpai Laut Komersial",
+        tahun: "2027",
+        spesifikasi: "Tali utama, pelampung, anak benih rumpai laut Kappaphycus & rak pengeringan solar",
+        tarikhPenyerahan: "",
+        catatanPegawai: "Diluluskan dalam senarai agihan awal tahun 2027.",
+        nilai: 11600.00,
+        sumber: "D28",
+        status: "Diluluskan"
+      },
+      {
+        id: "RMK13-005",
+        nama: "Mohd Azri bin Kassim",
+        noKp: "840610-12-5773",
+        noTelefon: "019-890 1277",
+        umur: null,
+        jantina: "Lelaki",
+        daerah: "Sandakan",
+        kampung: "Kg. Batu Sapi",
+        parlimen: "P.185 Batu Sapi",
+        dun: "N.53 Sekong",
+        bantuan: "Bantuan Pembaikan Vesel & Alat Navigasi GPS/Sonar",
+        tahun: "2027",
+        spesifikasi: "Cat anti-fouling, kayu & gentian kaca pembaikan badan vesel serta GPS Fishfinder bersepadu",
+        tarikhPenyerahan: "",
+        catatanPegawai: "Sebutharga komponen vesel sedang disemak unit teknikal.",
+        nilai: 29500.00,
+        sumber: "P21",
+        status: "Dalam Proses"
+      },
+      {
+        id: "RMK13-006",
+        nama: "Roslina binti Gani",
+        noKp: "891230-12-6042",
+        noTelefon: "011-2644 7780",
+        umur: null,
+        jantina: "Perempuan",
+        daerah: "Kota Belud",
+        kampung: "Kg. Kuala Abai",
+        parlimen: "P.169 Kota Belud",
+        dun: "N.11 Kadamaian",
+        bantuan: "Kolam Ternakan Udang Putih / Ikan Air Tawar",
+        tahun: "2028",
+        spesifikasi: "Penggalian & penstabilan 2 unit kolam tanah (20m x 40m) + kincir air aerator & makanan permulaan",
+        tarikhPenyerahan: "",
+        catatanPegawai: "Perancangan tapak kolam dalam semakan kesesuaian tanah.",
+        nilai: 21400.00,
+        sumber: "D28",
+        status: "Diluluskan"
+      },
+      {
+        id: "RMK13-007",
+        nama: "Awangku Mohd Hafiz bin Pg. Salleh",
+        noKp: "870314-12-5431",
+        noTelefon: "019-842 3110",
+        umur: null,
+        jantina: "Lelaki",
+        daerah: "Papar",
+        kampung: "Kg. Kuala Papar",
+        parlimen: "P.175 Papar",
+        dun: "N.29 Pantai Manis",
+        bantuan: "Peti Ais Simpanan Ikan Berinsulasi (Insulated Fish Box)",
+        tahun: "2028",
+        spesifikasi: "2 unit kotak simpanan ikan berinsulasi kapasiti 200kg setiap unit untuk mengekalkan kesegaran tangkapan",
+        tarikhPenyerahan: "",
+        catatanPegawai: "Bantuan tambahan susulan prestasi pendaratan pengusaha.",
+        nilai: 4600.00,
+        sumber: "D28",
+        status: "Diluluskan"
+      },
+      {
+        id: "RMK13-008",
+        nama: "Datu Amirul bin Datu Osman",
+        noKp: "830917-12-5621",
+        noTelefon: "017-821 5534",
+        umur: null,
+        jantina: "Lelaki",
+        daerah: "Lahad Datu",
+        kampung: "Kg. Silam",
+        parlimen: "P.188 Lahad Datu",
+        dun: "N.62 Silam",
+        bantuan: "Sistem Akuakultur Bersirkulasi Tertutup (RAS) Kerapu",
+        tahun: "2029",
+        spesifikasi: "Tangki kultur RAS, penapis biologi, pam sirkulasi & 3,000 ekor benih ikan kerapu hibrid",
+        tarikhPenyerahan: "",
+        catatanPegawai: "Projek perintis peningkatan produktiviti akuakultur 2029.",
+        nilai: 32000.00,
+        sumber: "P21",
+        status: "Diluluskan"
+      },
+      {
+        id: "RMK13-009",
+        nama: "Norhayati binti Jumat",
+        noKp: "910412-12-5984",
+        noTelefon: "013-884 2190",
+        umur: null,
+        jantina: "Perempuan",
+        daerah: "Keningau",
+        kampung: "Kg. Bingkor",
+        parlimen: "P.180 Keningau",
+        dun: "N.40 Bingkor",
+        bantuan: "Pakej Ternakan Ikan Air Tawar & Tangki Polietilena",
+        tahun: "2030",
+        spesifikasi: "4 unit tangki bulat HDPE (3,000L setiap unit), sistem pengudaraan & benih ikan patin/tilapia",
+        tarikhPenyerahan: "",
+        catatanPegawai: "Perancangan sasaran pengembangan akuakultur pedalaman 2030.",
+        nilai: 16400.00,
+        sumber: "D28",
+        status: "Diluluskan"
+      }
+    ];
+
+    let allRecipients = [];
+    let filteredRecipients = [];
+    let icUnmasked = false;
+    let editModeActive = false;
+    let autoSyncTimerId = null;
+    let countdownTimerId = null;
+    let nextSyncAt = null;
+    let districtChartMetric = "VALUE";
+    let districtStackedChartInstance = null;
+    let districtShareChartInstance = null;
+    let sourcePieChartInstance = null;
+    let statusPieChartInstance = null;
+    let yearPieChartInstance = null;
+
+    // Memaparkan notis ringkas di sudut bawah kanan
+    function showToast(message) {
+      const el = document.getElementById("toastBanner");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove("opacity-0", "translate-y-3");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        el.classList.remove("opacity-100", "translate-y-0");
+        el.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    // Memuatkan status pengemaskinian daripada localStorage
+    function loadUpdatingState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.UPDATING_STATE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          updatingState = {
+            ...DEFAULT_UPDATING_STATE,
+            ...parsed,
+            isUpdating: parsed.isUpdating !== undefined ? Boolean(parsed.isUpdating) : true
+          };
+        }
+      } catch (e) {}
+      renderUpdatingState();
+    }
+
+    // Menyimpan status pengemaskinian ke localStorage
+    function saveUpdatingState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.UPDATING_STATE, JSON.stringify(updatingState));
+      } catch (e) {}
+    }
+
+    // Mengemas kini paparan lencana dan sepanduk status pengemaskinian
+    function renderUpdatingState() {
+      const badge = document.getElementById("updatingHeaderBadge");
+      const badgeText = document.getElementById("updatingHeaderBadgeText");
+      const btnIcon = document.getElementById("updatingBtnIcon");
+      const btnLabel = document.getElementById("updatingBtnLabel");
+      const banner = document.getElementById("updatingNoticeBanner");
+      const iconWrap = document.getElementById("updatingBannerIconWrap");
+      const bannerIcon = document.getElementById("updatingBannerIcon");
+      const bannerTitle = document.getElementById("updatingBannerTitle");
+      const bannerMeta = document.getElementById("updatingBannerMeta");
+      const bannerMsg = document.getElementById("updatingBannerMessage");
+      const quickSwitch = document.getElementById("btnBannerQuickSwitch");
+
+      const active = Boolean(updatingState.isUpdating);
+
+      if (badge && badgeText) {
+        if (active) {
+          badge.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/50 shadow-sm";
+          badgeText.textContent = "DALAM PENGEMASKINIAN";
+        } else {
+          badge.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 border border-emerald-500/50 shadow-sm";
+          badgeText.textContent = "DATA DIKEMAS KINI";
+        }
+      }
+
+      if (btnIcon && btnLabel) {
+        if (active) {
+          btnIcon.innerHTML = "&#9888;&#65039;";
+          btnLabel.textContent = "Status: Dalam Pengemaskinian";
+        } else {
+          btnIcon.innerHTML = "&#9989;";
+          btnLabel.textContent = "Status: Data Terkini";
+        }
+      }
+
+      if (banner && iconWrap && bannerIcon && bannerTitle && bannerMeta && bannerMsg && quickSwitch) {
+        if (active) {
+          banner.className = "mt-4 rounded-2xl p-4 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-rose-500/10 border border-amber-500/45 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3";
+          iconWrap.className = "w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 shadow-sm mt-0.5 font-black text-base";
+          bannerIcon.innerHTML = "&#9888;&#65039;";
+          bannerTitle.className = "text-xs sm:text-sm font-black uppercase tracking-wider text-amber-900 dark:text-amber-200";
+          bannerMeta.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200";
+          quickSwitch.className = "px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-600 text-white hover:bg-amber-700 transition cursor-pointer";
+          quickSwitch.textContent = "Tandakan Selesai Kemaskini";
+        } else {
+          banner.className = "mt-4 rounded-2xl p-4 bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-sky-500/10 border border-emerald-500/45 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3";
+          iconWrap.className = "w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center shrink-0 shadow-sm mt-0.5 font-black text-base";
+          bannerIcon.innerHTML = "&#9989;";
+          bannerTitle.className = "text-xs sm:text-sm font-black uppercase tracking-wider text-emerald-900 dark:text-emerald-200";
+          bannerMeta.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-900 dark:text-emerald-200";
+          quickSwitch.className = "px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer";
+          quickSwitch.textContent = "Aktifkan Mod Pengemaskinian";
+        }
+
+        bannerTitle.textContent = updatingState.title || DEFAULT_UPDATING_STATE.title;
+        bannerMeta.textContent = updatingState.meta || DEFAULT_UPDATING_STATE.meta;
+        bannerMsg.textContent = updatingState.message || DEFAULT_UPDATING_STATE.message;
+      }
+
+      const inputTitle = document.getElementById("inputNoticeTitle");
+      const inputMeta = document.getElementById("inputNoticeMeta");
+      const inputMsg = document.getElementById("inputNoticeMessage");
+      if (inputTitle && document.activeElement !== inputTitle) inputTitle.value = updatingState.title || "";
+      if (inputMeta && document.activeElement !== inputMeta) inputMeta.value = updatingState.meta || "";
+      if (inputMsg && document.activeElement !== inputMsg) inputMsg.value = updatingState.message || "";
+    }
+
+    function toggleUpdatingStatus() {
+      updatingState.isUpdating = !updatingState.isUpdating;
+      saveUpdatingState();
+      renderUpdatingState();
+      showToast(
+        updatingState.isUpdating
+          ? "Status dashboard ditukar kepada Dalam Pengemaskinian."
+          : "Status dashboard ditukar kepada Data Terkini."
+      );
+    }
+
+    function toggleNoticeEditor() {
+      const editor = document.getElementById("updatingNoticeEditor");
+      if (!editor) return;
+      editor.classList.toggle("hidden");
+      renderUpdatingState();
+    }
+
+    function saveNoticeSettings() {
+      const titleVal = (document.getElementById("inputNoticeTitle")?.value || "").trim();
+      const metaVal = (document.getElementById("inputNoticeMeta")?.value || "").trim();
+      const msgVal = (document.getElementById("inputNoticeMessage")?.value || "").trim();
+
+      updatingState = {
+        ...updatingState,
+        title: titleVal || DEFAULT_UPDATING_STATE.title,
+        meta: metaVal || DEFAULT_UPDATING_STATE.meta,
+        message: msgVal || DEFAULT_UPDATING_STATE.message
+      };
+      saveUpdatingState();
+      renderUpdatingState();
+      document.getElementById("updatingNoticeEditor")?.classList.add("hidden");
+      showToast("Tetapan teks notis berjaya disimpan.");
+    }
+
+    function resetNoticeDefaults() {
+      updatingState = {
+        ...DEFAULT_UPDATING_STATE,
+        isUpdating: updatingState.isUpdating
+      };
+      saveUpdatingState();
+      renderUpdatingState();
+      showToast("Teks notis telah ditetapkan semula kepada asal.");
+    }
+
+    // Menyeragamkan struktur medan setiap baris rekod penerima (sokongan lajur BM & EN)
+    function normalizeRecord(item, index) {
+      const pickField = (keys, fallback = "") => {
+        for (const k of keys) {
+          if (item[k] !== undefined && item[k] !== null && String(item[k]).trim() !== "") {
+            return String(item[k]).trim();
+          }
+        }
+        return fallback;
+      };
+
+      const nama = pickField([
+        "nama", "nama_pengusaha", "nama_penerima", "pengusaha", "penerima",
+        "beneficiary_name", "recipient_name", "applicant_name", "name"
+      ], `Penerima ${index + 1}`);
+
+      const noKp = pickField([
+        "noKp", "no_kp", "nokp", "no_kad_pengenalan", "kad_pengenalan",
+        "ic", "ic_no", "ic_number", "nric", "mykad"
+      ], "");
+
+      const noTelefon = pickField([
+        "noTelefon", "no_telefon", "no_telefon_hubungi", "no_tel", "telefon",
+        "phone", "phone_no", "phone_number", "tel", "contact", "contact_no", "hubungi"
+      ], "-");
+
+      const jantina = normalizeGender(pickField([
+        "jantina", "gender", "sex", "jantina_penerima"
+      ], "Lelaki"));
+
+      const umur = computeAge({
+        umur: pickField(["umur", "age", "umur_penerima"], ""),
+        noKp
+      });
+
+      const daerah = pickField([
+        "daerah", "district", "daerah_pelaksanaan", "nama_daerah"
+      ], "Tidak Dinyatakan");
+
+      const kampung = pickField([
+        "kampung", "kg", "kampung_kawasan", "kawasan", "lokasi",
+        "village", "kampung_desa"
+      ], "-");
+
+      const parlimen = pickField([
+        "parlimen", "parliament", "kawasan_parlimen", "parlimen_p"
+      ], "-");
+
+      const dun = pickField([
+        "dun", "n", "kawasan_dun", "dun_n", "state_constituency"
+      ], "-");
+
+      const bantuan = pickField([
+        "bantuan", "senarai_bantuan", "bantuan_diterima", "jenis_bantuan",
+        "nama_bantuan", "program", "projek", "skim", "aid", "assistance", "grant"
+      ], "-");
+
+      const tahun = pickField([
+        "tahun", "tahun_rmk13", "tahun_pelaksanaan", "tahun_bantuan", "year", "rmk13_year"
+      ], "2026");
+
+      const spesifikasi = pickField([
+        "spesifikasi", "spec", "spesifikasi_bantuan", "butiran_bantuan",
+        "butiran", "kadar_spesifikasi", "specification", "details", "description"
+      ], "-");
+
+      const tarikhPenyerahan = pickField([
+        "tarikhPenyerahan", "tarikh_penyerahan", "tarikh_agihan", "tarikh_serahan",
+        "tarikh", "delivery_date", "date_delivered", "date"
+      ], "");
+
+      const catatanPegawai = pickField([
+        "catatanPegawai", "catatan_pegawai", "catatan", "ulasan", "ulasan_pegawai",
+        "remarks", "note", "notes", "officer_note"
+      ], "-");
+
+      const rawNilai = pickField([
+        "nilai", "nilai_bantuan", "nilai_rm", "jumlah_bantuan", "jumlah_rm",
+        "jumlah", "kos", "kos_bantuan", "peruntukan", "peruntukan_rm",
+        "amount", "value", "cost", "allocation"
+      ], "0");
+      const nilai = parseCurrency(rawNilai);
+
+      const sumber = normalizeSource(pickField([
+        "sumber", "sumber_peruntukan", "sumber_dana", "peruntukan_sumber",
+        "kod_peruntukan", "p21_d28", "source", "funding_source", "fund"
+      ], "P21"));
+
+      const status = pickField([
+        "status", "status_bantuan", "status_penyaluran", "status_pelaksanaan",
+        "status_semasa", "progress", "state"
+      ], "Selesai Disalurkan");
+
+      const id = pickField([
+        "id", "id_penerima", "id_rekod", "no_rujukan", "rujukan",
+        "bil", "recipient_id", "record_id", "ref_no"
+      ], `RMK13-${String(index + 1).padStart(3, "0")}`);
+
+      return {
+        id,
+        nama,
+        noKp,
+        noTelefon,
+        umur,
+        jantina,
+        daerah,
+        kampung,
+        parlimen,
+        dun,
+        bantuan,
+        tahun,
+        spesifikasi,
+        tarikhPenyerahan,
+        catatanPegawai,
+        nilai,
+        sumber,
+        status
+      };
+    }
+
+    // Parser CSV menyokong tanda petik berganda, koma di dalam teks, dan baris baru
+    function parseCsvText(csvText) {
+      const text = String(csvText || "").replace(/^\uFEFF/, "");
+      const rows = [];
+      let currentRow = [];
+      let currentField = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const nextCh = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && nextCh === '"') {
+            currentField += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            currentField += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            currentRow.push(currentField);
+            currentField = "";
+          } else if (ch === "\r" && nextCh === "\n") {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+          } else {
+            currentField += ch;
+          }
+        }
+      }
+
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField);
+        rows.push(currentRow);
+      }
+
+      const nonEmptyRows = rows.filter(r => r.some(cell => String(cell || "").trim() !== ""));
+      if (nonEmptyRows.length < 2) return [];
+
+      const headers = nonEmptyRows[0].map(h =>
+        String(h || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "_")
+          .replace(/^_|_$/g, "")
+      );
+
+      const records = [];
+      for (let r = 1; r < nonEmptyRows.length; r++) {
+        const cells = nonEmptyRows[r];
+        const obj = {};
+        headers.forEach((key, idx) => {
+          if (key) obj[key] = cells[idx] !== undefined ? cells[idx] : "";
+        });
+        records.push(normalizeRecord(obj, r - 1));
+      }
+      return records;
+    }
+
+    // Membuka / menutup drawer Sambung Google Sheets
+    function toggleSheetsPanel(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const panel = document.getElementById("sheetsConfigPanel");
+      if (!panel) {
+        showToast("Panel Sambung Google Sheets tidak ditemui.");
+        return;
+      }
+      const willOpen = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !willOpen);
+      panel.style.display = willOpen ? "block" : "none";
+      if (willOpen) {
+        try {
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (e) {}
+      }
+    }
+
+    window.toggleSheetsPanel = toggleSheetsPanel;
+
+    function saveAndSyncSheetsUrl() {
+      const input = document.getElementById("googleSheetUrlInput");
+      const rawUrl = (input ? input.value : "").trim();
+      if (!rawUrl) {
+        showToast("Sila masukkan pautan CSV Google Sheets terlebih dahulu.");
+        return;
+      }
+      const normalizedUrl = normalizeGoogleSheetCsvUrl(rawUrl);
+      if (input && normalizedUrl !== rawUrl) {
+        input.value = normalizedUrl;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.SHEET_URL, normalizedUrl);
+      } catch (e) {}
+      configureAutoSync();
+      syncGoogleSheets(true);
+    }
+
+    // Menukar pelbagai format pautan Google Sheets kepada pautan CSV yang serasi
+    function normalizeGoogleSheetCsvUrl(rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      if (!trimmed) return "";
+
+      try {
+        const parsed = new URL(trimmed);
+
+        if (parsed.pathname.includes("/pub")) {
+          const gid = parsed.searchParams.get("gid");
+          const out = (parsed.searchParams.get("output") || "").toLowerCase();
+          if (out === "csv") {
+            return gid ? `${parsed.origin}${parsed.pathname}?gid=${encodeURIComponent(gid)}&single=true&output=csv` : `${parsed.origin}${parsed.pathname}?output=csv`;
+          }
+          const csvPath = parsed.pathname.replace(/\/pubhtml\/?$/i, "/pub");
+          return gid
+            ? `${parsed.origin}${csvPath}?gid=${encodeURIComponent(gid)}&single=true&output=csv`
+            : `${parsed.origin}${csvPath}?output=csv`;
+        }
+
+        const docMatch = parsed.pathname.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        if (docMatch && docMatch[1] && !docMatch[1].startsWith("2PACX")) {
+          const sheetId = docMatch[1];
+          const gid = parsed.searchParams.get("gid") || (parsed.hash && parsed.hash.match(/gid=([0-9]+)/)?.[1]) || "0";
+          return `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${encodeURIComponent(gid)}`;
+        }
+      } catch (e) {}
+
+      if (/\/pubhtml/i.test(trimmed)) {
+        const [basePart, queryPart] = trimmed.split("?");
+        const cleanBase = basePart.replace(/\/pubhtml\/?$/i, "/pub");
+        const params = new URLSearchParams(queryPart || "");
+        params.set("output", "csv");
+        if (!params.has("single")) params.set("single", "true");
+        return `${cleanBase}?${params.toString()}`;
+      }
+
+      return trimmed;
+    }
+
+    // Cubaan muat turun CSV melalui JSONP Google Visualization
+    function fetchCsvViaJsonp(baseCsvUrl, timeoutMs = 8000) {
+      return new Promise((resolve, reject) => {
+        try {
+          const parsed = new URL(baseCsvUrl);
+          const pubMatch = parsed.pathname.match(/\/spreadsheets\/d\/e\/([a-zA-Z0-9-_]+)\/pub/);
+          const docMatch = parsed.pathname.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+          const gid = parsed.searchParams.get("gid") || "0";
+
+          let gvizBase = "";
+          if (pubMatch && pubMatch[1]) {
+            gvizBase = `https://docs.google.com/spreadsheets/d/e/${pubMatch[1]}/gviz/tq`;
+          } else if (docMatch && docMatch[1] && !docMatch[1].startsWith("2PACX")) {
+            gvizBase = `https://docs.google.com/spreadsheets/d/${docMatch[1]}/gviz/tq`;
+          } else {
+            reject(new Error("Pautan tidak menyokong gviz JSONP"));
+            return;
+          }
+
+          const cbName = `__dofsGvizCb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+          const scriptEl = document.createElement("script");
+          let settled = false;
+
+          const cleanup = () => {
+            if (timer) clearTimeout(timer);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            if (scriptEl && scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+          };
+
+          const timer = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              reject(new Error("Tamat masa JSONP gviz"));
+            }
+          }, timeoutMs);
+
+          window[cbName] = function (payload) {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            try {
+              const cols = (payload?.table?.cols || []).map(c => String(c.label || c.id || "").trim());
+              const rows = payload?.table?.rows || [];
+              if (!cols.length && !rows.length) {
+                reject(new Error("Respons gviz kosong"));
+                return;
+              }
+              const csvEscape = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+              const lines = [];
+              if (cols.some(Boolean)) {
+                lines.push(cols.map(csvEscape).join(","));
+              }
+              rows.forEach(r => {
+                const cells = (r?.c || []).map(cell => {
+                  if (!cell) return "";
+                  return cell.f !== undefined && cell.f !== null ? cell.f : (cell.v ?? "");
+                });
+                lines.push(cells.map(csvEscape).join(","));
+              });
+              resolve(lines.join("\n"));
+            } catch (err) {
+              reject(err);
+            }
+          };
+
+          scriptEl.onerror = () => {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              reject(new Error("Ralat memuatkan skrip JSONP gviz"));
+            }
+          };
+
+          scriptEl.src = `${gvizBase}?gid=${encodeURIComponent(gid)}&tqx=${encodeURIComponent(`out:json;responseHandler:${cbName}`)}&_ts=${Date.now()}`;
+          document.body.appendChild(scriptEl);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    // Mengambil data CSV Google Sheets dengan sokongan normalisasi URL, JSONP gviz & proxy sandaran
+    async function syncGoogleSheets(showFeedback = false) {
+      const urlInput = document.getElementById("googleSheetUrlInput");
+      let savedUrl = "";
+      try {
+        savedUrl = localStorage.getItem(STORAGE_KEYS.SHEET_URL) || "";
+      } catch (e) {}
+      const rawSheetUrl = (urlInput ? urlInput.value : savedUrl).trim();
+
+      if (!rawSheetUrl) {
+        if (showFeedback) {
+          showToast("Tiada pautan Google Sheets ditetapkan. Sedang guna data sampel.");
+        }
+        return;
+      }
+
+      const sheetUrl = normalizeGoogleSheetCsvUrl(rawSheetUrl);
+      if (urlInput && sheetUrl !== rawSheetUrl) {
+        urlInput.value = sheetUrl;
+        try {
+          localStorage.setItem(STORAGE_KEYS.SHEET_URL, sheetUrl);
+        } catch (e) {}
+      }
+
+      const spinIcon = document.getElementById("syncSpinIcon");
+      const diagBox = document.getElementById("sheetsDiagBox");
+      const diagTitle = document.getElementById("sheetsDiagTitle");
+      const diagReason = document.getElementById("sheetsDiagReason");
+      const directLink = document.getElementById("sheetsDirectCsvLink");
+
+      if (directLink) directLink.href = sheetUrl;
+      if (spinIcon) spinIcon.classList.add("animate-spin");
+
+      const sep = sheetUrl.includes("?") ? "&" : "?";
+      const directFetchUrl = `${sheetUrl}${sep}_ts=${Date.now()}`;
+
+      const fetchCandidates = [
+        { label: "Terus (Google Sheets CSV)", url: directFetchUrl },
+        { label: "Proxy Sandaran (AllOrigins)", url: `https://api.allorigins.win/raw?url=${encodeURIComponent(directFetchUrl)}` },
+        { label: "Proxy Sandaran (CodeTabs)", url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(directFetchUrl)}` },
+        { label: "Proxy Sandaran (CorsProxy)", url: `https://corsproxy.io/?${encodeURIComponent(directFetchUrl)}` }
+      ];
+
+      let csvText = null;
+      let usedSource = "";
+      let lastErrorMsg = "";
+
+      try {
+        const jsonpCsv = await fetchCsvViaJsonp(sheetUrl, 7500);
+        if (jsonpCsv && jsonpCsv.trim()) {
+          csvText = jsonpCsv;
+          usedSource = "Google Sheets (gviz JSONP)";
+        }
+      } catch (jsonpErr) {
+        lastErrorMsg = jsonpErr && jsonpErr.message ? jsonpErr.message : String(jsonpErr);
+      }
+
+      if (!csvText) {
+        for (const candidate of fetchCandidates) {
+          try {
+            const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 9000) : null;
+            const response = await fetch(candidate.url, {
+              cache: "no-store",
+              signal: controller ? controller.signal : undefined
+            });
+            if (timeoutId) clearTimeout(timeoutId);
+
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+            const text = await response.text();
+            const trimmed = text.trim();
+            if (!trimmed || /^<!doctype html>|<html[\s>]/i.test(trimmed)) {
+              throw new Error("Respons bukan CSV sah");
+            }
+            csvText = text;
+            usedSource = candidate.label;
+            break;
+          } catch (err) {
+            lastErrorMsg = err && err.message ? err.message : String(err);
+          }
+        }
+      }
+
+      try {
+        if (!csvText) {
+          throw new Error(lastErrorMsg || "Gagal mengambil data CSV daripada pelayan.");
+        }
+
+        const parsedRows = parseCsvText(csvText);
+        if (!parsedRows.length) {
+          throw new Error("Fail CSV kosong atau tiada baris data selepas baris tajuk.");
+        }
+
+        allRecipients = parsedRows;
+        try {
+          localStorage.setItem(STORAGE_KEYS.CACHED_ROWS, JSON.stringify(allRecipients));
+        } catch (e) {}
+        if (diagBox) {
+          diagBox.classList.add("hidden");
+          diagBox.style.display = "none";
+        }
+
+        const nowStr = new Date().toLocaleTimeString("ms-MY", { hour12: true });
+        const badge = document.getElementById("syncStatusBadge");
+        const badgeText = document.getElementById("syncStatusBadgeText");
+        const lastSynced = document.getElementById("lastSyncedTimestamp");
+        if (badge && badgeText) {
+          badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30";
+          badgeText.textContent = `Live Google Sheets (${allRecipients.length})`;
+        }
+        if (lastSynced) {
+          lastSynced.textContent = `Dikemaskini pada ${nowStr} (${usedSource})`;
+        }
+
+        populateLocationFilters();
+        applyFiltersAndRender();
+        if (showFeedback) {
+          showToast(`Berjaya sync ${allRecipients.length} rekod (${usedSource}).`);
+        }
+      } catch (err) {
+        console.warn("Google Sheets sync issue:", err);
+        const hasCachedRows = allRecipients.length > 0 && Array.isArray(filteredRecipients);
+        const is403 = /403/i.test(String(err && err.message || ""));
+        const isBackgroundAutoSync = !showFeedback && hasCachedRows;
+
+        if (isBackgroundAutoSync) {
+          if (diagBox) {
+            diagBox.classList.add("hidden");
+            diagBox.style.display = "none";
+          }
+          const lastSynced = document.getElementById("lastSyncedTimestamp");
+          if (lastSynced && !lastSynced.textContent.includes("Menunggu cubaan semula")) {
+            lastSynced.textContent = `${lastSynced.textContent} • Menunggu cubaan semula auto-sync`;
+          }
+        } else if (diagBox && diagTitle && diagReason) {
+          diagBox.classList.remove("hidden");
+          diagBox.style.display = "block";
+          diagTitle.textContent = hasCachedRows
+            ? `Sync Berkala Terhenti Sementara (${err.message || "Ralat Rangkaian / CORS"}) — Data Terakhir Kekal Dipaparkan`
+            : `Gagal Sync Automatik (${err.message || "Ralat Rangkaian / CORS"})`;
+          diagReason.innerHTML = is403
+            ? "Pelayan mengembalikan <strong>HTTP 403 (Forbidden)</strong>. Pastikan hamparan Google Sheets telah diterbitkan umum melalui <strong>File &rarr; Share &rarr; Publish to web &rarr; Comma-separated values (.csv)</strong>. Anda juga boleh memuat naik fail <strong>.csv</strong> atau menampal teks CSV secara terus."
+            : "Pelayar atau rangkaian menyekat permintaan langsung/proksi ke pautan CSV Google Sheets. Anda boleh menguji pautan di tab baharu, memuat naik fail <strong>.csv</strong>, atau menampal teks CSV secara terus.";
+        }
+        if (showFeedback) {
+          showToast("Gagal sync Google Sheets. Lihat butiran diagnostik dalam panel Sambung Google Sheets.");
+        }
+      } finally {
+        if (spinIcon) spinIcon.classList.remove("animate-spin");
+        scheduleCountdownDisplay();
+      }
+    }
+
+    function togglePasteCsvBox() {
+      const box = document.getElementById("pasteCsvPanel");
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function applyPastedCsvText() {
+      const raw = (document.getElementById("pasteCsvTextarea")?.value || "").trim();
+      if (!raw) {
+        showToast("Sila tampal teks CSV terlebih dahulu.");
+        return;
+      }
+      const parsed = parseCsvText(raw);
+      if (!parsed.length) {
+        showToast("Teks CSV tidak mengandungi baris rekod yang sah.");
+        return;
+      }
+      allRecipients = parsed;
+      try {
+        localStorage.setItem(STORAGE_KEYS.CACHED_ROWS, JSON.stringify(allRecipients));
+      } catch (e) {}
+      document.getElementById("sheetsDiagBox")?.classList.add("hidden");
+      document.getElementById("pasteCsvPanel")?.classList.add("hidden");
+      const badge = document.getElementById("syncStatusBadge");
+      const badgeText = document.getElementById("syncStatusBadgeText");
+      if (badge && badgeText) {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-800 dark:text-sky-300 border border-sky-500/30";
+        badgeText.textContent = `CSV Dimuatkan (${allRecipients.length})`;
+      }
+      populateLocationFilters();
+      applyFiltersAndRender();
+      showToast(`Berjaya memuatkan ${allRecipients.length} rekod daripada CSV.`);
+    }
+
+    function handleLocalCsvFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const text = String(e.target?.result || "");
+        const ta = document.getElementById("pasteCsvTextarea");
+        if (ta) ta.value = text;
+        applyPastedCsvText();
+      };
+      reader.readAsText(file, "UTF-8");
+      event.target.value = "";
+    }
+
+    function configureAutoSync() {
+      const sel = document.getElementById("autoSyncIntervalSelect");
+      const intervalMs = sel ? parseInt(sel.value, 10) : 10000;
+      try {
+        localStorage.setItem(STORAGE_KEYS.AUTO_SYNC, String(intervalMs));
+      } catch (e) {}
+
+      if (autoSyncTimerId) {
+        clearInterval(autoSyncTimerId);
+        autoSyncTimerId = null;
+      }
+      if (countdownTimerId) {
+        clearInterval(countdownTimerId);
+        countdownTimerId = null;
+      }
+
+      const countdownEl = document.getElementById("nextSyncCountdown");
+      if (!intervalMs || intervalMs <= 0) {
+        nextSyncAt = null;
+        if (countdownEl) countdownEl.textContent = "Mod manual";
+        return;
+      }
+
+      nextSyncAt = Date.now() + intervalMs;
+      autoSyncTimerId = setInterval(() => {
+        const hasUrl = Boolean((document.getElementById("googleSheetUrlInput")?.value || "").trim());
+        if (hasUrl && !editModeActive) {
+          syncGoogleSheets(false);
+        }
+        nextSyncAt = Date.now() + intervalMs;
+      }, intervalMs);
+
+      countdownTimerId = setInterval(scheduleCountdownDisplay, 1000);
+      scheduleCountdownDisplay();
+    }
+
+    function scheduleCountdownDisplay() {
+      const countdownEl = document.getElementById("nextSyncCountdown");
+      const hasUrl = Boolean((document.getElementById("googleSheetUrlInput")?.value || "").trim());
+      if (!countdownEl) return;
+      if (!hasUrl) {
+        countdownEl.textContent = "Masukkan pautan CSV untuk auto-sync";
+        return;
+      }
+      if (!nextSyncAt) {
+        countdownEl.textContent = "";
+        return;
+      }
+      const remSec = Math.max(0, Math.ceil((nextSyncAt - Date.now()) / 1000));
+      countdownEl.textContent = `• Sync seterusnya dalam ${remSec}s`;
+    }
+
+    // Mengaktifkan atau menutup Mod Edit rekod penerima
+    function toggleEditMode() {
+      editModeActive = !editModeActive;
+      const btn = document.getElementById("btnToggleEditMode");
+      const label = document.getElementById("editModeLabel");
+      const addBtn = document.getElementById("btnAddRecipientRow");
+      const actionTh = document.getElementById("editActionHeader");
+
+      if (btn && label) {
+        if (editModeActive) {
+          btn.className = "relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 bg-amber-500 text-slate-950 border border-amber-300 shadow-md transition cursor-pointer";
+          label.textContent = "Mod Edit: Aktif";
+        } else {
+          btn.className = "relative z-30 px-3.5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 soft-box hover:border-amber-500 transition cursor-pointer";
+          label.textContent = "Mod Edit: Tutup";
+        }
+      }
+
+      if (addBtn) {
+        addBtn.classList.toggle("hidden", !editModeActive);
+      }
+      if (actionTh) {
+        actionTh.classList.toggle("hidden", !editModeActive);
+      }
+
+      renderTable();
+      showToast(
+        editModeActive
+          ? "Mod Edit diaktifkan. Anda boleh menambah, menyunting, atau memadam rekod."
+          : "Mod Edit ditutup. Auto-sync Google Sheets diteruskan."
+      );
+    }
+
+    // Membuka modal tambah atau sunting rekod penerima
+    function openEditRecipientModal(filteredIndex) {
+      if (!editModeActive) {
+        toggleEditMode();
+      }
+      const modal = document.getElementById("editRecipientModal");
+      const titleEl = document.getElementById("editModalTitle");
+      const idxInput = document.getElementById("editRecordIndex");
+      if (!modal || !idxInput) return;
+
+      if (filteredIndex < 0 || !filteredRecipients[filteredIndex]) {
+        if (titleEl) titleEl.textContent = "Tambah Rekod Penerima RMK13 Baharu";
+        idxInput.value = "-1";
+        document.getElementById("editFieldId").value = `RMK13-${String(allRecipients.length + 1).padStart(3, "0")}`;
+        document.getElementById("editFieldNama").value = "";
+        document.getElementById("editFieldNoKp").value = "";
+        document.getElementById("editFieldTelefon").value = "";
+        document.getElementById("editFieldUmur").value = "";
+        document.getElementById("editFieldJantina").value = "Lelaki";
+        document.getElementById("editFieldDaerah").value = "";
+        document.getElementById("editFieldKampung").value = "";
+        document.getElementById("editFieldParlimen").value = "";
+        document.getElementById("editFieldDun").value = "";
+        document.getElementById("editFieldBantuan").value = "";
+        document.getElementById("editFieldTahun").value = RMK13_YEARS.includes(document.getElementById("filterTahun")?.value)
+          ? document.getElementById("filterTahun").value
+          : "2026";
+        document.getElementById("editFieldSumber").value = "P21";
+        document.getElementById("editFieldNilai").value = "0.00";
+        document.getElementById("editFieldStatus").value = "Selesai Disalurkan";
+        document.getElementById("editFieldTarikh").value = "";
+        document.getElementById("editFieldSpesifikasi").value = "";
+        document.getElementById("editFieldCatatan").value = "";
+      } else {
+        const target = filteredRecipients[filteredIndex];
+        const actualIdx = allRecipients.indexOf(target);
+        if (titleEl) titleEl.textContent = `Sunting Rekod: ${target.nama}`;
+        idxInput.value = String(actualIdx);
+        document.getElementById("editFieldId").value = target.id || "";
+        document.getElementById("editFieldNama").value = target.nama || "";
+        document.getElementById("editFieldNoKp").value = target.noKp || "";
+        document.getElementById("editFieldTelefon").value = target.noTelefon || "";
+        document.getElementById("editFieldUmur").value = target.umur !== null && target.umur !== undefined ? String(target.umur) : "";
+        document.getElementById("editFieldJantina").value = target.jantina || "Lelaki";
+        document.getElementById("editFieldDaerah").value = target.daerah || "";
+        document.getElementById("editFieldKampung").value = target.kampung || "";
+        document.getElementById("editFieldParlimen").value = target.parlimen || "";
+        document.getElementById("editFieldDun").value = target.dun || "";
+        document.getElementById("editFieldBantuan").value = target.bantuan || "";
+        document.getElementById("editFieldTahun").value = RMK13_YEARS.includes(String(target.tahun)) ? String(target.tahun) : "2026";
+        document.getElementById("editFieldSumber").value = target.sumber || "P21";
+        document.getElementById("editFieldNilai").value = Number(target.nilai || 0).toFixed(2);
+        document.getElementById("editFieldStatus").value = target.status || "Selesai Disalurkan";
+        document.getElementById("editFieldTarikh").value = target.tarikhPenyerahan || "";
+        document.getElementById("editFieldSpesifikasi").value = target.spesifikasi || "";
+        document.getElementById("editFieldCatatan").value = target.catatanPegawai || "";
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeEditRecipientModal() {
+      document.getElementById("editRecipientModal")?.classList.add("hidden");
+    }
+
+    // Menyimpan rekod baharu atau perubahan rekod sedia ada
+    function saveEditedRecipient(event) {
+      event.preventDefault();
+      const idx = parseInt(document.getElementById("editRecordIndex")?.value ?? "-1", 10);
+      const rawRecord = {
+        id: document.getElementById("editFieldId")?.value || "",
+        nama: document.getElementById("editFieldNama")?.value || "",
+        noKp: document.getElementById("editFieldNoKp")?.value || "",
+        noTelefon: document.getElementById("editFieldTelefon")?.value || "-",
+        umur: document.getElementById("editFieldUmur")?.value || "",
+        jantina: document.getElementById("editFieldJantina")?.value || "Lelaki",
+        daerah: document.getElementById("editFieldDaerah")?.value || "Tidak Dinyatakan",
+        kampung: document.getElementById("editFieldKampung")?.value || "-",
+        parlimen: document.getElementById("editFieldParlimen")?.value || "-",
+        dun: document.getElementById("editFieldDun")?.value || "-",
+        bantuan: document.getElementById("editFieldBantuan")?.value || "-",
+        tahun: document.getElementById("editFieldTahun")?.value || "2026",
+        sumber: document.getElementById("editFieldSumber")?.value || "P21",
+        nilai: document.getElementById("editFieldNilai")?.value || "0",
+        status: document.getElementById("editFieldStatus")?.value || "Selesai Disalurkan",
+        tarikhPenyerahan: document.getElementById("editFieldTarikh")?.value || "",
+        spesifikasi: document.getElementById("editFieldSpesifikasi")?.value || "-",
+        catatanPegawai: document.getElementById("editFieldCatatan")?.value || "-"
+      };
+
+      const normalized = normalizeRecord(rawRecord, idx >= 0 ? idx : allRecipients.length);
+      if (idx >= 0 && idx < allRecipients.length) {
+        allRecipients[idx] = normalized;
+        showToast(`Rekod ${normalized.id} berjaya dikemas kini.`);
+      } else {
+        allRecipients.unshift(normalized);
+        showToast(`Rekod baharu ${normalized.id} berjaya ditambah.`);
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.CACHED_ROWS, JSON.stringify(allRecipients));
+      } catch (e) {}
+
+      closeEditRecipientModal();
+      populateLocationFilters();
+      applyFiltersAndRender();
+    }
+
+    // Memadam rekod daripada senarai semasa dalam Mod Edit
+    function deleteRecipientRecord(event, filteredIndex) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const target = filteredRecipients[filteredIndex];
+      if (!target) return;
+      const actualIdx = allRecipients.indexOf(target);
+      if (actualIdx < 0) return;
+
+      allRecipients.splice(actualIdx, 1);
+      try {
+        localStorage.setItem(STORAGE_KEYS.CACHED_ROWS, JSON.stringify(allRecipients));
+      } catch (e) {}
+
+      populateLocationFilters();
+      applyFiltersAndRender();
+      showToast(`Rekod ${target.id} telah dipadam.`);
+    }
+
+    function loadSampleDataset() {
+      allRecipients = SAMPLE_RMK13_DATA.map((item, idx) => normalizeRecord(item, idx));
+      try {
+        localStorage.removeItem(STORAGE_KEYS.CACHED_ROWS);
+      } catch (e) {}
+      const badge = document.getElementById("syncStatusBadge");
+      const badgeText = document.getElementById("syncStatusBadgeText");
+      if (badge && badgeText) {
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30";
+        badgeText.textContent = `Data Sampel RMK13 (${allRecipients.length})`;
+      }
+      populateLocationFilters();
+      applyFiltersAndRender();
+      showToast("Data sampel RMK13 (2026–2030) dimuatkan.");
+    }
+
+    // Mengisi pilihan penapis lokasi berangkai (Daerah -> Parlimen -> DUN)
+    function populateLocationFilters() {
+      const daerahSel = document.getElementById("filterDaerah");
+      const parlimenSel = document.getElementById("filterParlimen");
+      const dunSel = document.getElementById("filterDun");
+
+      const prevDaerah = daerahSel.value || "ALL";
+      const prevParlimen = parlimenSel.value || "ALL";
+      const prevDun = dunSel.value || "ALL";
+
+      const daerahList = [...new Set(allRecipients.map(r => r.daerah).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ms"));
+      daerahSel.innerHTML = `<option value="ALL">Semua Daerah</option>` + daerahList.map(d => `<option value="${escapeAttr(d)}">${escapeHtml(d)}</option>`).join("");
+      daerahSel.value = daerahList.includes(prevDaerah) ? prevDaerah : "ALL";
+
+      const poolForParlimen = allRecipients.filter(r => daerahSel.value === "ALL" || r.daerah === daerahSel.value);
+      const parlimenList = [...new Set(poolForParlimen.map(r => r.parlimen).filter(p => p && p !== "-"))].sort((a, b) => a.localeCompare(b, "ms"));
+      parlimenSel.innerHTML = `<option value="ALL">Semua Parlimen</option>` + parlimenList.map(p => `<option value="${escapeAttr(p)}">${escapeHtml(p)}</option>`).join("");
+      parlimenSel.value = parlimenList.includes(prevParlimen) ? prevParlimen : "ALL";
+
+      const poolForDun = poolForParlimen.filter(r => parlimenSel.value === "ALL" || r.parlimen === parlimenSel.value);
+      const dunList = [...new Set(poolForDun.map(r => r.dun).filter(d => d && d !== "-"))].sort((a, b) => a.localeCompare(b, "ms"));
+      dunSel.innerHTML = `<option value="ALL">Semua DUN</option>` + dunList.map(d => `<option value="${escapeAttr(d)}">${escapeHtml(d)}</option>`).join("");
+      dunSel.value = dunList.includes(prevDun) ? prevDun : "ALL";
+    }
+
+    function handleCascadingLocationChange(level) {
+      if (level === "daerah") {
+        document.getElementById("filterParlimen").value = "ALL";
+        document.getElementById("filterDun").value = "ALL";
+      } else if (level === "parlimen") {
+        document.getElementById("filterDun").value = "ALL";
+      }
+      populateLocationFilters();
+      applyFiltersAndRender();
+    }
+
+    // Memilih tab tahun 2026–2030 atau ALL dan menyelaras penapis tahun
+    function selectRmkYearTab(yearValue) {
+      const tahunSel = document.getElementById("filterTahun");
+      if (tahunSel) {
+        tahunSel.value = yearValue || "ALL";
+      }
+      applyFiltersAndRender();
+    }
+
+    function handleYearSelectChange() {
+      applyFiltersAndRender();
+    }
+
+    // Melukis bar tab 2026–2030 dengan jumlah nilai dan bilangan rekod bagi setiap tahun
+    function renderRmkYearTabs() {
+      const barEl = document.getElementById("rmkYearTabsBar");
+      const captionEl = document.getElementById("selectedYearTabCaption");
+      if (!barEl) return;
+
+      const activeYear = document.getElementById("filterTahun")?.value || "ALL";
+      if (captionEl) {
+        captionEl.textContent = activeYear === "ALL"
+          ? "Paparan: Semua Tahun RMK13 (2026–2030)"
+          : `Paparan: Tahun RMK13 ${activeYear}`;
+      }
+
+      const allCount = allRecipients.length;
+      const allSum = allRecipients.reduce((s, r) => s + Number(r.nilai || 0), 0);
+
+      const tabsData = [
+        {
+          value: "ALL",
+          label: "Semua Tahun",
+          subLabel: "2026–2030",
+          count: allCount,
+          amount: allSum
+        },
+        ...RMK13_YEARS.map(yr => {
+          const rows = allRecipients.filter(r => String(r.tahun).trim() === yr);
+          return {
+            value: yr,
+            label: `Tahun ${yr}`,
+            subLabel: "RMK13",
+            count: rows.length,
+            amount: rows.reduce((s, r) => s + Number(r.nilai || 0), 0)
+          };
+        })
+      ];
+
+      barEl.innerHTML = tabsData.map(tab => {
+        const isActive = activeYear === tab.value;
+        return `
+          <button
+            type="button"
+            onclick="selectRmkYearTab('${escapeAttr(tab.value)}')"
+            class="rmk-year-tab text-left rounded-2xl p-3.5 border cursor-pointer ${
+              isActive
+                ? "rmk-year-tab-active"
+                : "soft-box hover:border-indigo-400"
+            }"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-black tracking-tight">${escapeHtml(tab.label)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                isActive
+                  ? "bg-white/20 text-white"
+                  : "bg-indigo-600/10 text-indigo-700 dark:text-sky-300"
+              }">
+                ${tab.count} rekod
+              </span>
+            </div>
+            <div class="text-sm font-black mt-1.5 ${isActive ? "text-white" : "text-slate-900 dark:text-white"}">
+              ${formatRm(tab.amount)}
+            </div>
+            <div class="text-[10px] font-semibold mt-0.5 ${isActive ? "text-white/85" : "text-slate-500 dark:text-slate-400"}">
+              ${escapeHtml(tab.subLabel)}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function quickFilterSource(src) {
+      const sel = document.getElementById("filterSumber");
+      sel.value = sel.value === src ? "ALL" : src;
+      applyFiltersAndRender();
+    }
+
+    function quickFilterStatus(statusVal) {
+      const sel = document.getElementById("filterStatus");
+      sel.value = sel.value === statusVal ? "ALL" : statusVal;
+      applyFiltersAndRender();
+    }
+
+    function resetAllFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("filterDaerah").value = "ALL";
+      document.getElementById("filterParlimen").value = "ALL";
+      document.getElementById("filterDun").value = "ALL";
+      document.getElementById("filterTahun").value = "ALL";
+      document.getElementById("filterSumber").value = "ALL";
+      document.getElementById("filterJantina").value = "ALL";
+      document.getElementById("filterStatus").value = "ALL";
+      document.getElementById("sortOrder").value = "YEAR_DESC";
+      populateLocationFilters();
+      applyFiltersAndRender();
+      showToast("Semua penapis telah dikosongkan.");
+    }
+
+    function getCumulativeValueByRecipient(rows) {
+      const map = new Map();
+      rows.forEach(r => {
+        const key = (r.noKp || r.nama).trim().toLowerCase();
+        const prev = map.get(key) || { totalNilai: 0, count: 0 };
+        prev.totalNilai += Number(r.nilai || 0);
+        prev.count += 1;
+        map.set(key, prev);
+      });
+      return map;
+    }
+
+    // Menapis dan menyusun rekod sebelum melukis tab, KPI, carta, dan jadual
+    function applyFiltersAndRender() {
+      const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+      const daerah = document.getElementById("filterDaerah")?.value || "ALL";
+      const parlimen = document.getElementById("filterParlimen")?.value || "ALL";
+      const dun = document.getElementById("filterDun")?.value || "ALL";
+      const tahun = document.getElementById("filterTahun")?.value || "ALL";
+      const sumber = document.getElementById("filterSumber")?.value || "ALL";
+      const jantina = document.getElementById("filterJantina")?.value || "ALL";
+      const status = document.getElementById("filterStatus")?.value || "ALL";
+      const sortOrder = document.getElementById("sortOrder")?.value || "YEAR_DESC";
+
+      let activeFilters = 0;
+      if (q) activeFilters++;
+      if (daerah !== "ALL") activeFilters++;
+      if (parlimen !== "ALL") activeFilters++;
+      if (dun !== "ALL") activeFilters++;
+      if (tahun !== "ALL") activeFilters++;
+      if (sumber !== "ALL") activeFilters++;
+      if (jantina !== "ALL") activeFilters++;
+      if (status !== "ALL") activeFilters++;
+
+      const activeBadge = document.getElementById("activeFilterCount");
+      if (activeBadge) {
+        activeBadge.textContent = `${activeFilters} penapis aktif`;
+      }
+
+      filteredRecipients = allRecipients.filter(r => {
+        if (daerah !== "ALL" && r.daerah !== daerah) return false;
+        if (parlimen !== "ALL" && r.parlimen !== parlimen) return false;
+        if (dun !== "ALL" && r.dun !== dun) return false;
+        if (tahun !== "ALL" && String(r.tahun).trim() !== String(tahun).trim()) return false;
+        if (sumber !== "ALL" && r.sumber !== sumber) return false;
+        if (jantina !== "ALL" && r.jantina !== jantina) return false;
+        if (status !== "ALL" && r.status !== status) return false;
+
+        if (q) {
+          const hay = [
+            r.id, r.nama, r.noKp, r.noTelefon, r.daerah, r.kampung,
+            r.parlimen, r.dun, r.bantuan, r.tahun, r.spesifikasi,
+            r.tarikhPenyerahan, r.catatanPegawai, r.sumber, r.status
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filteredRecipients.sort((a, b) => {
+        if (sortOrder === "VALUE_DESC") return b.nilai - a.nilai;
+        if (sortOrder === "VALUE_ASC") return a.nilai - b.nilai;
+        if (sortOrder === "NAME_ASC") return a.nama.localeCompare(b.nama, "ms");
+        if (sortOrder === "DAERAH_ASC") return a.daerah.localeCompare(b.daerah, "ms");
+        return String(b.tahun).localeCompare(String(a.tahun)) || b.nilai - a.nilai;
+      });
+
+      renderRmkYearTabs();
+      renderKpisAndBreakdowns();
+      renderTable();
+    }
+
+    // Melukis kad KPI, bar perbandingan P21 vs D28, taburan tahun RMK13, carta pai & carta daerah
+    function renderKpisAndBreakdowns() {
+      const totalCount = filteredRecipients.length;
+      const totalAmount = filteredRecipients.reduce((sum, r) => sum + Number(r.nilai || 0), 0);
+
+      const p21Rows = filteredRecipients.filter(r => r.sumber === "P21");
+      const d28Rows = filteredRecipients.filter(r => r.sumber === "D28");
+      const p21Amount = p21Rows.reduce((sum, r) => sum + Number(r.nilai || 0), 0);
+      const d28Amount = d28Rows.reduce((sum, r) => sum + Number(r.nilai || 0), 0);
+
+      const p21Pct = totalAmount > 0 ? Math.round((p21Amount / totalAmount) * 100) : 50;
+      const d28Pct = totalAmount > 0 ? Math.max(0, 100 - p21Pct) : 50;
+
+      const maleCount = filteredRecipients.filter(r => r.jantina === "Lelaki").length;
+      const femaleCount = filteredRecipients.filter(r => r.jantina === "Perempuan").length;
+      const completedCount = filteredRecipients.filter(r => r.status.toLowerCase().includes("selesai")).length;
+      const activeCount = totalCount - completedCount;
+
+      document.getElementById("kpiTotalRecipients").textContent = totalCount.toLocaleString("en-MY");
+      document.getElementById("kpiTotalRecipientsSub").textContent = `Daripada ${allRecipients.length.toLocaleString("en-MY")} rekod keseluruhan`;
+
+      document.getElementById("kpiTotalValue").textContent = formatRm(totalAmount);
+      const avgVal = totalCount > 0 ? totalAmount / totalCount : 0;
+      document.getElementById("kpiTotalValueSub").textContent = `Purata ${formatRm(avgVal)} / rekod`;
+
+      document.getElementById("kpiP21Value").textContent = formatRm(p21Amount);
+      document.getElementById("kpiP21Count").textContent = `${p21Rows.length} rekod • ${p21Pct}% nilai`;
+
+      document.getElementById("kpiD28Value").textContent = formatRm(d28Amount);
+      document.getElementById("kpiD28Count").textContent = `${d28Rows.length} rekod • ${d28Pct}% nilai`;
+
+      document.getElementById("kpiGenderSplit").textContent = `${maleCount}L / ${femaleCount}P`;
+      document.getElementById("kpiStatusSplit").textContent = `Selesai: ${completedCount} • Aktif/Proses: ${activeCount}`;
+
+      document.getElementById("sourceShareLabel").textContent = `${p21Pct}% P21 • ${d28Pct}% D28`;
+      document.getElementById("barP21").style.width = `${p21Pct}%`;
+      document.getElementById("barD28").style.width = `${d28Pct}%`;
+      document.getElementById("breakdownP21Detail").textContent = `${formatRm(p21Amount)} (${p21Rows.length})`;
+      document.getElementById("breakdownD28Detail").textContent = `${formatRm(d28Amount)} (${d28Rows.length})`;
+
+      const yearTotals = RMK13_YEARS.map(yr => {
+        const subset = filteredRecipients.filter(r => String(r.tahun).trim() === yr);
+        return {
+          yr,
+          count: subset.length,
+          amount: subset.reduce((s, x) => s + Number(x.nilai || 0), 0)
+        };
+      });
+      const maxYearAmount = Math.max(...yearTotals.map(y => y.amount), 1);
+      const selectedYear = document.getElementById("filterTahun")?.value || "ALL";
+
+      const yearListEl = document.getElementById("yearBreakdownList");
+      if (yearListEl) {
+        yearListEl.innerHTML = yearTotals.map(item => {
+          const widthPct = Math.round((item.amount / maxYearAmount) * 100);
+          const isSelected = selectedYear === item.yr;
+          return `
+            <button
+              type="button"
+              onclick="toggleYearQuickFilter('${item.yr}')"
+              class="w-full text-left group cursor-pointer"
+            >
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-extrabold ${isSelected ? "text-indigo-600 dark:text-sky-300 underline" : ""}">
+                  RMK13 • Tahun ${item.yr} <span class="text-slate-400 font-semibold">(${item.count} rekod)</span>
+                </span>
+                <span class="font-extrabold text-slate-700 dark:text-slate-200">${formatRm(item.amount)}</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+                <div
+                  class="h-full rounded-full ${isSelected ? "bg-gradient-to-r from-amber-500 to-rose-500" : "bg-gradient-to-r from-indigo-600 via-sky-500 to-emerald-500"} transition-all duration-300"
+                  style="width: ${item.amount > 0 ? Math.max(widthPct, 4) : 0}%"
+                ></div>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      renderPieCharts({
+        p21Amount,
+        d28Amount,
+        totalAmount,
+        yearTotals
+      });
+      renderDistrictSummaryAndCharts();
+    }
+
+    // Melukis 3 Carta Pai interaktif (Sumber P21/D28, Status Penyaluran, dan Taburan Tahun 2026–2030)
+    function renderPieCharts({ p21Amount, d28Amount, totalAmount, yearTotals }) {
+      if (typeof Chart === "undefined") return;
+
+      const isDark = document.documentElement.classList.contains("dark");
+      const tickColor = isDark ? "#e2e8f0" : "#1e293b";
+      const borderCol = isDark ? "#0f172a" : "#ffffff";
+
+      // 1. Carta Pai Sumber Peruntukan (P21 vs D28) mengikut Nilai (RM)
+      const sourceCanvas = document.getElementById("sourcePieChart");
+      if (sourceCanvas) {
+        if (sourcePieChartInstance) {
+          sourcePieChartInstance.destroy();
+        }
+        sourcePieChartInstance = new Chart(sourceCanvas, {
+          type: "pie",
+          data: {
+            labels: ["Persekutuan (P21)", "Negeri (D28)"],
+            datasets: [{
+              data: [Number(p21Amount.toFixed(2)), Number(d28Amount.toFixed(2))],
+              backgroundColor: ["rgba(124, 58, 237, 0.86)", "rgba(16, 185, 129, 0.86)"],
+              borderColor: borderCol,
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_evt, elements) => {
+              if (elements && elements.length > 0) {
+                const idx = elements[0].index;
+                quickFilterSource(idx === 0 ? "P21" : "D28");
+              }
+            },
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { color: tickColor, font: { weight: "bold", size: 11 }, boxWidth: 12 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const val = ctx.parsed ?? 0;
+                    const pct = totalAmount > 0 ? ((val / totalAmount) * 100).toFixed(1) : "0.0";
+                    return `${ctx.label}: ${formatRm(val)} (${pct}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // 2. Carta Pai Status Penyaluran mengikut Bilangan Rekod
+      const statusMap = new Map();
+      filteredRecipients.forEach(r => {
+        const st = (r.status || "Tidak Dinyatakan").trim() || "Tidak Dinyatakan";
+        statusMap.set(st, (statusMap.get(st) || 0) + 1);
+      });
+      const statusLabels = [...statusMap.keys()];
+      const statusCounts = [...statusMap.values()];
+      const statusTotalCount = statusCounts.reduce((a, b) => a + b, 0);
+
+      const statusCanvas = document.getElementById("statusPieChart");
+      if (statusCanvas) {
+        if (statusPieChartInstance) {
+          statusPieChartInstance.destroy();
+        }
+        statusPieChartInstance = new Chart(statusCanvas, {
+          type: "pie",
+          data: {
+            labels: statusLabels.length ? statusLabels : ["Tiada Rekod"],
+            datasets: [{
+              data: statusCounts.length ? statusCounts : [0],
+              backgroundColor: [
+                "rgba(16, 185, 129, 0.86)",
+                "rgba(245, 158, 11, 0.86)",
+                "rgba(14, 165, 233, 0.86)",
+                "rgba(139, 92, 246, 0.86)"
+              ],
+              borderColor: borderCol,
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_evt, elements) => {
+              if (elements && elements.length > 0) {
+                const chosen = statusLabels[elements[0].index];
+                if (chosen && chosen !== "Tiada Rekod") {
+                  quickFilterStatus(chosen);
+                }
+              }
+            },
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { color: tickColor, font: { weight: "bold", size: 11 }, boxWidth: 12 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const val = ctx.parsed ?? 0;
+                    const pct = statusTotalCount > 0 ? ((val / statusTotalCount) * 100).toFixed(1) : "0.0";
+                    return `${ctx.label}: ${val} rekod (${pct}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // 3. Carta Pai Taburan Nilai Mengikut Tahun RMK13 (2026–2030)
+      const yearLabels = yearTotals.map(y => `Tahun ${y.yr}`);
+      const yearValues = yearTotals.map(y => Number(y.amount.toFixed(2)));
+      const yearSumTotal = yearValues.reduce((a, b) => a + b, 0);
+
+      const yearCanvas = document.getElementById("yearPieChart");
+      if (yearCanvas) {
+        if (yearPieChartInstance) {
+          yearPieChartInstance.destroy();
+        }
+        yearPieChartInstance = new Chart(yearCanvas, {
+          type: "pie",
+          data: {
+            labels: yearLabels,
+            datasets: [{
+              data: yearValues,
+              backgroundColor: [
+                "rgba(79, 70, 229, 0.86)",
+                "rgba(14, 165, 233, 0.86)",
+                "rgba(16, 185, 129, 0.86)",
+                "rgba(245, 158, 11, 0.86)",
+                "rgba(236, 72, 153, 0.86)"
+              ],
+              borderColor: borderCol,
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_evt, elements) => {
+              if (elements && elements.length > 0) {
+                const yr = RMK13_YEARS[elements[0].index];
+                if (yr) selectRmkYearTab(yr);
+              }
+            },
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { color: tickColor, font: { weight: "bold", size: 11 }, boxWidth: 12 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const val = ctx.parsed ?? 0;
+                    const pct = yearSumTotal > 0 ? ((val / yearSumTotal) * 100).toFixed(1) : "0.0";
+                    const recCount = yearTotals[ctx.dataIndex]?.count ?? 0;
+                    return `${ctx.label}: ${formatRm(val)} (${pct}% • ${recCount} rekod)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Mengira statistik mengikut daerah bagi rekod yang sedang ditapis
+    function computeDistrictSummaries() {
+      const map = new Map();
+      filteredRecipients.forEach(r => {
+        const dName = (r.daerah || "Tidak Dinyatakan").trim() || "Tidak Dinyatakan";
+        const prev = map.get(dName) || {
+          daerah: dName,
+          count: 0,
+          totalNilai: 0,
+          p21Nilai: 0,
+          d28Nilai: 0,
+          p21Count: 0,
+          d28Count: 0,
+          completedCount: 0
+        };
+        const amt = Number(r.nilai || 0);
+        prev.count += 1;
+        prev.totalNilai += amt;
+        if (r.sumber === "P21") {
+          prev.p21Nilai += amt;
+          prev.p21Count += 1;
+        } else {
+          prev.d28Nilai += amt;
+          prev.d28Count += 1;
+        }
+        if ((r.status || "").toLowerCase().includes("selesai")) {
+          prev.completedCount += 1;
+        }
+        map.set(dName, prev);
+      });
+
+      return [...map.values()].sort((a, b) => b.totalNilai - a.totalNilai || b.count - a.count);
+    }
+
+    function setDistrictChartMetric(metric) {
+      districtChartMetric = metric === "COUNT" ? "COUNT" : "VALUE";
+      const btnVal = document.getElementById("btnChartMetricValue");
+      const btnCnt = document.getElementById("btnChartMetricCount");
+      const subEl = document.getElementById("districtChartSubtitle");
+
+      if (btnVal && btnCnt) {
+        if (districtChartMetric === "VALUE") {
+          btnVal.className = "px-3 py-1.5 rounded-xl font-extrabold bg-indigo-600 text-white shadow-sm transition cursor-pointer";
+          btnCnt.className = "px-3 py-1.5 rounded-xl font-extrabold soft-box hover:border-indigo-500 transition cursor-pointer";
+        } else {
+          btnCnt.className = "px-3 py-1.5 rounded-xl font-extrabold bg-indigo-600 text-white shadow-sm transition cursor-pointer";
+          btnVal.className = "px-3 py-1.5 rounded-xl font-extrabold soft-box hover:border-indigo-500 transition cursor-pointer";
+        }
+      }
+
+      if (subEl) {
+        subEl.textContent = districtChartMetric === "VALUE" ? "Nilai Peruntukan (RM)" : "Bilangan Rekod Bantuan";
+      }
+
+      renderDistrictSummaryAndCharts();
+    }
+
+    function toggleDistrictQuickFilter(daerahName) {
+      const sel = document.getElementById("filterDaerah");
+      if (!sel) return;
+      sel.value = sel.value === daerahName ? "ALL" : daerahName;
+      handleCascadingLocationChange("daerah");
+    }
+
+    // Melukis kad ringkasan daerah serta carta bar bertindih P21/D28 dan carta donat daerah
+    function renderDistrictSummaryAndCharts() {
+      const summaries = computeDistrictSummaries();
+      const selectedDaerah = document.getElementById("filterDaerah")?.value || "ALL";
+      const totalAllAmount = summaries.reduce((s, d) => s + d.totalNilai, 0);
+      const totalAllCount = summaries.reduce((s, d) => s + d.count, 0);
+
+      const donutSumEl = document.getElementById("districtDonutSummary");
+      if (donutSumEl) {
+        donutSumEl.textContent = `${summaries.length} Daerah • ${districtChartMetric === "VALUE" ? formatRm(totalAllAmount) : totalAllCount + " Rekod"}`;
+      }
+
+      const gridEl = document.getElementById("districtSummaryGrid");
+      if (gridEl) {
+        if (!summaries.length) {
+          gridEl.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-500 dark:text-slate-400">Tiada ringkasan daerah untuk penapis semasa.</div>`;
+        } else {
+          gridEl.innerHTML = summaries.map(d => {
+            const sharePct = totalAllAmount > 0 ? Math.round((d.totalNilai / totalAllAmount) * 100) : 0;
+            const isActive = selectedDaerah === d.daerah;
+            return `
+              <button
+                type="button"
+                onclick="toggleDistrictQuickFilter('${escapeAttr(d.daerah)}')"
+                class="text-left soft-box rounded-2xl p-3.5 transition hover:-translate-y-0.5 cursor-pointer space-y-2 ${isActive ? "ring-2 ring-indigo-500 border-indigo-500 bg-indigo-500/10" : "hover:border-indigo-400"}"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-black text-slate-900 dark:text-white">${escapeHtml(d.daerah)}</div>
+                    <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${d.count} rekod • Selesai: ${d.completedCount}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-indigo-600/15 text-indigo-700 dark:text-sky-300">
+                    ${sharePct}%
+                  </span>
+                </div>
+
+                <div class="text-sm font-black text-sky-700 dark:text-sky-300">
+                  ${formatRm(d.totalNilai)}
+                </div>
+
+                <div class="pt-1.5 border-t border-slate-200/80 dark:border-slate-700/70 flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-violet-700 dark:text-violet-300">P21: ${formatRm(d.p21Nilai)}</span>
+                  <span class="text-emerald-700 dark:text-emerald-300">D28: ${formatRm(d.d28Nilai)}</span>
+                </div>
+              </button>
+            `;
+          }).join("");
+        }
+      }
+
+      if (typeof Chart === "undefined") return;
+
+      const isDark = document.documentElement.classList.contains("dark");
+      const tickColor = isDark ? "#cbd5e1" : "#334155";
+      const gridColor = isDark ? "rgba(148, 163, 184, 0.14)" : "rgba(15, 23, 42, 0.08)";
+      const labels = summaries.map(d => d.daerah);
+
+      const p21Series = summaries.map(d => districtChartMetric === "VALUE" ? Number(d.p21Nilai.toFixed(2)) : d.p21Count);
+      const d28Series = summaries.map(d => districtChartMetric === "VALUE" ? Number(d.d28Nilai.toFixed(2)) : d.d28Count);
+      const shareSeries = summaries.map(d => districtChartMetric === "VALUE" ? Number(d.totalNilai.toFixed(2)) : d.count);
+
+      const palette = [
+        "#6366f1", "#0ea5e9", "#10b981", "#f59e0b",
+        "#ec4899", "#8b5cf6", "#14b8a6", "#f97316",
+        "#3b82f6", "#84cc16", "#e11d48", "#06b6d4"
+      ];
+
+      const stackedCanvas = document.getElementById("districtStackedChart");
+      if (stackedCanvas) {
+        if (districtStackedChartInstance) {
+          districtStackedChartInstance.destroy();
+        }
+        districtStackedChartInstance = new Chart(stackedCanvas, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Persekutuan (P21)",
+                data: p21Series,
+                backgroundColor: "rgba(124, 58, 237, 0.84)",
+                borderRadius: 6
+              },
+              {
+                label: "Negeri (D28)",
+                data: d28Series,
+                backgroundColor: "rgba(16, 185, 129, 0.84)",
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_evt, elements) => {
+              if (elements && elements.length > 0) {
+                const idx = elements[0].index;
+                if (labels[idx]) toggleDistrictQuickFilter(labels[idx]);
+              }
+            },
+            plugins: {
+              legend: {
+                labels: { color: tickColor, font: { weight: "bold", size: 11 } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const v = ctx.parsed.y ?? 0;
+                    return `${ctx.dataset.label}: ${districtChartMetric === "VALUE" ? formatRm(v) : v + " rekod"}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                ticks: { color: tickColor, font: { size: 11, weight: "bold" } },
+                grid: { display: false }
+              },
+              y: {
+                stacked: true,
+                ticks: {
+                  color: tickColor,
+                  font: { size: 11 },
+                  callback: val => districtChartMetric === "VALUE" ? `RM ${Number(val).toLocaleString("en-MY")}` : val
+                },
+                grid: { color: gridColor }
+              }
+            }
+          }
+        });
+      }
+
+      const donutCanvas = document.getElementById("districtShareChart");
+      if (donutCanvas) {
+        if (districtShareChartInstance) {
+          districtShareChartInstance.destroy();
+        }
+        districtShareChartInstance = new Chart(donutCanvas, {
+          type: "doughnut",
+          data: {
+            labels,
+            datasets: [
+              {
+                data: shareSeries,
+                backgroundColor: labels.map((_, i) => palette[i % palette.length]),
+                borderWidth: 2,
+                borderColor: isDark ? "#0f172a" : "#ffffff"
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "58%",
+            onClick: (_evt, elements) => {
+              if (elements && elements.length > 0) {
+                const idx = elements[0].index;
+                if (labels[idx]) toggleDistrictQuickFilter(labels[idx]);
+              }
+            },
+            plugins: {
+              legend: {
+                position: "right",
+                labels: { color: tickColor, font: { weight: "bold", size: 11 }, boxWidth: 12 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const v = ctx.parsed ?? 0;
+                    const denom = districtChartMetric === "VALUE" ? totalAllAmount : totalAllCount;
+                    const pct = denom > 0 ? ((v / denom) * 100).toFixed(1) : "0.0";
+                    const formatted = districtChartMetric === "VALUE" ? formatRm(v) : `${v} rekod`;
+                    return `${ctx.label}: ${formatted} (${pct}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function toggleYearQuickFilter(yr) {
+      selectRmkYearTab(
+        (document.getElementById("filterTahun")?.value || "ALL") === yr ? "ALL" : yr
+      );
+    }
+
+    // Melukis baris jadual senarai penerima
+    function renderTable() {
+      const tbody = document.getElementById("recipientsTableBody");
+      const emptyBox = document.getElementById("emptyStateBox");
+      const summaryPill = document.getElementById("tableSummaryPill");
+      const actionTh = document.getElementById("editActionHeader");
+
+      if (actionTh) {
+        actionTh.classList.toggle("hidden", !editModeActive);
+      }
+
+      if (summaryPill) {
+        summaryPill.textContent = `Memaparkan ${filteredRecipients.length} rekod`;
+      }
+
+      if (!filteredRecipients.length) {
+        tbody.innerHTML = "";
+        emptyBox?.classList.remove("hidden");
+        return;
+      }
+
+      emptyBox?.classList.add("hidden");
+      const cumulativeMap = getCumulativeValueByRecipient(allRecipients);
+
+      tbody.innerHTML = filteredRecipients.map((r, idx) => {
+        const key = (r.noKp || r.nama).trim().toLowerCase();
+        const cumInfo = cumulativeMap.get(key) || { totalNilai: r.nilai, count: 1 };
+        const ageLabel = r.umur !== null ? `${r.umur} thn` : "Umur -";
+        const isP21 = r.sumber === "P21";
+        const sourceBadge = isP21
+          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-black bg-violet-600/15 text-violet-700 dark:text-violet-300 border border-violet-500/30">P21</span>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-black bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">D28</span>`;
+
+        const editCellHtml = editModeActive
+          ? `
+            <td class="py-3.5 px-3 text-center whitespace-nowrap" onclick="event.stopPropagation()">
+              <div class="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="openEditRecipientModal(${idx})"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40 hover:bg-amber-500/30 transition cursor-pointer"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteRecipientRecord(event, ${idx})"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition cursor-pointer"
+                >
+                  Padam
+                </button>
+              </div>
+            </td>
+          `
+          : "";
+
+        return `
+          <tr
+            onclick="${editModeActive ? `openEditRecipientModal(${idx})` : `openDetailModal(${idx})`}"
+            class="hover:bg-indigo-500/[0.06] dark:hover:bg-sky-500/[0.08] transition cursor-pointer align-top"
+          >
+            <td class="py-3.5 px-4">
+              <div class="font-extrabold text-slate-900 dark:text-white">${escapeHtml(r.nama)}</div>
+              <div class="text-[11px] font-bold text-indigo-600 dark:text-sky-400 mt-0.5">${escapeHtml(r.id)} • <span class="text-slate-500 dark:text-slate-400 font-medium">${escapeHtml(r.status)}</span></div>
+            </td>
+            <td class="py-3.5 px-3 font-mono text-xs font-bold whitespace-nowrap">
+              ${escapeHtml(formatIcDisplay(r.noKp))}
+            </td>
+            <td class="py-3.5 px-3 text-xs font-bold whitespace-nowrap">
+              ${escapeHtml(r.noTelefon)}
+            </td>
+            <td class="py-3.5 px-3 whitespace-nowrap">
+              <div class="font-bold">${escapeHtml(ageLabel)}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(r.jantina)}</div>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="font-extrabold">${escapeHtml(r.daerah)}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(r.kampung)}</div>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="font-bold text-xs">${escapeHtml(r.parlimen)}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(r.dun)}</div>
+            </td>
+            <td class="py-3.5 px-3 max-w-[300px]">
+              <div class="font-extrabold text-slate-900 dark:text-white">${escapeHtml(r.bantuan)}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${escapeHtml(r.spesifikasi)}</div>
+            </td>
+            <td class="py-3.5 px-3 text-center font-extrabold whitespace-nowrap">
+              ${escapeHtml(r.tahun)}
+            </td>
+            <td class="py-3.5 px-3 text-center whitespace-nowrap">
+              ${sourceBadge}
+            </td>
+            <td class="py-3.5 px-3 max-w-[230px]">
+              <div class="text-xs font-bold whitespace-nowrap">${escapeHtml(r.tarikhPenyerahan || "Belum diserahkan")}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${escapeHtml(r.catatanPegawai)}</div>
+            </td>
+            <td class="py-3.5 px-3 text-right font-extrabold whitespace-nowrap">
+              ${formatRm(r.nilai)}
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="font-black text-emerald-700 dark:text-emerald-300">${formatRm(cumInfo.totalNilai)}</div>
+              ${cumInfo.count > 1 ? `<div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${cumInfo.count} bantuan</div>` : `<div class="text-[11px] text-slate-400">1 bantuan</div>`}
+            </td>
+            ${editCellHtml}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openDetailModal(filteredIndex) {
+      const r = filteredRecipients[filteredIndex];
+      if (!r) return;
+
+      const key = (r.noKp || r.nama).trim().toLowerCase();
+      const allByPerson = allRecipients.filter(x => (x.noKp || x.nama).trim().toLowerCase() === key);
+      const cumTotal = allByPerson.reduce((s, x) => s + Number(x.nilai || 0), 0);
+
+      document.getElementById("modalRecipientId").textContent = r.id;
+      document.getElementById("modalSourceBadge").textContent = r.sumber === "P21" ? "Persekutuan (P21)" : "Negeri (D28)";
+      document.getElementById("modalStatusBadge").textContent = r.status;
+      document.getElementById("modalName").textContent = r.nama;
+      document.getElementById("modalIc").textContent = formatIcDisplay(r.noKp) + (icUnmasked ? "" : " (Ditapis)");
+      document.getElementById("modalPhone").textContent = r.noTelefon || "-";
+      document.getElementById("modalAgeGender").textContent = `${r.umur !== null ? r.umur + " Tahun" : "Umur Tidak Dinyatakan"} • ${r.jantina}`;
+      document.getElementById("modalYear").textContent = r.tahun;
+      document.getElementById("modalDeliveryDate").textContent = r.tarikhPenyerahan || "Belum diserahkan";
+      document.getElementById("modalLocation").textContent = `${r.daerah} — ${r.kampung}`;
+      document.getElementById("modalParliament").textContent = r.parlimen;
+      document.getElementById("modalDun").textContent = r.dun;
+      document.getElementById("modalAidName").textContent = r.bantuan;
+      document.getElementById("modalSpec").textContent = r.spesifikasi;
+      document.getElementById("modalOfficerNote").textContent = r.catatanPegawai || "-";
+      document.getElementById("modalSingleValue").textContent = formatRm(r.nilai);
+      document.getElementById("modalRecipientRecordCount").textContent = String(allByPerson.length);
+      document.getElementById("modalCumulativeValue").textContent = formatRm(cumTotal);
+
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.add("hidden");
+    }
+
+    function exportFilteredCsv() {
+      const headers = [
+        "id_penerima", "nama_pengusaha", "no_kp_paparan", "no_telefon_hubungi",
+        "umur", "jantina", "daerah", "kampung", "parlimen", "dun",
+        "senarai_bantuan", "tahun", "spesifikasi", "tarikh_penyerahan",
+        "sumber_peruntukan", "status", "catatan_pegawai", "nilai_rm"
+      ];
+      const lines = [headers.join(",")];
+      filteredRecipients.forEach(r => {
+        const row = [
+          r.id, r.nama, formatIcDisplay(r.noKp), r.noTelefon,
+          r.umur ?? "", r.jantina, r.daerah, r.kampung, r.parlimen, r.dun,
+          r.bantuan, r.tahun, r.spesifikasi, r.tarikhPenyerahan,
+          r.sumber, r.status, r.catatanPegawai, Number(r.nilai || 0).toFixed(2)
+        ].map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`);
+        lines.push(row.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `penerima_bantuan_rmk13_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Fail CSV (dengan perlindungan No. KP) berjaya dimuat turun.");
+    }
+
+    function exportFilteredJson() {
+      const safeRows = filteredRecipients.map(r => ({
+        ...r,
+        noKp: formatIcDisplay(r.noKp)
+      }));
+      const blob = new Blob([JSON.stringify(safeRows, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `penerima_bantuan_rmk13_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Fail JSON berjaya dimuat turun.");
+    }
+
+    function downloadGoogleSheetsTemplate() {
+      const templateHeaders = [
+        "id_penerima,nama_pengusaha,no_kp,no_telefon_hubungi,umur,jantina,daerah,kampung,parlimen,dun,senarai_bantuan,tahun,spesifikasi,tarikh_penyerahan,sumber_peruntukan,status,catatan_pegawai,nilai_rm",
+        'RMK13-010,"Ali bin Hassan","860512-12-5112","019-771 2201",40,"Lelaki","Papar","Kg. Benoni","P.175 Papar","N.29 Pantai Manis","Pakej Ternakan Ikan Air Tawar",2026,"2 unit kolam & benih tilapia merah","2026-06-15","P21","Selesai Disalurkan","Dokumen lengkap & diserahkan",15000.00'
+      ].join("\n");
+
+      const blob = new Blob(["\uFEFF" + templateHeaders], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "templat_google_sheets_rmk13.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Templat CSV Google Sheets dimuat turun.");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    function applyThemeMode(isDark) {
+      const root = document.documentElement;
+      if (isDark) {
+        root.classList.add("dark");
+        try {
+          localStorage.setItem(STORAGE_KEYS.THEME, "dark");
+        } catch (e) {}
+      } else {
+        root.classList.remove("dark");
+        try {
+          localStorage.setItem(STORAGE_KEYS.THEME, "light");
+        } catch (e) {}
+      }
+
+      const icon = document.getElementById("themeIcon");
+      const label = document.getElementById("themeLabel");
+      if (icon) {
+        icon.innerHTML = isDark ? "&#9728;&#65039;" : "&#127769;";
+      }
+      if (label) {
+        label.textContent = isDark ? "Tema Cerah" : "Tema Gelap";
+      }
+
+      if (allRecipients.length > 0) {
+        renderKpisAndBreakdowns();
+      }
+    }
+
+    function toggleDarkMode() {
+      const isCurrentlyDark = document.documentElement.classList.contains("dark");
+      applyThemeMode(!isCurrentlyDark);
+    }
+
+    function normalizeGender(val) {
+      const s = String(val || "").trim().toLowerCase();
+      if (s === "p" || s === "perempuan" || s === "wanita" || s === "female" || s === "f") {
+        return "Perempuan";
+      }
+      return "Lelaki";
+    }
+
+    function computeAge({ umur, noKp }) {
+      if (umur !== undefined && umur !== null && String(umur).trim() !== "") {
+        const parsed = parseInt(String(umur).replace(/[^0-9]/g, ""), 10);
+        if (!Number.isNaN(parsed) && parsed > 0 && parsed < 130) {
+          return parsed;
+        }
+      }
+
+      const digits = String(noKp || "").replace(/[^0-9]/g, "");
+      if (digits.length >= 6) {
+        const yy = parseInt(digits.slice(0, 2), 10);
+        const mm = parseInt(digits.slice(2, 4), 10);
+        const dd = parseInt(digits.slice(4, 6), 10);
+        if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+          const now = new Date();
+          const curYear2 = now.getFullYear() % 100;
+          const fullYear = yy <= curYear2 + 5 ? 2000 + yy : 1900 + yy;
+          let age = now.getFullYear() - fullYear;
+          const hadBirthday =
+            now.getMonth() + 1 > mm ||
+            (now.getMonth() + 1 === mm && now.getDate() >= dd);
+          if (!hadBirthday) age -= 1;
+          if (age >= 0 && age < 130) return age;
+        }
+      }
+      return null;
+    }
+
+    function parseCurrency(val) {
+      if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+      const cleaned = String(val ?? "0")
+        .replace(/rm/gi, "")
+        .replace(/[^0-9.-]/g, "")
+        .trim();
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function normalizeSource(val) {
+      const s = String(val || "").trim().toUpperCase();
+      if (s.includes("D28") || s.includes("NEGERI")) return "D28";
+      return "P21";
+    }
+
+    function formatRm(amount) {
+      const n = Number(amount || 0);
+      return "RM " + n.toLocaleString("en-MY", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatIcDisplay(rawIc) {
+      const icStr = String(rawIc || "").trim();
+      if (!icStr) return "-";
+      if (icUnmasked) return icStr;
+
+      const digits = icStr.replace(/[^0-9]/g, "");
+      if (digits.length >= 12) {
+        return `${digits.slice(0, 6)}-**-**${digits.slice(-2)}`;
+      }
+      if (icStr.length > 4) {
+        return `${icStr.slice(0, 4)}****${icStr.slice(-2)}`;
+      }
+      return "******";
+    }
+
+    function updateIcToggleUi() {
+      const icon = document.getElementById("icPrivacyIcon");
+      const label = document.getElementById("icPrivacyLabel");
+      if (icon) {
+        icon.innerHTML = icUnmasked ? "&#128275;" : "&#128274;";
+      }
+      if (label) {
+        label.textContent = icUnmasked ? "No. KP Dibuka (Pentadbir)" : "Censor IC Aktif (Awam)";
+      }
+    }
+
+    function openAdminPassModal() {
+      const modal = document.getElementById("adminPassModal");
+      const input = document.getElementById("adminPassInput");
+      if (input) input.value = "";
+      if (modal) modal.classList.remove("hidden");
+      setTimeout(() => input && input.focus(), 50);
+    }
+
+    function closeAdminPassModal() {
+      document.getElementById("adminPassModal")?.classList.add("hidden");
+    }
+
+    function submitAdminPasscode(event) {
+      event.preventDefault();
+      const entered = document.getElementById("adminPassInput")?.value || "";
+      closeAdminPassModal();
+      if (entered === ADMIN_IC_PASSCODE) {
+        icUnmasked = true;
+        updateIcToggleUi();
+        applyFiltersAndRender();
+        showToast("No. Kad Pengenalan penuh dibuka untuk sesi ini.");
+      } else {
+        showToast("Kata laluan pentadbir tidak sah.");
+      }
+    }
+
+    function toggleIcPrivacy() {
+      if (icUnmasked) {
+        icUnmasked = false;
+        updateIcToggleUi();
+        applyFiltersAndRender();
+        showToast("No. Kad Pengenalan telah ditapis semula.");
+        return;
+      }
+      openAdminPassModal();
+    }
+
+    // Inisialisasi dashboard semasa halaman dimuatkan
+    (function initDashboard() {
+      window.addEventListener("error", event => {
+        console.warn("Ralat skrip dashboard ditangkap:", event.message || event.error);
+      });
+      window.addEventListener("unhandledrejection", event => {
+        console.warn("Ralat promise dashboard ditangkap:", event.reason);
+      });
+
+      try {
+        applyThemeMode(localStorage.getItem(STORAGE_KEYS.THEME) === "dark");
+      } catch (e) {}
+      try {
+        loadUpdatingState();
+      } catch (e) {}
+      try {
+        updateIcToggleUi();
+      } catch (e) {}
+
+      let savedUrl = "";
+      try {
+        savedUrl = (localStorage.getItem(STORAGE_KEYS.SHEET_URL) || "").trim();
+      } catch (e) {}
+      if (!savedUrl) {
+        savedUrl = DEFAULT_SHEET_URL;
+        try {
+          localStorage.setItem(STORAGE_KEYS.SHEET_URL, savedUrl);
+        } catch (e) {}
+      }
+      const urlInput = document.getElementById("googleSheetUrlInput");
+      if (urlInput) urlInput.value = savedUrl;
+
+      let savedAuto = null;
+      try {
+        savedAuto = localStorage.getItem(STORAGE_KEYS.AUTO_SYNC);
+      } catch (e) {}
+      const autoSel = document.getElementById("autoSyncIntervalSelect");
+      if (autoSel) {
+        if (savedAuto !== null && savedAuto !== "") {
+          autoSel.value = savedAuto;
+        } else {
+          autoSel.value = "10000";
+        }
+      }
+
+      try {
+        const cachedRaw = localStorage.getItem(STORAGE_KEYS.CACHED_ROWS);
+        if (cachedRaw) {
+          const parsedCached = JSON.parse(cachedRaw);
+          if (Array.isArray(parsedCached) && parsedCached.length > 0) {
+            allRecipients = parsedCached.map((r, i) => normalizeRecord(r, i));
+          }
+        }
+      } catch (e) {}
+
+      if (!allRecipients.length) {
+        allRecipients = SAMPLE_RMK13_DATA.map((r, i) => normalizeRecord(r, i));
+      }
+
+      try {
+        populateLocationFilters();
+        applyFiltersAndRender();
+        configureAutoSync();
+      } catch (e) {
+        console.warn("Ralat awal paparan dashboard:", e);
+      }
+
+      // Sync serta-merta apabila tab pelayar kembali aktif untuk data real-time
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && !editModeActive) {
+          const currentUrl = (document.getElementById("googleSheetUrlInput")?.value || "").trim();
+          if (currentUrl) {
+            syncGoogleSheets(false);
+          }
+        }
+      });
+
+      if (savedUrl) {
+        syncGoogleSheets(false);
+      }
+    })();
+  </script>
+</body>
+</html>

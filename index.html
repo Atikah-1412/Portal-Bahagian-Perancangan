@@ -80,6 +80,10 @@
       background: linear-gradient(135deg, #f59e0b, #ea580c); border-color: transparent; color: #fff;
       box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
     }
+    .btn-nav.active-rmk13 {
+      background: linear-gradient(135deg, #06b6d4, #6366f1); border-color: transparent; color: #fff;
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+    }
     .btn-home { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; }
     .btn-home:hover { background: rgba(239, 68, 68, 0.3); border-color: rgba(239, 68, 68, 0.5); color: #fff; }
 
@@ -126,10 +130,10 @@
     }
     .hero-header p { color: #94a3b8; font-size: 0.96rem; max-width: 740px; margin: 0 auto; line-height: 1.6; }
 
-    /* 5 Kad Modul Utama */
+    /* Grid Kad Modul Utama */
     .card-container {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px;
-      width: 100%; max-width: 1420px; perspective: 1000px;
+      width: 100%; max-width: 1480px; perspective: 1000px;
     }
     .dash-card {
       background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(255, 255, 255, 0.1);
@@ -144,6 +148,7 @@
     .card-dokumen::before { background: linear-gradient(90deg, #10b981, #059669, #34d399); }
     .card-galeri::before { background: linear-gradient(90deg, #a855f7, #ec4899, #f43f5e); }
     .card-jadual::before { background: linear-gradient(90deg, #f59e0b, #ea580c, #eab308); }
+    .card-rmk13::before { background: linear-gradient(90deg, #06b6d4, #6366f1, #10b981); }
 
     .card-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; border-radius: 24px; }
     .card-kpi .card-glow { background: radial-gradient(700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.18), transparent 45%); }
@@ -151,10 +156,12 @@
     .card-dokumen .card-glow { background: radial-gradient(700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(16, 185, 129, 0.18), transparent 45%); }
     .card-galeri .card-glow { background: radial-gradient(700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(168, 85, 247, 0.22), transparent 45%); }
     .card-jadual .card-glow { background: radial-gradient(700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(245, 158, 11, 0.22), transparent 45%); }
+    .card-rmk13 .card-glow { background: radial-gradient(700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(6, 182, 212, 0.22), transparent 45%); }
 
     .dash-card:hover .card-glow { opacity: 1; }
     .dash-card:hover { border-color: rgba(255, 255, 255, 0.28); }
     .card-jadual:hover { box-shadow: 0 30px 60px rgba(245, 158, 11, 0.25), 0 0 28px rgba(234, 88, 12, 0.2); }
+    .card-rmk13:hover { box-shadow: 0 30px 60px rgba(6, 182, 212, 0.25), 0 0 28px rgba(99, 102, 241, 0.2); }
 
     .card-icon-wrapper {
       width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
@@ -165,6 +172,7 @@
     .card-dokumen .card-icon-wrapper { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; }
     .card-galeri .card-icon-wrapper { background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(236, 72, 153, 0.4); color: #f472b6; }
     .card-jadual .card-icon-wrapper { background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; }
+    .card-rmk13 .card-icon-wrapper { background: rgba(6, 182, 212, 0.2); border: 1px solid rgba(6, 182, 212, 0.45); color: #22d3ee; }
 
     .dash-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 9px; color: #f8fafc; transform: translateZ(20px); }
     .dash-card p { color: #94a3b8; font-size: 0.85rem; line-height: 1.58; margin-bottom: 22px; transform: translateZ(15px); }
@@ -179,11 +187,12 @@
     .card-dokumen .btn-open { background: linear-gradient(135deg, #10b981, #06b6d4); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35); }
     .card-galeri .btn-open { background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; box-shadow: 0 8px 20px rgba(168, 85, 247, 0.35); }
     .card-jadual .btn-open { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 8px 22px rgba(245, 158, 11, 0.4); }
+    .card-rmk13 .btn-open { background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; box-shadow: 0 8px 22px rgba(6, 182, 212, 0.4); }
     .btn-open:hover { filter: brightness(1.14); transform: translateZ(35px) scale(1.02); }
 
     /* Panel Arkib Dokumentasi */
     .arkib-panel {
-      width: 100%; max-width: 1420px; margin-top: 24px;
+      width: 100%; max-width: 1480px; margin-top: 24px;
       background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(22px); border-radius: 22px; padding: 18px 22px;
     }
@@ -196,7 +205,7 @@
     .arkib-info h4 { font-size: 0.82rem; font-weight: 700; color: #f8fafc; margin-bottom: 2px; }
     .arkib-meta { font-size: 0.7rem; color: #94a3b8; display: flex; justify-content: space-between; gap: 8px; }
 
-    /* Iframe Viewer untuk semua modul termasuk Jadual */
+    /* Iframe Viewer untuk semua modul */
     .iframe-stage {
       display: none; width: 100vw; height: calc(100vh - 72px); margin-top: 72px;
       position: relative; z-index: 10;
@@ -253,6 +262,10 @@
         <i class="fa-solid fa-calendar-check" style="color: #fbbf24;"></i> Jadual Pelaksanaan
       </button>
 
+      <button class="btn-nav" id="btnNavRmk13" onclick="playClickSound(); openDashboard('rmk13')">
+        <i class="fa-solid fa-hand-holding-heart" style="color: #22d3ee;"></i> Penerima RMK13
+      </button>
+
       <button class="btn-nav btn-home" onclick="playClickSound(); goHome()">
         <i class="fa-solid fa-house"></i> Utama
       </button>
@@ -287,10 +300,10 @@
       </div>
 
       <h1>Pusat Pemantauan & Repositori Utama</h1>
-      <p>Akses pantas kepada analisa pencapaian KPI, slaid pembentangan mesyuarat pembangunan, repositori dokumen dasar & pekeliling DOFS, galeri laporan bergambar, serta Dashboard Jadual Pelaksanaan Bahagian Perancangan 2026.</p>
+      <p>Akses pantas kepada analisa pencapaian KPI, slaid pembentangan mesyuarat pembangunan, repositori dokumen dasar & pekeliling DOFS, galeri laporan bergambar, Jadual Pelaksanaan Bahagian Perancangan 2026, serta Dashboard Senarai Penerima Bantuan RMK13.</p>
     </div>
 
-    <!-- 5 KAD UTAMA -->
+    <!-- KAD MODUL UTAMA -->
     <div class="card-container">
       <div class="dash-card card-kpi" id="cardKpi">
         <div class="card-glow"></div>
@@ -349,6 +362,18 @@
         </div>
         <button class="btn-open" onclick="playClickSound(); openDashboard('jadual')">
           <span>Buka Dashboard Jadual</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="dash-card card-rmk13" id="cardRmk13">
+        <div class="card-glow"></div>
+        <div>
+          <div class="card-icon-wrapper"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          <h3>Penerima Bantuan RMK13</h3>
+          <p>Pemantauan senarai penerima bantuan RMK13 (2026–2030), pecahan peruntukan P21 & D28, carta daerah & tahun, serta penyelarasan real-time Google Sheets.</p>
+        </div>
+        <button class="btn-open" onclick="playClickSound(); openDashboard('rmk13')">
+          <span>Buka Dashboard RMK13</span> <i class="fa-solid fa-arrow-right"></i>
         </button>
       </div>
     </div>
@@ -479,7 +504,7 @@
     loadArkibFromJson();
 
     // =========================================================================
-    // NAVIGASI KE DASHBOARD TERKINI (TERMASUK DASHBOARD_JADUAL_PELAKSANAAN_2026.html)
+    // NAVIGASI KE DASHBOARD TERKINI (TERMASUK PENERIMA BANTUAN RMK13)
     // =========================================================================
     const MODULE_META = {
       kpi: {
@@ -506,6 +531,11 @@
         title: "📅 DASHBOARD JADUAL PELAKSANAAN BAHAGIAN PERANCANGAN 2026",
         subtitle: "Pemantauan Aktiviti & Kemajuan S1–S4 • Tahun 2026",
         src: "DASHBOARD_JADUAL_PELAKSANAAN_2026.html"
+      },
+      rmk13: {
+        title: "🤝 DASHBOARD SENARAI PENERIMA BANTUAN RMK13",
+        subtitle: "RMK13 (2026–2030) • Sumber P21 & D28 • Bahagian Perancangan",
+        src: "DASHBOARD_PENERIMA_RMK13_2.html"
       }
     };
 
@@ -518,7 +548,7 @@
       document.getElementById("navTitle").innerHTML = meta.title;
       document.getElementById("navSubtitle").innerText = meta.subtitle;
 
-      ["kpi", "mesyuarat", "dokumen", "galeri", "jadual"].forEach(k => {
+      ["kpi", "mesyuarat", "dokumen", "galeri", "jadual", "rmk13"].forEach(k => {
         const el = document.getElementById("btnNav" + k.charAt(0).toUpperCase() + k.slice(1));
         if (el) el.className = "btn-nav";
       });
@@ -528,6 +558,7 @@
         if (key === "dokumen") activeBtn.className = "btn-nav active-dokumen";
         else if (key === "galeri") activeBtn.className = "btn-nav active-galeri";
         else if (key === "jadual") activeBtn.className = "btn-nav active-jadual";
+        else if (key === "rmk13") activeBtn.className = "btn-nav active-rmk13";
         else activeBtn.className = "btn-nav active";
       }
 
